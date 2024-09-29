@@ -1,5 +1,22 @@
 components:
-- components: []
+- components:
+  - components:
+    - layout_properties: {grid_position: 'KYGCTA,CVUMBI'}
+      name: label_1
+      properties: {text: Label One}
+      type: Label
+    - layout_properties: {grid_position: 'KYGCTA,JTFFYF'}
+      name: label_2
+      properties: {text: Label Two}
+      type: Label
+    layout_properties: {grid_position: 'EIBRMF,YHDLCH TLRWQC,SDBPYB'}
+    name: outlined_card_1
+    properties: {role: outlined-card}
+    type: ColumnPanel
+  - layout_properties: {grid_position: 'EIBRMF,YHDLCH BNNIYA,FIMHUU'}
+    name: outlined_1
+    properties: {role: outlined}
+    type: TextBox
   layout_properties: {slot: default}
   name: content_panel
   properties: {col_widths: '{}'}
