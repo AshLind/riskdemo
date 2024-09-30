@@ -40,7 +40,7 @@ components:
     name: stressResultsButton
     properties: {text: Stress Results}
     type: Link
-  - event_bindings: {click: aboutAppButton_click}
+  - event_bindings: {click: aboutAppButton_click, show: aboutAppButton_show}
     layout_properties: {grid_position: 'CGVHHL,IDDUXD'}
     name: aboutAppButton
     properties: {text: About App}

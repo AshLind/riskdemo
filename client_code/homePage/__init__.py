@@ -49,3 +49,7 @@ class homePage(homePageTemplate):
   def stressResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     open_form('stressResultsPage')
+
+  def aboutAppButton_show(self, **event_args):
+    """This method is called when the Link is shown on the screen"""
+    pass
