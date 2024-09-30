@@ -4,11 +4,13 @@ components_by_slot:
   - layout_properties: {}
     name: rich_text_1
     properties:
-      content: |
+      content: |-
         ### Position Management Page ###
         - Import
         - View
         - Filter by Market Date
+
+        - Maybe use mermaid diagram to show design/dataflow?
     type: RichText
 is_package: true
 layout:
