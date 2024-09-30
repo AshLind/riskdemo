@@ -1,0 +1,10 @@
+components_by_slot:
+  ContentSlot: []
+  homeContentSlot:
+  - layout_properties: {}
+    name: rich_text_1
+    properties:
+      content: "### Scheduled Analysis Page ###\n- Specify Scheduled Analyses\n- \n"
+    type: RichText
+is_package: true
+layout: {type: 'form:homePage'}

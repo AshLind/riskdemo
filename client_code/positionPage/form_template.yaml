@@ -1,0 +1,14 @@
+components_by_slot:
+  ContentSlot: []
+  homeContentSlot:
+  - layout_properties: {}
+    name: rich_text_1
+    properties:
+      content: |
+        ### Position Management Page ###
+        - Import
+        - View
+        - Filter by Market Date
+    type: RichText
+is_package: true
+layout: {type: 'form:homePage'}

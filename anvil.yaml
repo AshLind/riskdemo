@@ -44,5 +44,5 @@ services:
 - client_config: {allow_signup: false, confirm_email: true, enable_automatically: true, use_email: true}
   server_config: {user_table: users}
   source: /runtime/services/anvil/users.yml
-startup: {module: Homepage, type: form}
+startup: {module: homePage, type: form}
 startup_form: null
