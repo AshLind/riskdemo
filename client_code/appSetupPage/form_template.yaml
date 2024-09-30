@@ -4,7 +4,7 @@ components_by_slot:
   - layout_properties: {}
     name: rich_text_1
     properties:
-      content: "### App Setup Page ###\n- Available Curves\n- Position Filter Definition - app table - \n- Aggregation Definition - app table\n- Job Definition - data grid - app table\n"
+      content: "### App Setup Page ###\n- Available Curves\n  - ds hierchy display - commodity, region, ....\n- Position Filter Definition - app table - \n- Aggregation Definition - app table\n- Job Definition - data grid - app table\n"
     type: RichText
 is_package: true
 layout: {type: 'form:homePage'}
