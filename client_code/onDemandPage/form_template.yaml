@@ -10,4 +10,6 @@ components_by_slot:
         - AdHoc Jobs?
     type: RichText
 is_package: true
-layout: {type: 'form:homePage'}
+layout:
+  form_event_bindings: {show: form_show}
+  type: form:homePage

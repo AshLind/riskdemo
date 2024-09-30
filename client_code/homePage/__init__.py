@@ -15,8 +15,13 @@ class homePage(homePageTemplate):
 
   def reset_links(self, **event_args):
     self.positionPage.role = ''
-    self.about_us_link.role = ''
-  
+    self.appSetupPage.role = ''    
+    self.onDemandPage.role = ''
+    self.schedulePage.role = ''
+    self.varResultsPage.role = ''
+    self.stressResultsPage.role = ''
+    self.aboutAppPage.role = ''
+   
   def positionManageButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     open_form('positionPage')
@@ -27,24 +32,20 @@ class homePage(homePageTemplate):
 
   def onDemandButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('positionPage')
+    open_form('onDemandPage')
 
   def scheduleButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('positionPage')
+    open_form('schedulePage')
 
   def aboutAppButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('positionPage')
-
-  def aboutUserButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('positionPage')
+    open_form('aboutAppPage')
 
   def varResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('positionPage')
+    open_form('varResultsPage')
 
   def stressResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('positionPage')
+    open_form('stressResultsPage')

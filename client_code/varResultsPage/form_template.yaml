@@ -1,0 +1,19 @@
+components_by_slot:
+  ContentSlot: []
+  homeContentSlot:
+  - layout_properties: {}
+    name: rich_text_1
+    properties:
+      content: |-
+        ### VaR Results ###
+        - View Generated VaR Results
+          - Selectors for
+            - Aggr Scheme
+            - Correlation Group
+            - Horizon
+        - View Comparisons between Jobs
+    type: RichText
+is_package: true
+layout:
+  form_event_bindings: {show: form_show}
+  type: form:homePage

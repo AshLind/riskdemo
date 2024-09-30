@@ -30,25 +30,20 @@ components:
     name: scheduleButton
     properties: {text: Schedule Analysis}
     type: Link
-  - event_bindings: {click: aboutAppButton_click}
-    layout_properties: {grid_position: 'WGKNAF,KYITNL'}
-    name: aboutAppButton
-    properties: {text: About App}
-    type: Link
-  - event_bindings: {click: aboutUserButton_click}
-    layout_properties: {grid_position: 'NMELCJ,NPSGLA'}
-    name: aboutUserButton
-    properties: {text: About User}
-    type: Link
   - event_bindings: {click: varResultsButton_click}
-    layout_properties: {grid_position: 'KGTJRK,NZHVJZ'}
+    layout_properties: {grid_position: 'WBCWDO,WCRBTD'}
     name: varResultsButton
     properties: {text: VaR Results}
     type: Link
   - event_bindings: {click: stressResultsButton_click}
-    layout_properties: {grid_position: 'TJQVPB,VCKXXZ'}
+    layout_properties: {grid_position: 'LKICLI,BEZKFX'}
     name: stressResultsButton
     properties: {text: Stress Results}
+    type: Link
+  - event_bindings: {click: aboutAppButton_click}
+    layout_properties: {grid_position: 'CGVHHL,IDDUXD'}
+    name: aboutAppButton
+    properties: {text: About App}
     type: Link
   layout_properties: {slot: left-nav}
   name: column_panel_1
@@ -64,6 +59,6 @@ container:
 is_package: true
 slots:
   homeContentSlot:
-    index: 4
+    index: 5
     set_layout_properties: {slot: default}
     target: {name: '', type: container}
