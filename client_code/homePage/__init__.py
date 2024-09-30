@@ -14,13 +14,13 @@ class homePage(homePageTemplate):
     # Any code you write here will run before the form opens.
 
   def reset_links(self, **event_args):
-    self.positionPage.role = ''
-    self.appSetupPage.role = ''    
-    self.onDemandPage.role = ''
-    self.schedulePage.role = ''
-    self.varResultsPage.role = ''
-    self.stressResultsPage.role = ''
-    self.aboutAppPage.role = ''
+    self.positionManageButton.role = ''
+    self.appSetupButton.role = ''    
+    self.onDemandButton.role = ''
+    self.scheduleButton.role = ''
+    self.varResultsButton.role = ''
+    self.stressResultsButton.role = ''
+    self.aboutAppButton.role = ''
    
   def positionManageButton_click(self, **event_args):
     """This method is called when the link is clicked"""
