@@ -1,7 +1,12 @@
 components_by_slot:
   ContentSlot: []
   homeContentSlot:
-  - layout_properties: {}
+  - components:
+    - layout_properties: {}
+      name: label_1
+      properties: {text: Working on database add.}
+      type: Label
+    layout_properties: {}
     name: rich_text_1
     properties:
       content: "### App Setup Page ###\n- Available Curves\n  - ds hierchy display - commodity, region, ....\n- Position Filter Definition - app table - \n- Aggregation Definition - app table\n- Job Definition - data grid - app table\n- View User Info"
