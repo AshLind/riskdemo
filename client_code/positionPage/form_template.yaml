@@ -1,7 +1,8 @@
 components_by_slot:
   ContentSlot: []
   homeContentSlot:
-  - layout_properties: {}
+  - components: []
+    layout_properties: {}
     name: rich_text_1
     properties:
       content: |-
