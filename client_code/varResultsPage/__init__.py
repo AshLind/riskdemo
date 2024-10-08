@@ -12,7 +12,7 @@ class varResultsPage(varResultsPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    fig = anvil.server.call('create_fig') 
+    fig2007, fig2002 = anvil.server.call('create_fig') 
     self.plot_1.figure = fig2007
     self.plot_2.figure = fig2002
     

@@ -52,6 +52,6 @@ class homePage(homePageTemplate):
     """This method is called when the link is clicked"""
     open_form('stressResultsPage')
 
-  def form_show(self, **event_args):
-    """This method is called when the form is shown on the screen"""
-    self.layout.reset_links()
+  def aboutAppButton_show(self, **event_args):
+    """This method is called when the Link is shown on the screen"""
+    pass

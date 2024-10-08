@@ -38,4 +38,5 @@ def create_fig():
 
   fig2007.update_layout(margin = dict(t=50, l=25, r=25, b=25))
   fig2002.update_layout(margin = dict(t=50, l=25, r=25, b=25))
+  
   return fig2007, fig2002
