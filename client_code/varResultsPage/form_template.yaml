@@ -1,7 +1,12 @@
 components_by_slot:
   ContentSlot: []
   homeContentSlot:
-  - layout_properties: {}
+  - components:
+    - layout_properties: {}
+      name: plot_1
+      properties: {height: '800'}
+      type: Plot
+    layout_properties: {}
     name: rich_text_1
     properties:
       content: |-
