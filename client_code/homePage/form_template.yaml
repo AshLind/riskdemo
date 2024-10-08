@@ -11,39 +11,39 @@ components:
   - event_bindings: {click: positionManageButton_click}
     layout_properties: {grid_position: 'OTIAFQ,WTBCKC'}
     name: positionManageButton
-    properties: {text: Position Management}
+    properties: {col_spacing: small, text: Position Management}
     type: Link
   - components: []
     event_bindings: {click: appSetupButton_click}
     layout_properties: {grid_position: 'EEZRXL,GWVINX'}
     name: appSetupButton
-    properties: {text: App Setup}
+    properties: {bold: false, col_spacing: small, text: App Setup}
     type: Link
   - components: []
     event_bindings: {click: onDemandButton_click}
     layout_properties: {grid_position: 'HXLDPB,CCCTXW'}
     name: onDemandButton
-    properties: {align: left, text: On Demand Analysis}
+    properties: {align: left, col_spacing: small, text: On Demand Analysis}
     type: Link
   - event_bindings: {click: scheduleButton_click}
     layout_properties: {grid_position: 'TMLVNR,CLBLJF'}
     name: scheduleButton
-    properties: {text: Schedule Analysis}
+    properties: {col_spacing: small, text: Schedule Analysis}
     type: Link
   - event_bindings: {click: varResultsButton_click}
     layout_properties: {grid_position: 'WBCWDO,WCRBTD'}
     name: varResultsButton
-    properties: {text: VaR Results}
+    properties: {col_spacing: small, text: VaR Results}
     type: Link
   - event_bindings: {click: stressResultsButton_click}
     layout_properties: {grid_position: 'LKICLI,BEZKFX'}
     name: stressResultsButton
-    properties: {text: Stress Results}
+    properties: {col_spacing: small, text: Stress Results}
     type: Link
   - event_bindings: {click: aboutAppButton_click, show: aboutAppButton_show}
     layout_properties: {grid_position: 'CGVHHL,IDDUXD'}
     name: aboutAppButton
-    properties: {text: About App}
+    properties: {col_spacing: small, text: About App}
     type: Link
   layout_properties: {slot: left-nav}
   name: column_panel_1

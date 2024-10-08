@@ -1,20 +1,32 @@
 components_by_slot:
   ContentSlot: []
   homeContentSlot:
-  - components: []
-    layout_properties: {}
-    name: rich_text_1
-    properties:
-      content: |-
-        ### VaR Results ###
-        - View Generated VaR Results
-          - Selectors for
-            - Aggr Scheme
-            - Correlation Group
-            - Horizon
-        - View Comparisons between Jobs
-    type: RichText
   - components:
+    - layout_properties: {col_xs: 5, row: TOCTXM, width_xs: 2}
+      name: outlined_button_1
+      properties: {role: outlined-button, text: outlined_button_1}
+      type: Button
+    - layout_properties: {col_xs: 7, row: TOCTXM, width_xs: 2}
+      name: outlined_button_2
+      properties: {align: center, role: outlined-button, text: outlined_button_2}
+      type: Button
+    - layout_properties: {col_xs: 9, row: TOCTXM, width_xs: 2}
+      name: outlined_button_3
+      properties: {role: outlined-button, text: outlined_button_3}
+      type: Button
+    - components: []
+      layout_properties: {col_xs: 0, row: ZLZAJD, width_xs: 5}
+      name: rich_text_1
+      properties:
+        content: |-
+          ### VaR Results ###
+          - View Generated VaR Results
+            - Selectors for
+              - Aggr Scheme
+              - Correlation Group
+              - Horizon
+          - View Comparisons between Jobs
+      type: RichText
     - layout_properties: {col_xs: 0, row: AJDYDI, width_xs: 6}
       name: plot_1
       properties: {height: 471}
