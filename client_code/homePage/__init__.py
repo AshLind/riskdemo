@@ -55,3 +55,8 @@ class homePage(homePageTemplate):
   def aboutAppButton_show(self, **event_args):
     """This method is called when the Link is shown on the screen"""
     pass
+
+  def form_show(self, **event_args):
+    """This method is called when the form is shown on the screen"""
+    self.layout.reset_links()
+    open_form('aboutAppPage')
