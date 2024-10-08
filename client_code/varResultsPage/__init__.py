@@ -13,7 +13,8 @@ class varResultsPage(varResultsPageTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     fig = anvil.server.call('create_fig') 
-    self.plot_1.figure = fig
+    self.plot_1.figure = fig2007
+    self.plot_2.figure = fig2002
     
 
     # Any code you write here will run before the form opens.

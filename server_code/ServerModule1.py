@@ -23,13 +23,19 @@ import numpy as np
 
 @anvil.server.callable
 def create_fig():
-  df = px.data.gapminder().query("year == 2007")
+  df2007 = px.data.gapminder().query("year == 2007")
+  df2002 = px.data.gapminder().query("year == 2002")
 
-  fig = px.treemap(df, path=[px.Constant("world"), 'continent', 'country'], values='pop',
+  fig2007 = px.treemap(df2007, path=[px.Constant("world"), 'continent', 'country'], values='pop',
                   color='lifeExp', hover_data=['iso_alpha'],
                   color_continuous_scale='RdBu',
-                  color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
+                  color_continuous_midpoint=np.average(df2007['lifeExp'], weights=df2007['pop']))
 
+  fig2002 = px.treemap(df2002, path=[px.Constant("world"), 'continent', 'country'], values='pop',
+                  color='lifeExp', hover_data=['iso_alpha'],
+                  color_continuous_scale='RdBu',
+                  color_continuous_midpoint=np.average(df2002['lifeExp'], weights=df2002['pop']))
 
-  fig.update_layout(margin = dict(t=50, l=25, r=25, b=25))
-  return fig
+  fig2007.update_layout(margin = dict(t=50, l=25, r=25, b=25))
+  fig2002.update_layout(margin = dict(t=50, l=25, r=25, b=25))
+  return fig2007, fig2002

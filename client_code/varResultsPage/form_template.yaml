@@ -1,11 +1,7 @@
 components_by_slot:
   ContentSlot: []
   homeContentSlot:
-  - components:
-    - layout_properties: {}
-      name: plot_1
-      properties: {height: '800'}
-      type: Plot
+  - components: []
     layout_properties: {}
     name: rich_text_1
     properties:
@@ -18,6 +14,19 @@ components_by_slot:
             - Horizon
         - View Comparisons between Jobs
     type: RichText
+  - components:
+    - layout_properties: {col_xs: 0, row: AJDYDI, width_xs: 6}
+      name: plot_1
+      properties: {height: 471}
+      type: Plot
+    - layout_properties: {col_xs: 6, row: AJDYDI, width_xs: 6}
+      name: plot_2
+      properties: {height: 464}
+      type: Plot
+    layout_properties: {}
+    name: grid_panel_1
+    properties: {}
+    type: GridPanel
 is_package: true
 layout:
   form_event_bindings: {show: form_show}
