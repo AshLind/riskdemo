@@ -36,7 +36,7 @@ def create_fig():
                   color_continuous_scale='RdBu',
                   color_continuous_midpoint=np.average(df2002['lifeExp'], weights=df2002['pop']))
 
-  fig2007.update_layout(margin = dict(t=50, l=25, r=25, b=25))
-  fig2002.update_layout(margin = dict(t=50, l=25, r=25, b=25))
+  fig2007.update_layout(margin = dict(t=25, l=25, r=25, b=25))
+  fig2002.update_layout(margin = dict(t=25, l=25, r=25, b=25))
   
   return fig2007, fig2002
