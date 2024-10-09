@@ -25,6 +25,7 @@ import numpy as np
 def create_fig():
   df2007 = px.data.gapminder().query("year == 2007")
   df2002 = px.data.gapminder().query("year == 2002")
+  df1952 = px.data.gapminder().query("year == 1952")
 
   fig2007 = px.treemap(df2007, path=[px.Constant("world"), 'continent', 'country'], values='pop',
                   color='lifeExp', hover_data=['iso_alpha'],
@@ -35,8 +36,14 @@ def create_fig():
                   color='lifeExp', hover_data=['iso_alpha'],
                   color_continuous_scale='RdBu',
                   color_continuous_midpoint=np.average(df2002['lifeExp'], weights=df2002['pop']))
+  
+  fig1952 = px.treemap(df1952, path=[px.Constant("world"), 'continent', 'country'], values='pop',
+                  color='lifeExp', hover_data=['iso_alpha'],
+                  color_continuous_scale='RdBu',
+                  color_continuous_midpoint=np.average(df1952['lifeExp'], weights=df1952['pop']))
 
   fig2007.update_layout(margin = dict(t=25, l=25, r=25, b=25))
   fig2002.update_layout(margin = dict(t=25, l=25, r=25, b=25))
+  fig1952.update_layout(margin = dict(t=25, l=25, r=25, b=25))
   
-  return fig2007, fig2002
+  return fig2007, fig2002, fig1952

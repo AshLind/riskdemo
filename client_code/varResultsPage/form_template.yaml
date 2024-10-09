@@ -15,25 +15,24 @@ components_by_slot:
               - Horizon
           - View Comparisons between Jobs
       type: RichText
-    - layout_properties: {col_xs: 6, row: VMBNSN, width_xs: 2}
+    - event_bindings: {click: outlined_button_1_click}
+      layout_properties: {col_xs: 6, row: VMBNSN, width_xs: 2}
       name: outlined_button_1
       properties: {role: outlined-button, text: outlined_button_1, visible: true}
       type: Button
-    - layout_properties: {col_xs: 8, row: VMBNSN, width_xs: 2}
+    - event_bindings: {click: outlined_button_2_click}
+      layout_properties: {col_xs: 8, row: VMBNSN, width_xs: 2}
       name: outlined_button_2
       properties: {align: center, role: outlined-button, text: outlined_button_2}
       type: Button
-    - layout_properties: {col_xs: 10, row: VMBNSN, width_xs: 2}
+    - event_bindings: {click: outlined_button_3_click}
+      layout_properties: {col_xs: 10, row: VMBNSN, width_xs: 2}
       name: outlined_button_3
       properties: {role: outlined-button, text: outlined_button_3}
       type: Button
-    - layout_properties: {col_xs: 0, row: AJDYDI, width_xs: 6}
+    - layout_properties: {col_xs: 0, row: AJDYDI, width_xs: 11}
       name: plot_1
       properties: {height: 471}
-      type: Plot
-    - layout_properties: {col_xs: 6, row: AJDYDI, width_xs: 6}
-      name: plot_2
-      properties: {height: 464}
       type: Plot
     layout_properties: {}
     name: grid_panel_1

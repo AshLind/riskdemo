@@ -379,8 +379,9 @@ color: %color:On Primary Container%;
 }
 
 .designer .nav-holder .left-nav > .anvil-component {
-  min-width: 160px;
+  min-width: 100px;
 }
+/* 100 changed from 160px  */
 
 .nav-holder .left-nav > .anvil-component {
   margin-top: 0;
