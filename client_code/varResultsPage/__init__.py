@@ -35,8 +35,8 @@ class varResultsPage(varResultsPageTemplate):
 
   def outlined_button_3_click(self, **event_args):
     """This method is called when the button is clicked"""
-    fig1952 = anvil.server.call('create_fig', 1952)  
-    self.plot_1.figure = fig1952
+    sunfig = anvil.server.call('create_fig', 1952)  
+    self.plot_1.figure = sunfig
     pass
       
 
