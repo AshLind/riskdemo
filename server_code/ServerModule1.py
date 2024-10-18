@@ -47,9 +47,9 @@ def create_fig():
                   color_continuous_scale='RdBu',
                   color_continuous_midpoint=np.average(df1952['lifeExp'], weights=df1952['pop']))
 
-  dfmtm = pd.read_csv(data_files['sunburstdata.csv'])
+  dfmtm = pd.read_csv(data_files['sunburstvar.csv'])
   
-  sunfig =go.Figure(go.Sunburst(ids=dfmtm['ID'],labels=dfmtm['ID'],  parents=dfmtm['Parent'], values=dfmtm['SumVaR'], branchvalues="total" ))
+  sunfig =go.Figure(go.Sunburst(ids=dfmtm['ID'],labels=dfmtm['ID'],  parents=dfmtm['Parent'], values=dfmtm['VaR'], branchvalues="total" ))
   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
   fig2007.update_layout(margin = dict(t=25, l=25, r=25, b=25))
   fig2002.update_layout(margin = dict(t=25, l=25, r=25, b=25))
