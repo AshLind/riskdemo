@@ -29,7 +29,10 @@ db_schema:
       type: string
     server: full
     title: Users
-dependencies: []
+dependencies:
+- dep_id: dep_odynrg9h8i44r
+  resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme, package_name: m3}
+  version: {version_tag: v1.2.1}
 metadata: {logo_img: 'asset:AshLind-Logo-Only.png'}
 name: RiskDemo
 native_deps: null
@@ -38,8 +41,9 @@ renamed: true
 runtime_options:
   client_version: '3'
   legacy_features: {__dict__: true, bootstrap3: true, class_names: true, root_container: true}
-  server_spec: {base: python310-standard}
-  server_version: python3-sandbox
+  server_spec: null
+  server_spec_disabled: {base: python310-standard, requirements: ''}
+  server_version: python3-full
   version: 3
 services:
 - client_config: {}
