@@ -14,14 +14,16 @@ class RiskDemo(RiskDemoTemplate):
 
     # Any code you write here will run before the form opens.
 
+    # Any code you write here will run before the form opens.
+
   def reset_links(self, **event_args):
-    self.positionManageButton.role = ''
-    self.appSetupButton.role = ''    
-    self.onDemandButton.role = ''
-    self.scheduleButton.role = ''
-    self.varResultsButton.role = ''
-    self.stressResultsButton.role = ''
-    self.aboutAppButton.role = ''
+    self.PositionButton.role = ''
+    self.SetupButton.role = ''    
+    self.OnDemandButton.role = ''
+    self.ScheduleButton.role = ''
+    self.VaRResultsButton.role = ''
+    self.StressResultsButton.role = ''
+    self.AboutButton.role = ''
   
   def HomeButton_click(self, **event_args):
     """This method is called when the link is clicked"""
@@ -54,5 +56,3 @@ class RiskDemo(RiskDemoTemplate):
   def StressResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     open_form('StressResultsPage')
-
-
