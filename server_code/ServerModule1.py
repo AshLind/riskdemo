@@ -47,9 +47,31 @@ def create_fig():
                   color_continuous_scale='RdBu',
                   color_continuous_midpoint=np.average(df1952['lifeExp'], weights=df1952['pop']))
 
-  dfmtm = pd.read_csv(data_files['sunburstvar.csv'])
+  # dfmtm = pd.read_csv(data_files['sunburstvar.csv'])
   
-  sunfig =go.Figure(go.Sunburst(ids=dfmtm['ID'],labels=dfmtm['ID'],  parents=dfmtm['Parent'], values=dfmtm['VaR'], branchvalues="total" ))
+  # sunfig =go.Figure(go.Sunburst(ids=dfmtm['ID'],labels=dfmtm['ID'],  parents=dfmtm['Parent'], values=dfmtm['VaR'], branchvalues="total" ))
+  
+  
+  sunfig =go.Figure(go.Sunburst(ids=[
+    "North America", "Europe", "Australia", "North America - Football", "Soccer",
+    "North America - Rugby", "Europe - Football", "Rugby",
+    "Europe - American Football","Australia - Football", "Association",
+    "Australian Rules", "Autstralia - American Football", "Australia - Rugby",
+    "Rugby League", "Rugby Union"
+  ],
+  labels= [
+    "North<br>America", "Europe", "Australia", "Football", "Soccer", "Rugby",
+    "Football", "Rugby", "American<br>Football", "Football", "Association",
+    "Australian<br>Rules", "American<br>Football", "Rugby", "Rugby<br>League",
+    "Rugby<br>Union"
+  ],
+  parents=[
+    "", "", "", "North America", "North America", "North America", "Europe",
+    "Europe", "Europe","Australia", "Australia - Football", "Australia - Football",
+    "Australia - Football", "Australia - Football", "Australia - Rugby",
+    "Australia - Rugby"
+  ],
+  ))
   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
   fig2007.update_layout(margin = dict(t=25, l=25, r=25, b=25))
   fig2002.update_layout(margin = dict(t=25, l=25, r=25, b=25))
