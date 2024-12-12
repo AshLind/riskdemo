@@ -14,45 +14,5 @@ class RiskDemo(RiskDemoTemplate):
 
     # Any code you write here will run before the form opens.
 
-    # Any code you write here will run before the form opens.
 
-  def reset_links(self, **event_args):
-    self.PositionButton.role = ''
-    self.SetupButton.role = ''    
-    self.OnDemandButton.role = ''
-    self.ScheduleButton.role = ''
-    self.VaRResultsButton.role = ''
-    self.StressResultsButton.role = ''
-    self.AboutButton.role = ''
   
-  def HomeButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('RiskDemo')
-  
-  def AboutButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('AboutPage')
-    
-  def PositionButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('PositionPage')
-
-  def SetupButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('SetupPage')
-
-  def OnDemandButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('OnDemandPage')
-
-  def ScheduleButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('SchedulePage')
-
-  def VaRResultsButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('VaRResultsPage')
-
-  def StressResultsButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    open_form('StressResultsPage')

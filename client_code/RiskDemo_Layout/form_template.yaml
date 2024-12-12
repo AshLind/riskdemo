@@ -48,7 +48,8 @@ events:
 - {default_event: true, name: event}
 is_package: true
 layout: {type: 'form:dep_odynrg9h8i44r:Layouts.NavigationRailLayout'}
-properties: []
+properties:
+- {default_binding_prop: true, default_value: '', important: true, name: prop, type: string}
 slots:
   content:
     index: 0

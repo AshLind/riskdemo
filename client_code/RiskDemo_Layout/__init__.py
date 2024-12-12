@@ -12,7 +12,7 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     self.layout.navigation_rail_vertical_align = "center"
-    self.layout.navigation_rail_collapse_to = "True"
+    self.layout.show_sidesheet = False
 
     # Any code you write here will run before the form opens.
 
