@@ -1,9 +1,0 @@
-components_by_slot:
-  navigation:
-  - data_bindings: []
-    layout_properties: {}
-    name: button_menu_1
-    properties: {}
-    type: form:dep_odynrg9h8i44r:_Components.ButtonMenu
-is_package: true
-layout: {type: 'form:dep_odynrg9h8i44r:Layouts.NavigationRailLayout'}
