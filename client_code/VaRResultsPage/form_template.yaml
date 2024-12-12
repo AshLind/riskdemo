@@ -1,9 +1,9 @@
 components_by_slot:
   content:
   - layout_properties: {}
-    name: text_box_1
-    properties: {}
-    type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    name: heading_1
+    properties: {text: VaR Results}
+    type: form:dep_odynrg9h8i44r:_Components.Heading
   navigation:
   - data_bindings:
     - {code: '', property: trailing_icon, writeback: false}
