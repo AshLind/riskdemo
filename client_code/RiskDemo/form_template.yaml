@@ -6,3 +6,4 @@ components_by_slot:
     type: form:dep_odynrg9h8i44r:_Components.Heading
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
+slots: {}

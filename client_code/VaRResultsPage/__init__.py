@@ -17,3 +17,23 @@ class VaRResultsPage(VaRResultsPageTemplate):
     """This method is called when the form is shown on the page"""
     self.reset_links()
     self.VaRResultsButton.role = 'selected'
+
+    
+  def outlined_button_1_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    fig, sunfig = anvil.server.call('create_fig', 2007)  
+    self.plot_1.figure = fig
+    pass
+
+  def outlined_button_2_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    fig, sunfig = anvil.server.call('create_fig',2002)  
+    self.plot_1.figure = fig
+    pass
+
+  def outlined_button_3_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    fig, sunfig = anvil.server.call('create_fig', 1952)  
+    self.plot_1.figure = sunfig
+    pass
+      

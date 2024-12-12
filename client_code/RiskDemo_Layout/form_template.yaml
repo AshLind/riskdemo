@@ -38,7 +38,8 @@ components_by_slot:
     name: StressResultsButton
     properties: {leading_icon: 'mi:airwave'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - event_bindings: {click: AboutButton_click}
+  - data_bindings: []
+    event_bindings: {click: AboutButton_click}
     layout_properties: {}
     name: AboutButton
     properties: {leading_icon: 'mi:shield_question'}
