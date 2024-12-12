@@ -11,6 +11,8 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    self.layout.navigation_rail_vertical_align = "center"
+    navigation_rail_collapse_to = "True"
 
     # Any code you write here will run before the form opens.
 
