@@ -23,19 +23,19 @@ class varResultsPage(varResultsPageTemplate):
 
   def outlined_button_1_click(self, **event_args):
     """This method is called when the button is clicked"""
-    fig2007 = anvil.server.call('create_fig', 2007)  
-    self.plot_1.figure = fig2007
+    fig, sunfig = anvil.server.call('create_fig', 2007)  
+    self.plot_1.figure = fig
     pass
 
   def outlined_button_2_click(self, **event_args):
     """This method is called when the button is clicked"""
-    fig2002 = anvil.server.call('create_fig',2002)  
-    self.plot_1.figure = fig2002
+    fig, sunfig = anvil.server.call('create_fig',2002)  
+    self.plot_1.figure = fig
     pass
 
   def outlined_button_3_click(self, **event_args):
     """This method is called when the button is clicked"""
-    sunfig = anvil.server.call('create_fig', 1952)  
+    fig, sunfig = anvil.server.call('create_fig', 1952)  
     self.plot_1.figure = sunfig
     pass
       
