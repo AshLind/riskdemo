@@ -16,4 +16,4 @@ class AboutPage(AboutPageTemplate):
   def form_show(self, **event_args):
     """This method is called when the form is shown on the screen"""
     self.layout.reset_links()
-    self.layout.aboutButton.role = 'selected'
+    self.layout.AboutButton.role = 'selected'

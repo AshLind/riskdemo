@@ -11,7 +11,8 @@ components_by_slot:
     name: HomeButton
     properties: {leading_icon: 'mi:home'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - layout_properties: {}
+  - event_bindings: {click: SetupButton_click}
+    layout_properties: {}
     name: SetupButton
     properties: {leading_icon: 'mi:settings'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem

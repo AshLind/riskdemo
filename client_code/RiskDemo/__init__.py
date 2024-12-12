@@ -13,3 +13,46 @@ class RiskDemo(RiskDemoTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+
+  def reset_links(self, **event_args):
+    self.positionManageButton.role = ''
+    self.appSetupButton.role = ''    
+    self.onDemandButton.role = ''
+    self.scheduleButton.role = ''
+    self.varResultsButton.role = ''
+    self.stressResultsButton.role = ''
+    self.aboutAppButton.role = ''
+  
+  def HomeButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('RiskDemo')
+  
+  def AboutButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('AboutPage')
+    
+  def PositionButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('PositionPage')
+
+  def SetupButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('SetupPage')
+
+  def OnDemandButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('OnDemandPage')
+
+  def ScheduleButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('SchedulePage')
+
+  def VaRResultsButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('VaRResultsPage')
+
+  def StressResultsButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('StressResultsPage')
+
+
