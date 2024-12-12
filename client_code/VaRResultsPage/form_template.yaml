@@ -4,6 +4,27 @@ components_by_slot:
     name: heading_1
     properties: {text: VaR Results}
     type: form:dep_odynrg9h8i44r:_Components.Heading
+  - components:
+    - event_bindings: {click: outlined_button_1_click}
+      name: outlined_button_1
+      properties: {role: outlined-button, text: outlined_button_1}
+      type: Button
+    - event_bindings: {click: outlined_button_2_click}
+      name: outlined_button_2
+      properties: {role: outlined-button, text: outlined_button_2}
+      type: Button
+    - event_bindings: {click: outlined_button_3_click}
+      name: outlined_button_3
+      properties: {role: outlined-button, text: outlined_button_3}
+      type: Button
+    layout_properties: {}
+    name: flow_panel_1
+    properties: {}
+    type: FlowPanel
+  - layout_properties: {}
+    name: plot_1
+    properties: {}
+    type: Plot
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
