@@ -4,6 +4,24 @@ components_by_slot:
     name: heading_1
     properties: {text: Stress Results}
     type: form:dep_odynrg9h8i44r:_Components.Heading
+  - components:
+    - layout_properties: {slot: card-content-slot}
+      name: plot_1
+      properties: {}
+      type: Plot
+    - components:
+      - layout_properties: {slot: card-content-container-slot}
+        name: card_content_container_2
+        properties: {}
+        type: form:dep_odynrg9h8i44r:_Components.Card.CardContentContainer
+      layout_properties: {slot: card-content-slot}
+      name: card_content_container_1
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Card.CardContentContainer
+    layout_properties: {}
+    name: interactive_card_1
+    properties: {}
+    type: form:dep_odynrg9h8i44r:_Components.InteractiveCard
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
