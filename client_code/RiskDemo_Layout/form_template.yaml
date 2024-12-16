@@ -44,6 +44,21 @@ components_by_slot:
     name: AboutButton
     properties: {leading_icon: 'mi:shield_question'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
+  sidesheet:
+  - components:
+    - layout_properties: {slot: anvil-m3-sidesheet-title}
+      name: heading_1
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Heading
+    - layout_properties: {slot: anvil-m3-sidesheet-close-button}
+      name: icon_button_1
+      properties: {icon: 'mi:close'}
+      type: form:dep_odynrg9h8i44r:_Components.IconButton
+    data_bindings: []
+    layout_properties: {}
+    name: sidesheet_content_1
+    properties: {}
+    type: form:dep_odynrg9h8i44r:_Components.SidesheetContent
 events:
 - {default_event: true, name: event}
 is_package: true
