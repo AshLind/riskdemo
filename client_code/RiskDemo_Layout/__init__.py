@@ -11,20 +11,20 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.layout.navigation_rail_vertical_align = "center"
+    self.layout.navigation_rail_vertical_align = "top"
     self.layout.show_sidesheet = False
+    self.HomeButton.selected = False
+    self.OnDemandButton.selected = False
+    self.PositionButton.selected = False
+    self.ScheduleButton.selected = False
+    self.SetupButton.selected = False
+    self.VaRResultsButton.selected = False
+    self.StressResultsButton.selected = False
+
 
     # Any code you write here will run before the form opens.
 
-  def reset_links(self, **event_args):
-    self.PositionButton.role = ''
-    self.SetupButton.role = ''    
-    self.OnDemandButton.role = ''
-    self.ScheduleButton.role = ''
-    self.VaRResultsButton.role = ''
-    self.StressResultsButton.role = ''
-    self.AboutButton.role = ''
-  
+
   def HomeButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     open_form('RiskDemo')
