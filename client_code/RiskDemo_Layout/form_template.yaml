@@ -1,9 +1,7 @@
 components_by_slot:
   content: []
   navigation:
-  - data_bindings:
-    - {code: '', property: trailing_icon, writeback: false}
-    event_bindings: {click: HomeButton_click}
+  - event_bindings: {click: HomeButton_click}
     layout_properties: {}
     name: HomeButton
     properties: {leading_icon: 'mi:home'}
@@ -62,7 +60,9 @@ components_by_slot:
 events:
 - {default_event: true, name: event}
 is_package: true
-layout: {type: 'form:dep_odynrg9h8i44r:Layouts.NavigationRailLayout'}
+layout:
+  properties: {navigation_rail_vertical_align: top}
+  type: form:dep_odynrg9h8i44r:Layouts.NavigationRailLayout
 properties:
 - {default_binding_prop: true, default_value: '', important: true, name: prop, type: string}
 slots:
