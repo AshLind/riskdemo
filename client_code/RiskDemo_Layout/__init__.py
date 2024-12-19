@@ -6,13 +6,14 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
+from ..VaRResultsPage import VaRResultsPage
+from ..StressResultsPage import StressResultsPage
 
 class RiskDemo_Layout(RiskDemo_LayoutTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     self.layout.navigation_rail_vertical_align = "top"
-        
     self.HomeButton.selected = False
     self.AboutButton.selected = False
     self.PositionButton.selected = False

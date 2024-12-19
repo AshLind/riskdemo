@@ -5,10 +5,6 @@ components_by_slot:
     properties: {text: Stress Results}
     type: form:dep_odynrg9h8i44r:_Components.Heading
   - components:
-    - layout_properties: {slot: card-content-slot}
-      name: plot_1
-      properties: {}
-      type: Plot
     - components:
       - layout_properties: {slot: card-content-container-slot}
         name: card_content_container_2
