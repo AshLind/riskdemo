@@ -4,6 +4,10 @@ components_by_slot:
     name: heading_1
     properties: {text: VaR Results}
     type: form:dep_odynrg9h8i44r:_Components.Heading
+  - layout_properties: {}
+    name: grid_panel_1
+    properties: {}
+    type: GridPanel
   - components:
     - event_bindings: {click: outlined_button_1_click}
       name: outlined_button_1
