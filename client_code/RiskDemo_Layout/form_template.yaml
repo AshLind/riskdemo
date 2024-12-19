@@ -44,7 +44,7 @@ components_by_slot:
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   sidesheet:
   - components:
-    - layout_properties: {slot: anvil-m3-sidesheet-footer}
+    - layout_properties: {slot: anvil-m3-sidesheet-title}
       name: heading_1
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.Heading
@@ -69,7 +69,7 @@ slots:
     index: 0
     set_layout_properties: {}
     target: {name: content, type: slot}
-  slot_1:
+  sidesheet:
     index: 0
-    set_layout_properties: {slot: anvil-m3-sidesheet-footer}
-    target: {name: sidesheet_content_1, type: container}
+    set_layout_properties: {}
+    target: {name: sidesheet, type: slot}

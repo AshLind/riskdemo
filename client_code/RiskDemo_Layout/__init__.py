@@ -28,26 +28,32 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
     # Any code you write here will run before the form opens.
   def HomeButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('RiskDemo')
   
   def AboutButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('AboutPage')    
     
   def PositionButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('PositionPage')
 
   def SetupButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('SetupPage')
 
   def OnDemandButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('OnDemandPage')
 
   def ScheduleButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = False
     open_form('SchedulePage')
 
   def VaRResultsButton_click(self, **event_args):
@@ -57,4 +63,5 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
 
   def StressResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = True
     open_form('StressResultsPage')
