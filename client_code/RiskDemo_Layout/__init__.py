@@ -13,6 +13,7 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    self.layout.show_sidesheet = False
     self.layout.navigation_rail_vertical_align = "top"
     self.HomeButton.selected = False
     self.AboutButton.selected = False
@@ -23,9 +24,6 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
     self.VaRResultsButton.selected = False
     self.StressResultsButton.selected = False
     self.AboutButton.selected = False
-
-
-
 
     # Any code you write here will run before the form opens.
   def HomeButton_click(self, **event_args):
@@ -54,6 +52,7 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
 
   def VaRResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
+    self.layout.show_sidesheet = True
     open_form('VaRResultsPage')
 
   def StressResultsButton_click(self, **event_args):

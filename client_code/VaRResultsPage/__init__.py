@@ -12,7 +12,6 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    
   def outlined_button_1_click(self, **event_args):
     """This method is called when the button is clicked"""
     fig, sunfig = anvil.server.call('create_fig', 2007)  

@@ -52,7 +52,6 @@ components_by_slot:
       name: icon_button_1
       properties: {icon: 'mi:close'}
       type: form:dep_odynrg9h8i44r:_Components.IconButton
-    data_bindings: []
     layout_properties: {}
     name: sidesheet_content_1
     properties: {}
