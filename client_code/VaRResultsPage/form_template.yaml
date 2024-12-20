@@ -39,23 +39,6 @@ components_by_slot:
     name: column_panel_1
     properties: {col_widths: '{"JTAOED":20,"QNEWDD":40}'}
     type: ColumnPanel
-  - components:
-    - event_bindings: {click: outlined_button_1_click}
-      name: outlined_button_1
-      properties: {role: outlined-button, text: outlined_button_1}
-      type: Button
-    - event_bindings: {click: outlined_button_2_click}
-      name: outlined_button_2
-      properties: {role: outlined-button, text: outlined_button_2}
-      type: Button
-    - event_bindings: {click: outlined_button_3_click}
-      name: outlined_button_3
-      properties: {role: outlined-button, text: outlined_button_3}
-      type: Button
-    layout_properties: {}
-    name: flow_panel_1
-    properties: {}
-    type: FlowPanel
   - layout_properties: {}
     name: divider_3
     properties: {}
@@ -81,6 +64,10 @@ components_by_slot:
         margin: [null, null, null, '1']
         padding: [null, null, null, '1']
     type: ColumnPanel
+  - layout_properties: {}
+    name: divider_4
+    properties: {}
+    type: form:dep_odynrg9h8i44r:_Components.Divider
   - layout_properties: {}
     name: plot_2
     properties: {}
