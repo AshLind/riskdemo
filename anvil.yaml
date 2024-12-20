@@ -14,6 +14,11 @@ db_schema:
       type: string
     server: full
     title: Files
+  table_3:
+    client: none
+    columns: []
+    server: full
+    title: Table 3
   users:
     client: none
     columns:
