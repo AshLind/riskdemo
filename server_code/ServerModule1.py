@@ -65,9 +65,9 @@ def get_StructureData():
       StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & 
                                 (StructureDF["BusinessDate"] == 19941019) &
                                 (StructureDF["AggScheme"]=='RegionBookStratCrv')]
-      ids = StructureDF['Cell'].to_list()
-      parents = StructureDF['Parent'].to_list()
-      labels = StructureDF['Cell'].to_list()
+      ids = StructureDF['Ucell'].to_list()
+      parents = StructureDF['Uparent'].to_list()
+      labels = StructureDF['Ucell'].to_list()
       text = StructureDF['VaR_Bar'].to_list()
       print(ids)
       return ids, parents, labels, text
