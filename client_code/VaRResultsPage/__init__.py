@@ -13,18 +13,16 @@ class VaRResultsPage(VaRResultsPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
     
     ids, parents, labels, text = anvil.server.call('get_StructureData')
-    print(ids)
 #
     fig=go.Figure(go.Sunburst(
     ids=ids,
     labels=labels,
     parents=parents,
-    text=text,
-    ticks=['inside', 'inside', 'inside', 'inside', 'outside'],
+    text=text,    
     maxdepth=-1))
+    
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
     self.plot_3.figure = fig

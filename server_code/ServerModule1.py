@@ -70,6 +70,5 @@ def get_StructureData():
       parents = StructureDF['Uparent'].to_list()
       labels = StructureDF['Cell'].to_list()
       text = StructureDF['VaR_Bar'].to_list()
-      print(ids)
       return ids, parents, labels, text
   

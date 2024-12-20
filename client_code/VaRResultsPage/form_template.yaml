@@ -7,7 +7,7 @@ components_by_slot:
       type: form:dep_odynrg9h8i44r:_Components.Heading
     - layout_properties: {grid_position: 'UIKDRZ,JTAOED QZDCFB,HKCZBC'}
       name: Select_BusinessDate
-      properties: {bold: true, font_size: 10, tooltip: Business Date}
+      properties: {bold: true, font_size: 14, tooltip: Business Date}
       type: DatePicker
     - layout_properties: {grid_position: 'UIKDRZ,JTAOED GQXUPG,WMHRGS'}
       name: divider_2
@@ -44,38 +44,29 @@ components_by_slot:
       name: Select_Result_Type
       properties: {align: center, icon_position: left, text: Select Result Type}
       type: form:dep_odynrg9h8i44r:_Components.ButtonMenu
-    - layout_properties: {grid_position: 'UIKDRZ,QNEWDD'}
-      name: VaR_Structure
-      properties: {height: '350'}
-      type: Plot
-    layout_properties: {}
-    name: column_panel_1
-    properties: {col_spacing: medium, col_widths: '{"JTAOED":20,"QNEWDD":40}'}
-    type: ColumnPanel
-  - layout_properties: {}
-    name: divider_3
-    properties: {}
-    type: form:dep_odynrg9h8i44r:_Components.Divider
-  - components:
-    - layout_properties: {grid_position: 'GKCJLG,GWNTFH'}
+    - layout_properties: {grid_position: 'UIKDRZ,JTAOED KUSOBS,XVBVVE'}
       name: text_box_1
       properties:
-        label: Aggregation Level
+        label: ' Level'
         label_bold: true
         margin: [null, null, null, '1']
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {grid_position: 'GKCJLG,BXIPGR'}
+    - layout_properties: {grid_position: 'UIKDRZ,JTAOED KUSOBS,QUNNYL'}
       name: slider_1
       properties: {max: 5, min: 1, show_label: true, show_markers: true, value: 2}
       type: form:dep_odynrg9h8i44r:_Components.Slider
+    - layout_properties: {grid_position: 'UIKDRZ,QNEWDD'}
+      name: VaR_Structure
+      properties: {height: '450'}
+      type: Plot
     layout_properties: {}
-    name: column_panel_2
+    name: column_panel_1
     properties:
-      col_spacing: tiny
-      col_widths: '{"BXIPGR":65,"GWNTFH":15}'
+      col_spacing: medium
+      col_widths: '{"JTAOED":20,"QNEWDD":40,"XVBVVE":20,"QUNNYL":40}'
       spacing:
         margin: [null, null, null, '1']
-        padding: [null, null, null, '1']
+        padding: [null, null, null, 0]
     type: ColumnPanel
   - layout_properties: {}
     name: divider_4
