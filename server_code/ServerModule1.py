@@ -1,3 +1,4 @@
+import anvil.facebook.auth
 import anvil.files
 from anvil.files import data_files
 import anvil.users
@@ -67,7 +68,7 @@ def get_StructureData():
                                 (StructureDF["AggScheme"]=='RegionBookStratCrv')]
       ids = StructureDF['Ucell'].to_list()
       parents = StructureDF['Uparent'].to_list()
-      labels = StructureDF['Ucell'].to_list()
+      labels = StructureDF['Cell'].to_list()
       text = StructureDF['VaR_Bar'].to_list()
       print(ids)
       return ids, parents, labels, text

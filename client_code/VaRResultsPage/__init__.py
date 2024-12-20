@@ -1,5 +1,6 @@
 from ._anvil_designer import VaRResultsPageTemplate
 from anvil import *
+import anvil.facebook.auth
 import anvil.server
 import anvil.users
 import anvil.tables as tables
@@ -22,7 +23,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
     labels=labels,
     parents=parents,
     text=text,
-    maxdepth=7))
+    ticks=['inside', 'inside', 'inside', 'inside', 'outside'],
+    maxdepth=-1))
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
     self.plot_3.figure = fig
