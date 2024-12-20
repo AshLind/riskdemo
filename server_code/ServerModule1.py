@@ -62,7 +62,13 @@ def create_fig(year):
 def get_StructureData():
     with open(data_files['VaR_Structure.csv']) as f:
       StructureDF = pd.read_csv(f)
-      StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & (StructureDF["BusinessDate"] == 19941019)]
-      
-      return StructureDF
+      StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & 
+                                (StructureDF["BusinessDate"] == 19941019) &
+                                (StructureDF["AggScheme"]=='RegionBookStratCrv')]
+      ids = StructureDF['Cell'].to_list()
+      parents = StructureDF['Parent'].to_list()
+      labels = StructureDF['Cell'].to_list()
+      text = StructureDF['VaR_Bar'].to_list()
+      print(ids)
+      return ids, parents, labels, text
   

@@ -5,18 +5,15 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+import plotly.graph_objects as go
 
 
 class VaRResultsPage(VaRResultsPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    Structure =  anvil.server.call('get_StructureData')  
-    AggStruct = Structure[Structure["AggScheme"]=='RegionBookStratCrv']
-    ids = AggStruct['Cell']
-    parents = AggStruct['Parent']
-    labels = AggStruct['Cell']
-    text = AggStruct['VaR_Bar']
+    ids, parents, labels, text = anvil.server.call('get_StructureData')
+    print(ids)
 #
     fig=go.Figure(go.Sunburst(
     ids=ids,
@@ -24,8 +21,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
     parents=parents,
     text=text,
     maxdepth=-1))
-    fig.update_layout(margin = dict(t=0, l=0, r=0, b=0.5))
-    self.VaR_Structure
+    fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
+    self.VaR_Structure.figure = fig
     pass
 
   def outlined_button_1_click(self, **event_args):
