@@ -1,3 +1,5 @@
+import anvil.files
+from anvil.files import data_files
 import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
@@ -5,8 +7,7 @@ from anvil.tables import app_tables
 import plotly.graph_objects as go
 import anvil.server
 
-
-import plotly.express as px
+import pandas as pd
 import numpy as np
 
 # This is a server module. It runs on the Anvil server,
@@ -30,7 +31,6 @@ def create_fig(year):
                   color='lifeExp', hover_data=['iso_alpha'],
                   color_continuous_scale='RdBu',
                   color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
-
   fig.update_layout(margin = dict(t=25, l=25, r=25, b=25))
 
 
@@ -54,8 +54,15 @@ def create_fig(year):
     "Australia - Rugby"
   ], ))
   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
-
-
-
-  
+ 
   return fig, sunfig
+
+
+@anvil.server.callable
+def get_StructureData():
+    with open(data_files['VaR_Structure.csv']) as f:
+      StructureDF = pd.read_csv(f)
+      StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & (StructureDF["BusinessDate"] == 19941019)]
+      
+      return StructureDF
+  
