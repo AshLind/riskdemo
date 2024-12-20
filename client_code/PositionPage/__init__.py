@@ -318,4 +318,5 @@ class PositionPage(PositionPageTemplate):
       self.text_area_print.text += f"\n{print_string}"
       return
     self.text_area_print.text += f"{print_string}"
+
     
