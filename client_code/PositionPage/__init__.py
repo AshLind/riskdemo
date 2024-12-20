@@ -41,8 +41,7 @@ class PositionPage(PositionPageTemplate):
     
     if file:
       self.file_loader_1.enabled = False
-      
-      self.process_file_browser(file)
+      self.process_file_server_module(file)
       # getattr(self, RadioButton(group='radioGroup_processing').get_group_value())(file)
       
       self.file_loader_1.enabled = True
@@ -148,6 +147,7 @@ class PositionPage(PositionPageTemplate):
   def process_file_server_module(self, csv_file):
     old_time = time.time()
     readlines = ( line for line in csv_file.get_bytes().split(b"\n"))
+    print(readlines)
     
     #readlines = (x for x in anvil.js.call('$.csv.toArrays', csv_file.get_bytes().decode("utf-8")))
     #readlines = (x for x in anvil.js.call('$.csv.toArrays', csv_file.get_bytes()))
@@ -161,7 +161,7 @@ class PositionPage(PositionPageTemplate):
       header_list = anvil.js.call(
                                   '$.csv.toArray',
                                   next(readlines).decode("utf-8"),
-                                  [separator,('"' if self.check_box_delimiter_quote.checked else "")]
+                                  [separator,("")]
                                     )
       self.parse_data = alert(
                                 header_selection(
@@ -297,7 +297,6 @@ class PositionPage(PositionPageTemplate):
 
   def button_abort_operation_click(self, **event_args):
     self.button_abort_operation.enabled = False
-    self.button_abort_operation2.enabled = False
     self.abort_operation = True
 
   def button_abort_operation2_click(self, **event_args):

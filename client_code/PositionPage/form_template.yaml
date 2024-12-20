@@ -13,7 +13,7 @@ components_by_slot:
     - event_bindings: {change: text_box_table_name_change}
       layout_properties: {grid_position: 'ULXYRH,RXELLW'}
       name: text_box_table_name
-      properties: {label: '', text: Data Table Name}
+      properties: {label: '', placeholder: Data Table Name, text: ''}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
     - layout_properties: {grid_position: 'ULXYRH,XHCCTZ CLYRNK,SDVLDL'}
       name: check_box_delimiter_quote
