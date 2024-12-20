@@ -56,7 +56,6 @@ def create_fig(year):
     "Australia - Rugby"
   ], ))
   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
- 
   return fig, sunfig
 
 
@@ -73,14 +72,10 @@ def get_StructureData():
       text = StructureDF['Structure_Label'].to_list()
       return ids, parents, labels, text
 
-
-
 @anvil.server.callable
 @tables.in_transaction
 def send_rows_to_server(table, rows):
   for insert_row in rows:
-
       table.add_row(**insert_row)
-
   return True
 
