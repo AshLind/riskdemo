@@ -7,6 +7,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import plotly.graph_objects as go
 import anvil.server
+import datetime
 
 import pandas as pd
 import numpy as np
@@ -61,7 +62,7 @@ def create_fig(year):
 
 @anvil.server.callable
 def get_StructureData():
-    with open(data_files['VaR_Structure.csv']) as f:
+    with open(data_files['VaR_Structure_Essential.csv']) as f:
       StructureDF = pd.read_csv(f)
       StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & 
                                 (StructureDF["BusinessDate"] == 19941019) &
@@ -71,4 +72,15 @@ def get_StructureData():
       labels = StructureDF['Cell'].to_list()
       text = StructureDF['Structure_Label'].to_list()
       return ids, parents, labels, text
-  
+
+
+
+@anvil.server.callable
+@tables.in_transaction
+def send_rows_to_server(table, rows):
+  for insert_row in rows:
+
+      table.add_row(**insert_row)
+
+  return True
+
