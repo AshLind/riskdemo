@@ -32,6 +32,7 @@ class PositionPage(PositionPageTemplate):
     
     try:  
       self.add_table = getattr(app_tables, self.text_box_table_name.text)
+      
     except AttributeError as err:
       alert(err, "Unable to Access table")
       self.file_loader_1.clear()
@@ -41,8 +42,8 @@ class PositionPage(PositionPageTemplate):
     if file:
       self.file_loader_1.enabled = False
       
-      #self.process_file(file)
-      getattr(self, RadioButton(group_name='radioGroup_processing').get_group_value())(file)
+      self.process_file_browser(file)
+      # getattr(self, RadioButton(group='radioGroup_processing').get_group_value())(file)
       
       self.file_loader_1.enabled = True
       

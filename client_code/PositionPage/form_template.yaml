@@ -11,34 +11,19 @@ components_by_slot:
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.FileLoader
     - event_bindings: {change: text_box_table_name_change}
-      layout_properties: {grid_position: 'ULXYRH,RXELLW FHKUER,TCQESA'}
+      layout_properties: {grid_position: 'ULXYRH,RXELLW'}
       name: text_box_table_name
       properties: {label: '', text: Data Table Name}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {grid_position: 'ULXYRH,RXELLW UXRHGX,FULSAN'}
-      name: check_box_headers_toggle
-      properties: {text: 'Has Headers?'}
-      type: form:dep_odynrg9h8i44r:_Components.Checkbox
-    - layout_properties: {grid_position: 'ULXYRH,RXELLW DLWIHQ,KULVRL'}
+    - layout_properties: {grid_position: 'ULXYRH,XHCCTZ CLYRNK,SDVLDL'}
       name: check_box_delimiter_quote
       properties: {text: 'Quote Encapsulated?'}
       type: form:dep_odynrg9h8i44r:_Components.Checkbox
-    - components:
-      - event_bindings: {}
-        layout_properties: {}
-        name: radio_button_browser
-        properties: {text: Browser Processing}
-        type: form:dep_odynrg9h8i44r:_Components.RadioButton
-      - event_bindings: {}
-        layout_properties: {}
-        name: radio_button_server
-        properties: {text: Server Processing}
-        type: form:dep_odynrg9h8i44r:_Components.RadioButton
-      layout_properties: {grid_position: 'ULXYRH,XHCCTZ KEPRYB,ATETXR'}
-      name: radioGroup_processing
-      properties: {}
-      type: form:dep_odynrg9h8i44r:_Components.RadioGroupPanel
-    - layout_properties: {grid_position: 'ULXYRH,XHCCTZ VNZFCU,UHUAYH'}
+    - layout_properties: {grid_position: 'ULXYRH,XHCCTZ JMIJOJ,XOMGUF'}
+      name: check_box_headers_toggle
+      properties: {text: 'Has Headers?'}
+      type: form:dep_odynrg9h8i44r:_Components.Checkbox
+    - layout_properties: {grid_position: 'ULXYRH,XHCCTZ RSFAKC,TZGRPR'}
       name: drop_down_separator_select
       properties:
         items: ['comma (,)', tab (\t), space ( ), pipe (|)]
