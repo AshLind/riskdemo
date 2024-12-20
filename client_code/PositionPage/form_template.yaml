@@ -24,21 +24,15 @@ components_by_slot:
       properties: {text: 'Quote Encapsulated?'}
       type: form:dep_odynrg9h8i44r:_Components.Checkbox
     - components:
-      - data_bindings:
-        - {code: radioGroup_processing, property: group, writeback: false}
-        event_bindings: {select: radio_button_browser_select}
-        layout_properties: {slot: default}
+      - event_bindings: {select: radio_button_browser_clicked}
         name: radio_button_browser
-        properties: {selected: true, text: Browser Side}
+        properties: {}
         type: form:dep_odynrg9h8i44r:_Components.RadioButton
-      - data_bindings:
-        - {code: radioGroup_processing, property: group, writeback: false}
-        event_bindings: {select: radio_button_server_clicked}
-        layout_properties: {slot: default}
+      - event_bindings: {select: radio_button_server_clicked}
         name: radio_button_server
-        properties: {selected: false, text: Server Side}
+        properties: {}
         type: form:dep_odynrg9h8i44r:_Components.RadioButton
-      layout_properties: {grid_position: 'ULXYRH,XHCCTZ YYXHPZ,UIHGCL'}
+      layout_properties: {grid_position: 'ULXYRH,XHCCTZ KEPRYB,ATETXR'}
       name: radioGroup_processing
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.RadioGroupPanel

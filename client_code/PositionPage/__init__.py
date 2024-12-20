@@ -304,13 +304,13 @@ class PositionPage(PositionPageTemplate):
     self.button_abort_operation2.enabled = False
     self.abort_operation = True
 
-  def radio_button_browser_clicked(self, **event_args):
-    self.column_panel_browser_table_permissions.visible = True
-    self.column_panel_server_settings.visible = False
+  # def radio_button_browser_clicked(self, **event_args):
+    # self.column_panel_browser_table_permissions.visible = True
+    # self.column_panel_server_settings.visible = False
 
-  def radio_button_server_clicked(self, **event_args):
-    self.column_panel_browser_table_permissions.visible = False
-    self.column_panel_server_settings.visible = True
+  # def radio_button_server_clicked(self, **event_args):
+    # self.column_panel_browser_table_permissions.visible = False
+    # self.column_panel_server_settings.visible = True
 
     
   def print_to_console(self, print_string, newline=True):
