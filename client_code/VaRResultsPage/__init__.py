@@ -43,7 +43,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
-    self.plot_3.figure = fig
+    # self.plot_3.figure = fig
     pass
 
 

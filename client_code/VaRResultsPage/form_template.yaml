@@ -75,10 +75,15 @@ components_by_slot:
     name: divider_4
     properties: {}
     type: form:dep_odynrg9h8i44r:_Components.Divider
-  - layout_properties: {}
-    name: plot_3
-    properties: {height: 440}
-    type: Plot
+  - components:
+    - layout_properties: {slot: card-content-slot}
+      name: card_content_container_1
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Card.CardContentContainer
+    layout_properties: {}
+    name: interactive_card_1
+    properties: {}
+    type: form:dep_odynrg9h8i44r:_Components.InteractiveCard
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
