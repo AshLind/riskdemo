@@ -11,6 +11,24 @@ import datetime
 
 import pandas as pd
 import numpy as np
+import csv as csv
+
+@anvil.server.callable
+def pull_data():
+  return app_tables.some_data.get(name='beatles')['data_file']
+  
+  
+@anvil.server.callable
+def add_table(media):
+  
+    my_bytes=media.get_bytes()
+    my_string = str(my_bytes, 'utf-8')
+    df = pd.read_csv(pd.compat.StringIO(my_string))
+    df = df.replace({pd.np.nan: None})
+    
+    for d in df.to_dict(orient="records"):
+      app_tables.beatles.add_row(**d)
+
 
 # This is a server module. It runs on the Anvil server,
 # rather than in the user's browser.
