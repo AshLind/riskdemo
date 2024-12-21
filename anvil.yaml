@@ -44,6 +44,11 @@ db_schema:
     server: full
     title: Users
   var_structure:
+    client: none
+    columns: []
+    server: full
+    title: var_structure
+  var_structure_empty:
     client: search
     columns:
     - admin_ui: {order: 0, width: 200}
@@ -89,7 +94,7 @@ db_schema:
       name: Structure_Label
       type: string
     server: full
-    title: var_structure
+    title: var_structure_empty
 dependencies:
 - dep_id: dep_odynrg9h8i44r
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme, package_name: m3}
@@ -104,11 +109,11 @@ runtime_options:
   legacy_features: {__dict__: true, bootstrap3: true, class_names: true, root_container: true}
   server_spec: {base: python310-standard}
   server_spec_disabled: {base: python310-standard, requirements: ''}
-  server_version: python3-full
+  server_version: python3-sandbox
   version: 3
 services:
 - client_config: {enable_v2: false}
-  server_config: {}
+  server_config: {auto_create_missing_columns: true}
   source: /runtime/services/tables.yml
 - client_config: {allow_signup: false, confirm_email: true, enable_automatically: true, use_email: true}
   server_config: {user_table: users}

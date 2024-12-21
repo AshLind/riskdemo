@@ -43,7 +43,6 @@ class PositionPage(PositionPageTemplate):
       self.file_loader_1.enabled = False
       self.process_file_server_module(file)
       # getattr(self, RadioButton(group='radioGroup_processing').get_group_value())(file)
-      
       self.file_loader_1.enabled = True
       
 
@@ -147,22 +146,26 @@ class PositionPage(PositionPageTemplate):
   def process_file_server_module(self, csv_file):
     old_time = time.time()
     readlines = ( line for line in csv_file.get_bytes().split(b"\n"))
-    print(readlines)
+    print('checkpt')
     
     #readlines = (x for x in anvil.js.call('$.csv.toArrays', csv_file.get_bytes().decode("utf-8")))
     #readlines = (x for x in anvil.js.call('$.csv.toArrays', csv_file.get_bytes()))
     self.print_to_console(f"File Loaded in {round(time.time() - old_time, 7)} seconds ")
     separator = self.drop_down_separator_select.selected_value
     separator = separator[separator.index("(")+1:separator.index(")")]
+
     
     if self.check_box_headers_toggle.checked  :
-      #header_list = next(readlines)
-      
+      header_listx = next(readlines)
+      print(separator)
+      print(header_listx)
       header_list = anvil.js.call(
                                   '$.csv.toArray',
                                   next(readlines).decode("utf-8"),
-                                  [separator,("")]
+                                  [separator,'"']
                                     )
+      
+      print(header_list)
       self.parse_data = alert(
                                 header_selection(
                                                 header_list=header_list,
