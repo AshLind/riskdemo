@@ -1,0 +1,9 @@
+components_by_slot:
+  content:
+  - event_bindings: {click: button_finish_selection_click}
+    layout_properties: {}
+    name: button_finish_selection
+    properties: {align: center, appearance: tonal, text: Click Here When Done}
+    type: form:dep_odynrg9h8i44r:_Components.Button
+is_package: true
+layout: {type: 'form:RiskDemo_Layout'}
