@@ -1,9 +1,7 @@
 from ._anvil_designer import VaRResultsPageTemplate
 from anvil import *
-import anvil.facebook.auth
 import anvil.server
 import anvil.users
-import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import plotly.graph_objects as go
@@ -43,11 +41,71 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
-    # self.plot_3.figure = fig
     pass
 
 
+  def slider_1_change(self, **event_args):
+    """This method is called when the value of the component is changed"""
+    
+    values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv',
+                                                                        Drill_Level=4,
+                                                                        Level3 = 'Strategy1',
+                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+    labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv',
+                                                                        Drill_Level=4,
+                                                                        Level3 = 'Strategy1',
+                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+    values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv',
+                                                                        Drill_Level=4,
+                                                                        Level3 = 'Strategy1',
+                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+    labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv',
+                                                                        Drill_Level=4,
+                                                                        Level3 = 'Strategy1',
+                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
 
+    data = [
+        # Inner donut
+        go.Pie(values=values_in,
+           labels=labels_in,
+           domain={'x': [0.3, 0.7], 'y': [0.2, 0.8]},
+           hole=0,
+           direction='clockwise',
+           sort=False,
+           showlegend=False,
+           ),
+        # Individual components (outer donut)
+        go.Pie(values=values_out,
+           labels=labels_out,
+           domain={'x': [0.1, 0.9], 'y': [0, 1]},
+           hole=0.75,
+           direction='clockwise',
+           sort=False,
+           showlegend=False,
+           title=dict(text='Reference',
+                      position='top center'
+                      ),
+           )
+        ]
+
+    plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
+    self.plot_3.figure = plt
+
+    
+    pass
+  
 
 
 
@@ -69,4 +127,5 @@ class VaRResultsPage(VaRResultsPageTemplate):
   #   fig, sunfig = anvil.server.call('create_fig', 1952)  
   #   self.plot_1.figure = sunfig
   #   pass
+
       

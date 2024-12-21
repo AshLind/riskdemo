@@ -43,6 +43,83 @@ db_schema:
       type: string
     server: full
     title: Users
+  var_plots:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: AggScheme
+      type: string
+    - admin_ui: {width: 200}
+      name: Label_2
+      type: string
+    - admin_ui: {width: 200}
+      name: Plot_Variables_1
+      type: string
+    - admin_ui: {width: 200}
+      name: Plot_Variables_2
+      type: string
+    - admin_ui: {width: 200}
+      name: AbsPosition
+      type: number
+    - admin_ui: {width: 200}
+      name: Plot_Variables_4
+      type: string
+    - admin_ui: {width: 200}
+      name: Level1
+      type: string
+    - admin_ui: {width: 200}
+      name: MktPosition
+      type: number
+    - admin_ui: {width: 200}
+      name: Level2
+      type: string
+    - admin_ui: {width: 200}
+      name: BusinessDate
+      type: string
+    - admin_ui: {width: 200}
+      name: Label_1
+      type: string
+    - admin_ui: {width: 200}
+      name: VaR_Bar
+      type: number
+    - admin_ui: {width: 200}
+      name: JobID
+      type: string
+    - admin_ui: {width: 200}
+      name: Level0
+      type: string
+    - admin_ui: {width: 200}
+      name: SignPos
+      type: string
+    - admin_ui: {width: 200}
+      name: Level4
+      type: string
+    - admin_ui: {width: 200}
+      name: Plot_Variables_3
+      type: string
+    - admin_ui: {order: 17, width: 200}
+      name: Label_4
+      type: string
+    - admin_ui: {width: 200}
+      name: Drill_Level
+      type: number
+    - admin_ui: {width: 200}
+      name: Level3
+      type: string
+    - admin_ui: {width: 200}
+      name: Drill_Variables
+      type: string
+    - admin_ui: {width: 200}
+      name: Label_3
+      type: string
+    - admin_ui: {width: 200}
+      name: Color
+      type: string
+    - admin_ui: {width: 200}
+      name: VaR_Pie
+      type: number
+    server: full
+    title: var_plots
   var_structure:
     client: search
     columns:
