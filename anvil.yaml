@@ -9,7 +9,7 @@ db_schema:
     - admin_ui: {width: 200}
       name: file
       type: media
-    - admin_ui: {order: 2, width: 275}
+    - admin_ui: {width: 275}
       name: file_version
       type: string
     server: full
@@ -46,47 +46,50 @@ db_schema:
   var_structure:
     client: search
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui: {width: 200}
       name: BusinessDate
       type: string
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui: {width: 200}
       name: JobID
       type: string
-    - admin_ui: {order: 2, width: 200}
+    - admin_ui: {width: 200}
       name: Drill_Variables
       type: string
-    - admin_ui: {order: 3, width: 200}
+    - admin_ui: {width: 200}
       name: Drill_Level
       type: number
-    - admin_ui: {order: 4, width: 200}
+    - admin_ui: {width: 200}
       name: Parent
       type: string
-    - admin_ui: {order: 5, width: 200}
+    - admin_ui: {width: 200}
       name: Cell
       type: string
-    - admin_ui: {order: 6, width: 200}
+    - admin_ui: {width: 200}
       name: Uparent
       type: string
-    - admin_ui: {order: 7, width: 200}
+    - admin_ui: {width: 200}
       name: Ucell
       type: string
-    - admin_ui: {order: 8, width: 200}
+    - admin_ui: {width: 200}
       name: MktPosition
       type: number
-    - admin_ui: {order: 9, width: 200}
+    - admin_ui: {width: 200}
       name: AbsPosition
       type: number
-    - admin_ui: {order: 10, width: 200}
+    - admin_ui: {width: 200}
       name: SignPos
       type: string
-    - admin_ui: {order: 11, width: 200}
+    - admin_ui: {width: 200}
       name: VaR_Bar
       type: number
-    - admin_ui: {order: 12, width: 200}
+    - admin_ui: {width: 200}
       name: VaR_Pie
       type: number
-    - admin_ui: {order: 13, width: 200}
+    - admin_ui: {width: 200}
       name: Structure_Label
+      type: string
+    - admin_ui: {width: 200}
+      name: AggScheme
       type: string
     server: full
     title: var_structure

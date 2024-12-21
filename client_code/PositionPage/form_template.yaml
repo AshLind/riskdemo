@@ -11,10 +11,18 @@ components_by_slot:
       properties: {show_state: true}
       type: form:dep_odynrg9h8i44r:_Components.FileLoader
     - event_bindings: {change: text_box_table_name_change}
-      layout_properties: {grid_position: 'ULXYRH,RXELLW'}
+      layout_properties: {grid_position: 'ULXYRH,RXELLW STDAJH,LBLWWZ'}
       name: text_box_table_name
       properties: {label: '', placeholder: Data Table Name, text: ''}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    - layout_properties: {grid_position: 'ULXYRH,RXELLW NDIJIA,DZKOOA'}
+      name: text_box_max_rows
+      properties: {placeholder: '500', text: '500'}
+      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    - layout_properties: {grid_position: 'ULXYRH,RXELLW NDIJIA,IDYDQU'}
+      name: check_box_pause_automatic_increase
+      properties: {text: Pause Automatic Increases}
+      type: form:dep_odynrg9h8i44r:_Components.Checkbox
     - layout_properties: {grid_position: 'ULXYRH,XHCCTZ CLYRNK,SDVLDL'}
       name: check_box_delimiter_quote
       properties: {text: 'Quote Encapsulated?'}
