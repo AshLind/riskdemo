@@ -14,8 +14,17 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     
-    ids, parents, labels, text = anvil.server.call('get_StructureData')
-#
+    # ids, parents, labels, text = anvil.server.call('get_StructureData')
+      # StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & 
+      #                           (StructureDF["BusinessDate"] == 19941019) &
+      #                           (StructureDF["AggScheme"]=='RegionBookStratCrv')]
+      # ids = StructureDF['Ucell'].to_list()
+      # parents = StructureDF['Uparent'].to_list()
+      # labels = StructureDF['Cell'].to_list()
+      # text = StructureDF['Structure_Label'].to_list()
+
+
+    
     fig=go.Figure(go.Sunburst(
     ids=ids,
     labels=labels,
