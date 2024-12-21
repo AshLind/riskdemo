@@ -22,7 +22,7 @@ def pull_data():
 def add_table(media):
   
     my_bytes=media.get_bytes()
-    my_string = str(my_bytes, 'utf-8')
+    my_string = str(my_bytes)
     df = pd.read_csv(pd.compat.StringIO(my_string))
     df = df.replace({pd.np.nan: None})
     
