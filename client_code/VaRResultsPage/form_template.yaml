@@ -5,7 +5,9 @@ components_by_slot:
       name: heading_1
       properties: {text: VaR Results}
       type: form:dep_odynrg9h8i44r:_Components.Heading
-    - layout_properties: {grid_position: 'UIKDRZ,JTAOED QZDCFB,HKCZBC'}
+    - data_bindings:
+      - {code: '', property: date, writeback: false}
+      layout_properties: {grid_position: 'UIKDRZ,JTAOED QZDCFB,HKCZBC'}
       name: Select_BusinessDate
       properties: {bold: true, font_size: 14, tooltip: Business Date}
       type: DatePicker
@@ -13,7 +15,8 @@ components_by_slot:
       name: divider_2
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.Divider
-    - layout_properties: {grid_position: 'UIKDRZ,JTAOED RYPYNW,WLPBNE'}
+    - data_bindings: []
+      layout_properties: {grid_position: 'UIKDRZ,JTAOED RYPYNW,WLPBNE'}
       name: Select_JobID
       properties: {label: JobID, label_bold: true, label_font_size: 14}
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu

@@ -22,9 +22,18 @@ class VaRResultsPage(VaRResultsPageTemplate):
       # parents = StructureDF['Uparent'].to_list()
       # labels = StructureDF['Cell'].to_list()
       # text = StructureDF['Structure_Label'].to_list()
-
-
-    
+    ids = [r['Ucell'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv'))]           
+    labels = [r['Cell'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv'))]
+    parents = [r['Uparent'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv'))]
+    text = [r['Structure_Label'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv'))]
     fig=go.Figure(go.Sunburst(
     ids=ids,
     labels=labels,
