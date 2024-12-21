@@ -156,9 +156,9 @@ class PositionPage(PositionPageTemplate):
 
     
     if self.check_box_headers_toggle.checked  :
-      header_listx = next(readlines)
+      # header_listx = next(readlines)
       print(separator)
-      print(header_listx)
+      # print(header_listx)
       header_list = anvil.js.call(
                                   '$.csv.toArray',
                                   next(readlines).decode("utf-8"),
