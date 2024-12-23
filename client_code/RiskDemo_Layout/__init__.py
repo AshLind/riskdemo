@@ -59,7 +59,7 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
 
   def VaRResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    self.layout.show_sidesheet = False
+    self.layout.show_sidesheet = True
     open_form('VaRResultsPage')
 
   def StressResultsButton_click(self, **event_args):
