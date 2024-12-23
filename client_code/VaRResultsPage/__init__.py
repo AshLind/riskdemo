@@ -103,6 +103,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
     plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
     self.plot_3.figure = plt
     self.plot_4.figure = plt
+    self.plot_5.figure = plt
+    
 
     
     pass
