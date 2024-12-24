@@ -24,6 +24,13 @@ class singlepie(singlepieTemplate):
                                                                         Level3 = 'Strategy1',
                                                                         Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
+    labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+                                                                        BusinessDate='19941019',
+                                                                        AggScheme='RegionBookStratCrv',
+                                                                        Drill_Level=4,
+                                                                        Level3 = 'Strategy1',
+                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
     values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
                                                                         BusinessDate='19941019',
                                                                         AggScheme='RegionBookStratCrv',
@@ -64,4 +71,4 @@ class singlepie(singlepieTemplate):
         ]
     
     plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
-    self.plot_3.figure = plt
+    self.plot_pie.figure = plt
