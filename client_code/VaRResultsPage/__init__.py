@@ -100,9 +100,6 @@ class VaRResultsPage(VaRResultsPageTemplate):
 
     for i in range(1, 6):
         self.flow_panel_1.add_component(singlepie)
-    
-
-    
     pass
   
 
@@ -128,4 +125,3 @@ class VaRResultsPage(VaRResultsPageTemplate):
   #   pass
 
       
-kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
