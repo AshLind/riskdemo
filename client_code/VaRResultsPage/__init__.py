@@ -4,6 +4,8 @@ import anvil.server
 import anvil.users
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from ..singlepie import singlepie
+
 import plotly.graph_objects as go
 
 
@@ -99,7 +101,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # self.plot_5.figure = plt
 
     for i in range(1, 6):
-        self.flow_panel_1.add_component(singlepie)
+        self.flow_panel_2.add_component(singlepie(item=i))
     pass
   
 
