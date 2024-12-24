@@ -47,63 +47,59 @@ class VaRResultsPage(VaRResultsPageTemplate):
   def slider_1_change(self, **event_args):
     """This method is called when the value of the component is changed"""
     
-    values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv',
-                                                                        Drill_Level=4,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
-                                                                        )]
-    labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv',
-                                                                        Drill_Level=4,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
-                                                                        )]
-    values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv',
-                                                                        Drill_Level=4,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
-                                                                        )]
-    labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv',
-                                                                        Drill_Level=4,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
-                                                                        )]
+    # labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+    #                                                                     BusinessDate='19941019',
+    #                                                                     AggScheme='RegionBookStratCrv',
+    #                                                                     Drill_Level=4,
+    #                                                                     Level3 = 'Strategy1',
+    #                                                                     Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
+    #                                                                     )]
+    # values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+    #                                                                     BusinessDate='19941019',
+    #                                                                     AggScheme='RegionBookStratCrv',
+    #                                                                     Drill_Level=4,
+    #                                                                     Level3 = 'Strategy1',
+    #                                                                     Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+    #                                                                     )]
+    # labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
+    #                                                                     BusinessDate='19941019',
+    #                                                                     AggScheme='RegionBookStratCrv',
+    #                                                                     Drill_Level=4,
+    #                                                                     Level3 = 'Strategy1',
+    #                                                                     Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+    #                                                                     )]
 
-    data = [
-        # Inner donut
-        go.Pie(values=values_in,
-           labels=labels_in,
-           domain={'x': [0.3, 0.7], 'y': [0.2, 0.8]},
-           hole=0,
-           direction='clockwise',
-           sort=False,
-           showlegend=False,
-           ),
-        # Individual components (outer donut)
-        go.Pie(values=values_out,
-           labels=labels_out,
-           domain={'x': [0.1, 0.9], 'y': [0, 1]},
-           hole=0.75,
-           direction='clockwise',
-           sort=False,
-           showlegend=False,
-           title=dict(text='Reference',
-                      position='top center'
-                      ),
-           )
-        ]
+    # data = [
+    #     # Inner donut
+    #     go.Pie(values=values_in,
+    #        labels=labels_in,
+    #        domain={'x': [0.3, 0.7], 'y': [0.2, 0.8]},
+    #        hole=0,
+    #        direction='clockwise',
+    #        sort=False,
+    #        showlegend=False,
+    #        ),
+    #     # Individual components (outer donut)
+    #     go.Pie(values=values_out,
+    #        labels=labels_out,
+    #        domain={'x': [0.1, 0.9], 'y': [0, 1]},
+    #        hole=0.75,
+    #        direction='clockwise',
+    #        sort=False,
+    #        showlegend=False,
+    #        title=dict(text='Reference',
+    #                   position='top center'
+    #                   ),
+    #        )
+    #     ]
 
-    plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
-    self.plot_3.figure = plt
-    self.plot_4.figure = plt
-    self.plot_5.figure = plt
+    # plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
+    # self.plot_3.figure = plt
+    # self.plot_4.figure = plt
+    # self.plot_5.figure = plt
+
+    for i in range(1, 6):
+        self.flow_panel_1.add_component(singlepie)
     
 
     
@@ -132,3 +128,4 @@ class VaRResultsPage(VaRResultsPageTemplate):
   #   pass
 
       
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
