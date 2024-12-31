@@ -100,8 +100,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # self.plot_4.figure = plt
     # self.plot_5.figure = plt
 
-    for i in range(1, 2):
-        self.flow_panel_1.add_component(singlepie(item=i, jobid='DailyVaR_19941019'))
+    for i in range(1,5):
+        self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_businessdate='19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
     pass
   
 
