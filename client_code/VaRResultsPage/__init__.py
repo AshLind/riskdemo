@@ -99,9 +99,11 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # self.plot_3.figure = plt
     # self.plot_4.figure = plt
     # self.plot_5.figure = plt
-
+   # items = app_tables.plants.search()
+    self.flow_panel_1.clear()
     for i in range(1,5):
-        self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_businessdate='19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
+      
+      self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_businessdate='19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
     pass
   
 

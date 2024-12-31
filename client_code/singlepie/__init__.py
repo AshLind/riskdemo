@@ -16,7 +16,6 @@ class singlepie(singlepieTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
-    items = app_tables.plants.search()
     values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         BusinessDate=in_businessdate,
                                                                         AggScheme=in_aggscheme,
@@ -70,5 +69,5 @@ class singlepie(singlepieTemplate):
            )
         ]
     
-    plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
+    plt = go.Figure(data=data, layout={'title': 'Pie Title'})
     self.plot_pie.figure = plt
