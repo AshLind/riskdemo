@@ -46,7 +46,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     pass
 
 
-  def slider_1_change(self, **event_args):
+  def Slider_AggLevel_change(self, **event_args):
     """This method is called when the value of the component is changed"""
     
     # labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
@@ -100,8 +100,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
     # self.plot_4.figure = plt
     # self.plot_5.figure = plt
 
-    for i in range(1, 6):
-        self.column_panel_2.add_component(singlepie(item=i))
+    for i in range(1, 2):
+        self.flow_panel_1.add_component(singlepie(item=i, jobid='DailyVaR_19941019'))
     pass
   
 

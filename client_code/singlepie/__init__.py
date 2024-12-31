@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 
 
 class singlepie(singlepieTemplate):
-  def __init__(self, **properties):
+  def __init__(self, jobid, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
