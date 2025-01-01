@@ -22,28 +22,28 @@ class singlepie(singlepieTemplate):
                                                                         )]))
     if in_pie <= len(piedetail):
       if in_drill == 1:
-        values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        values_out = [r['VaR_Pie'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Drill_Level=in_drill,
-                                                                        Level1 = piedetail[in_pie],
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_1 = piedetail[in_pie-1],
                                                                         Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
-        labels_out = [r['Level1'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        labels_out = [r['Level1'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Drill_Level=in_drill,
-                                                                        Level1 = piedetail[in_pie],
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_1 = piedetail[in_pie-1],
                                                                         Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
-        values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        values_in = [r['VaR_Pie'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Drill_Level=in_drill,
-                                                                        Level1 = piedetail[in_pie],
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_1 = piedetail[in_pie-1],
                                                                         Level2 = q.any_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
-        labels_in = [r['Level2'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        labels_in = [r['Level2'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Drill_Level=in_drill,
-                                                                        Level1 = piedetail[in_pie-1],
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_1 = piedetail[in_pie-1],
                                                                         Level2 = q.any_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
       elif in_drill == 2:
