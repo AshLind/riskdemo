@@ -11,34 +11,30 @@ import plotly.graph_objects as go
 
 
 class singlepie(singlepieTemplate):
-  def __init__(self, in_jobid, in_businessdate, in_aggscheme, in_drill, **properties):
+  def __init__(self, in_jobid, in_aggscheme, in_drill, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
     values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
-                                                                        BusinessDate=in_businessdate,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
                                                                         Level3 = 'Strategy1',
                                                                         Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
     labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
-                                                                        BusinessDate=in_businessdate,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
                                                                         Level3 = 'Strategy1',
                                                                         Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
     values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
-                                                                        BusinessDate=in_businessdate,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
                                                                         Level3 = 'Strategy1',
                                                                         Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
     labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
-                                                                        BusinessDate=in_businessdate,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
                                                                         Level3 = 'Strategy1',

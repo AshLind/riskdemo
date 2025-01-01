@@ -20,7 +20,7 @@ components_by_slot:
           label: JobID
           label_bold: true
           label_font_size: 14
-          placeholder: DailyVaR_19941019
+          placeholder: ''
         type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
       - layout_properties: {grid_position: 'RKXQKR,LAYQWB ZSUZJD,TNLTLO'}
         name: Select_AggScheme
@@ -38,45 +38,50 @@ components_by_slot:
         - layout_properties: {grid_position: 'HILZID,TAVYZI'}
           name: Label_AggLevel
           properties:
-            label: ' Level'
+            background_color: theme:Secondary Container
+            enabled: false
+            label: ' Aggr Level'
             label_bold: true
+            label_color: theme:On Background
             margin: [null, null, null, '1']
           type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
         - event_bindings: {change: Slider_AggLevel_change}
           layout_properties: {grid_position: 'ZVBUDH,LQPUKG'}
           name: Slider_AggLevel
-          properties: {max: 5, min: 1, show_label: true, show_markers: true, value: 2}
+          properties: {max: 8, min: 1, show_label: true, show_markers: true, value: 2}
           type: form:dep_odynrg9h8i44r:_Components.Slider
-        - components:
-          - layout_properties: {slot: anvil-m3-buttonMenu-slot}
-            name: ResultTypePie
-            properties: {text: Pie Charts}
-            type: form:dep_odynrg9h8i44r:_Components.MenuItem
-          - layout_properties: {slot: anvil-m3-buttonMenu-slot}
-            name: ResultTypeBar
-            properties: {text: Bar Charts}
-            type: form:dep_odynrg9h8i44r:_Components.MenuItem
-          - layout_properties: {slot: anvil-m3-buttonMenu-slot}
-            name: ResultTypeGrid
-            properties: {text: Data Grid}
-            type: form:dep_odynrg9h8i44r:_Components.MenuItem
-          data_bindings:
-          - {code: '', property: menu_items, writeback: false}
-          layout_properties: {grid_position: 'ZFYYEK,LRFKNR'}
-          name: Select_Result_Type
-          properties: {align: center, icon_position: left, text: Select Result Type}
-          type: form:dep_odynrg9h8i44r:_Components.ButtonMenu
+        - layout_properties: {grid_position: 'GPKXQY,VENLBB'}
+          name: divider_3
+          properties: {}
+          type: form:dep_odynrg9h8i44r:_Components.Divider
+        - layout_properties: {grid_position: 'ZFYYEK,KKWSRP'}
+          name: Select_DisplayType
+          properties: {label: 'Detail Plot Type:', placeholder: Pie}
+          type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+        - event_bindings: {click: Button_Refresh_click}
+          layout_properties: {grid_position: 'ZFYYEK,XAWUFT'}
+          name: Button_Refresh
+          properties:
+            align: right
+            appearance: filled
+            icon: mi:360
+            margin: [null, null, null, null]
+            tooltip: Refresh
+          type: form:dep_odynrg9h8i44r:_Components.IconButton
         layout_properties: {grid_position: 'RKXQKR,LAYQWB FBLKTI,XAGSJL'}
         name: column_panel_7
-        properties: {}
+        properties: {col_widths: '{"KKWSRP":45,"XAWUFT":15}'}
         type: ColumnPanel
       layout_properties: {grid_position: 'HSDUBB,LRDGWX'}
       name: column_panel_6
-      properties: {col_widths: '{"NEPFGM":20,"LAYQWB":20,"GIHWEH":40}'}
+      properties: {col_widths: '{"LAYQWB":15,"GIHWEH":45}'}
       type: ColumnPanel
     layout_properties: {}
     name: column_panel_5
-    properties: {}
+    properties:
+      col_spacing: tiny
+      spacing:
+        padding: [null, null, null, null]
     type: ColumnPanel
   - layout_properties: {}
     name: divider_1
@@ -86,6 +91,10 @@ components_by_slot:
     name: flow_panel_1
     properties: {}
     type: FlowPanel
+  - layout_properties: {}
+    name: grid_panel_1
+    properties: {}
+    type: GridPanel
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}

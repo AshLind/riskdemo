@@ -13,6 +13,19 @@ class VaRResultsPage(VaRResultsPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
+    # Initialize Pulldowns
+    jlist = list(set([(r['JobID']) for r in app_tables.var_structure.search()]))
+    self.Select_JobID.items = jlist
+    alist = list(set([(r['AggScheme']) for r in app_tables.var_structure.search()]))
+    self.Select_AggScheme.items = alist
+    self.Select_DisplayType.items = ['Pie', 'Bar', 'Table']
+    # maxdrill = app_tables.var_structure.search(tables.order_by('Drill_Level', ascending=False))
+    maxdrill = list(set([(r['Drill_Level']) for r in app_tables.var_structure.search(tables.order_by('Drill_Level', ascending=False))]))[0]
+    # df = app_tables.my_datatable.search(tables.order_by('row'), Project= project)
+    print(maxdrill)
+    self.Slider_AggLevel.max = maxdrill - 1
+
+    # [r['JobID'] for r in app_tables.var_structure.search(q.all_of())] 
     
     # ids, parents, labels, text = anvil.server.call('get_StructureData')
       # StructureDF = StructureDF[(StructureDF["JobID"] == 'DailyVaR_19941019') & 
@@ -22,18 +35,22 @@ class VaRResultsPage(VaRResultsPageTemplate):
       # parents = StructureDF['Uparent'].to_list()
       # labels = StructureDF['Cell'].to_list()
       # text = StructureDF['Structure_Label'].to_list()
-    ids = [r['Ucell'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv'))]           
-    labels = [r['Cell'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv'))]
-    parents = [r['Uparent'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv'))]
-    text = [r['Structure_Label'] for r in app_tables.var_structure.search(q.all_of(JobID='DailyVaR_19941019',
-                                                                        BusinessDate='19941019',
-                                                                        AggScheme='RegionBookStratCrv'))]
+   
+    pass
+
+  def Button_Refresh_click(self, **event_args):
+    jobid =  self.Select_JobID.selected_value
+    aggscheme = self.Select_AggScheme.selected_value
+    drill_level = self.Slider_AggLevel.value
+    # Will Allow Business date to be entered to limit choices on JobID's   - BusinessDate='19941019',
+    ids = [r['Ucell'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]           
+    labels = [r['Cell'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    parents = [r['Uparent'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    text = [r['Structure_Label'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
     fig=go.Figure(go.Sunburst(
     ids=ids,
     labels=labels,
@@ -43,67 +60,23 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
+    
+    self.flow_panel_1.clear()
+    for i in range(1,5):
+      self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
+      print(i)
     pass
-
+    
 
   def Slider_AggLevel_change(self, **event_args):
     """This method is called when the value of the component is changed"""
     
-    # labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-    #                                                                     BusinessDate='19941019',
-    #                                                                     AggScheme='RegionBookStratCrv',
-    #                                                                     Drill_Level=4,
-    #                                                                     Level3 = 'Strategy1',
-    #                                                                     Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
-    #                                                                     )]
-    # values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-    #                                                                     BusinessDate='19941019',
-    #                                                                     AggScheme='RegionBookStratCrv',
-    #                                                                     Drill_Level=4,
-    #                                                                     Level3 = 'Strategy1',
-    #                                                                     Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
-    #                                                                     )]
-    # labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID='DailyVaR_19941019',
-    #                                                                     BusinessDate='19941019',
-    #                                                                     AggScheme='RegionBookStratCrv',
-    #                                                                     Drill_Level=4,
-    #                                                                     Level3 = 'Strategy1',
-    #                                                                     Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
-    #                                                                     )]
-
-    # data = [
-    #     # Inner donut
-    #     go.Pie(values=values_in,
-    #        labels=labels_in,
-    #        domain={'x': [0.3, 0.7], 'y': [0.2, 0.8]},
-    #        hole=0,
-    #        direction='clockwise',
-    #        sort=False,
-    #        showlegend=False,
-    #        ),
-    #     # Individual components (outer donut)
-    #     go.Pie(values=values_out,
-    #        labels=labels_out,
-    #        domain={'x': [0.1, 0.9], 'y': [0, 1]},
-    #        hole=0.75,
-    #        direction='clockwise',
-    #        sort=False,
-    #        showlegend=False,
-    #        title=dict(text='Reference',
-    #                   position='top center'
-    #                   ),
-    #        )
-    #     ]
-
-    # plt = go.Figure(data=data, layout={'title': 'Nested Pie Chart'})
-    # self.plot_3.figure = plt
-    # self.plot_4.figure = plt
-    # self.plot_5.figure = plt
    # items = app_tables.plants.search()
     self.flow_panel_1.clear()
     for i in range(1,5):
-      
-      self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_businessdate='19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
+      self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
+      print(i)
+        
     pass
   
 
