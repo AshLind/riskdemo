@@ -60,7 +60,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
-
+    self.flow_panel_1.clear()
     for i in range(1, 25):
       print('Calling Subplot')
       print(i)
