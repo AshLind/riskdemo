@@ -11,37 +11,84 @@ import plotly.graph_objects as go
 
 
 class singlepie(singlepieTemplate):
-  def __init__(self, in_jobid, in_aggscheme, in_drill, **properties):
+  def __init__(self, in_jobid, in_aggscheme, in_drill, in_pie, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
     # Any code you write here will run before the form opens.
-    values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+    piedetail = list(set([(r['Level1']) for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
-                                                                        )]
-    labels_out = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+                                                                        Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]))
+    print(piedetail)
+    if in_pie < 100:
+      if in_drill == 1:
+        values_out = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        Level1 = piedetail[in_pie],
+                                                                        Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
-    values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        labels_out = [r['Level1'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        Level1 = piedetail[in_pie],
+                                                                        Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
-    labels_in = [r['Level4'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+        values_in = [r['VaR_Pie'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
-                                                                        Level3 = 'Strategy1',
-                                                                        Level4 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        Level1 = piedetail[in_pie],
+                                                                        Level2 = q.any_of('VaR_Hedge', 'VaR_Net'))
                                                                         )]
+        labels_in = [r['Level2'] for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill,
+                                                                        Level1 = piedetail[in_pie],
+                                                                        Level2 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+      elif in_drill == 2:
+        piedetail = list(set([(r['Plot_Variables_2']) for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill,
+                                                                        Level2 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]))
+        print('piedetail:')
+        print(piedetail)
+        print(piedetail[in_pie-1])
+        print('in_drill:')
+        print(in_drill)
+        values_out = [r['VaR_Pie'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_2 = piedetail[in_pie-1],
+                                                                        Level3 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+        labels_out = [r['Level3'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_2 = piedetail[in_pie-1],
+                                                                        Level3 = q.none_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+        values_in = [r['VaR_Pie'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_2 = piedetail[in_pie-1],
+                                                                        Level3 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+        labels_in = [r['Level3'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill+1,
+                                                                        Plot_Variables_2 = piedetail[in_pie-1],
+                                                                        Level3 = q.any_of('VaR_Hedge', 'VaR_Net'))
+                                                                        )]
+        print(piedetail)
+        print(values_out)
+        print(values_in)
+        print(labels_out)
+        print(labels_in)
 
-    data = [
+      data = [
         # Inner donut
         go.Pie(values=values_in,
            labels=labels_in,
@@ -65,5 +112,5 @@ class singlepie(singlepieTemplate):
            )
         ]
     
-    plt = go.Figure(data=data, layout={'title': 'Pie Title'})
-    self.plot_pie.figure = plt
+      plt = go.Figure(data=data, layout={'title': piedetail[in_pie-1]})
+      self.plot_pie.figure = plt

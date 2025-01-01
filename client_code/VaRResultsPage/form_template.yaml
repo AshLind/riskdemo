@@ -45,7 +45,7 @@ components_by_slot:
             label_color: theme:On Background
             margin: [null, null, null, '1']
           type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-        - event_bindings: {change: Slider_AggLevel_change}
+        - event_bindings: {}
           layout_properties: {grid_position: 'ZVBUDH,LQPUKG'}
           name: Slider_AggLevel
           properties: {max: 8, min: 1, show_label: true, show_markers: true, value: 2}

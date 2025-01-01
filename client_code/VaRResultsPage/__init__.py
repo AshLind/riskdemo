@@ -60,11 +60,12 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
-    
-    self.flow_panel_1.clear()
-    for i in range(1,5):
-      self.flow_panel_1.add_component(singlepie(in_jobid='DailyVaR_19941019', in_aggscheme='RegionBookStratCrv', in_drill=4))
+
+    for i in range(1, 25):
+      print('Calling Subplot')
       print(i)
+      self.flow_panel_1.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
+
     pass
     
 
