@@ -134,6 +134,5 @@ class singlepie(singlepieTemplate):
                       ),
            )
         ]
-    
       plt = go.Figure(data=data, layout={'title': piedetail[in_pie-1]})
       self.plot_pie.figure = plt
