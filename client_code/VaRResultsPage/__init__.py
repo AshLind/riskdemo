@@ -66,6 +66,8 @@ class VaRResultsPage(VaRResultsPageTemplate):
       # print('Calling Subplot')
       # print(i)
           self.flow_panel_1.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
+    elif self.Select_DisplayType.selected_value == 'Bar':
+      self.flow_panel_1.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
 
