@@ -22,7 +22,7 @@ class barplots(barplotsTemplate):
     h = px.bar(dfxx, x='VaR_Bar', y='Plot_Variables_3', text='VaR_Bar', orientation='h', color='Color',
                   color_discrete_sequence=["red", "green", "blue"],
                   hover_data=["VaR_Bar"])
-h.show()
+    h.show()
     
     piedetail = list(
       set(

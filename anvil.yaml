@@ -44,7 +44,7 @@ db_schema:
     server: full
     title: Users
   var_graphics:
-    client: search
+    client: none
     columns:
     - admin_ui: {width: 200}
       name: AggScheme
@@ -60,7 +60,7 @@ db_schema:
       type: string
     - admin_ui: {width: 200}
       name: AbsPosition
-      type: number
+      type: string
     - admin_ui: {width: 200}
       name: Plot_Variables_4
       type: string
