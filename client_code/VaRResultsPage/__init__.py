@@ -5,6 +5,7 @@ import anvil.users
 import anvil.tables.query as q
 from anvil.tables import app_tables
 from ..singlepie import singlepie
+from ..barplots import barplots
 
 import plotly.graph_objects as go
 
