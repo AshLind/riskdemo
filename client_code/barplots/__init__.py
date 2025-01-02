@@ -7,7 +7,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
-import plotly.express as px
+import plotly.graph_objects as go
 
 
 
@@ -17,11 +17,31 @@ class barplots(barplotsTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
     # Any code you write here will run before the form opens.
-    bardf = [app_tables.var_plots.search(
-            q.all_of(JobID=in_jobid,
-                      AggScheme=in_aggscheme))]
-    plt = px.bar(bardf, x='VaR_Bar', y='Plot_Variables_3', text='VaR_Bar', orientation='h', color='Color',
-                  color_discrete_sequence=["red", "green", "blue"],
-                  hover_data=["VaR_Bar"])
+    if in_drill == 1:
+      ylist = [r['Plot_Variables_1'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill))]
+    elif in_drill == 2:
+      ylist = [r['Plot_Variables_1'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill))] 
+    elif in_drill == 3:
+      ylist = [r['Plot_Variables_2'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill))]  
+    elif in_drill == 4:
+      ylist = [r['Plot_Variables_3'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill))]  
+      
+    xlist = [r['VaR_Bar'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+                                                                        AggScheme=in_aggscheme,
+                                                                        Drill_Level=in_drill))]
+    plt = go.Figure(go.Bar(x=xlist, y=ylist, orientation='h'))
+    print(xlist)
+    print(ylist)
+    # , color='Color',
+    #               color_discrete_sequence=["red", "green", "blue"],
+    #               hover_data=["VaR_Bar"])
     
     self.barplot.figure = plt

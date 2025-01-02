@@ -1,7 +1,7 @@
 components:
-- layout_properties: {grid_position: 'EBJLYK,GUOZGK'}
+- layout_properties: {grid_position: 'GDVOAF,CVKXYG'}
   name: barplot
   properties: {}
-  type: form:singlepie
+  type: Plot
 container: {type: ColumnPanel}
 is_package: true
