@@ -115,7 +115,9 @@ class singlepie(singlepieTemplate):
         # Inner donut
         go.Pie(values=values_in,
            labels=labels_in,
-           # domain={'x': [0.3, 0.7], 'y': [0.2, 0.8]},
+           domain={'x': [0.2, 0.8], 'y': [0.1, 0.9]},
+           marker={'colors': ['#CB4335', '#2E86C1', '#64C12E'],
+                   'line': {'color': '#444', 'width': 4}},
            hole=0,
            direction='clockwise',
            sort=False,
@@ -124,7 +126,9 @@ class singlepie(singlepieTemplate):
         # Individual components (outer donut)
         go.Pie(values=values_out,
            labels=labels_out,
-           # domain={'x': [0.1, 0.9], 'y': [0, 1]},
+           domain={'x': [0.1, 0.9], 'y': [0, 1.0]},
+           marker={'colors': ['#CB4335', '#2E86C1', '#64C12E'],
+                   'line': {'color': '#444', 'width': 4}},
            hole=0.75,
            direction='clockwise',
            sort=False,
@@ -136,3 +140,5 @@ class singlepie(singlepieTemplate):
         ]
       plt = go.Figure(data=data, layout={'title': piedetail[in_pie-1]})
       self.plot_pie.figure = plt
+
+      
