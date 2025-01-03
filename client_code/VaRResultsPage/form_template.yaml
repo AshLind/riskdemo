@@ -87,14 +87,18 @@ components_by_slot:
     name: divider_1
     properties: {}
     type: form:dep_odynrg9h8i44r:_Components.Divider
-  - layout_properties: {}
+  - components:
+    - name: column_panel_1
+      properties: {}
+      type: ColumnPanel
+    layout_properties: {}
     name: flow_panel_1
     properties: {}
     type: FlowPanel
   - layout_properties: {}
-    name: grid_panel_1
+    name: column_panel_2
     properties: {}
-    type: GridPanel
+    type: ColumnPanel
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}

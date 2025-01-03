@@ -60,9 +60,12 @@ db_schema:
       type: string
     - admin_ui: {width: 200}
       name: AbsPosition
-      type: string
+      type: number
     - admin_ui: {width: 200}
       name: Plot_Variables_4
+      type: string
+    - admin_ui: {width: 200}
+      name: ColorValue
       type: string
     - admin_ui: {width: 200}
       name: Level1
@@ -140,6 +143,9 @@ db_schema:
       type: number
     - admin_ui: {width: 200}
       name: Plot_Variables_4
+      type: string
+    - admin_ui: {width: 200}
+      name: ColorValue
       type: string
     - admin_ui: {width: 200}
       name: Level1
