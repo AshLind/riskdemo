@@ -18,7 +18,8 @@ class VarTable(VarTableTemplate):
     try:
       self.var_table.data = app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Plot_Variables_4 = q.like('VaR_Net')))     
+                                                                        Plot_Variables_4 = q.like('VaR_Net')))  
+      
     except anvil.server.AppOfflineError:
             Notification("App is offline", style="danger").show()
 
@@ -41,12 +42,12 @@ class VarTable(VarTableTemplate):
             # },
         ]
 
-    self.var_table.options = {
-            "selectable": "highlight", 
-            "pagination_size_selector": [5, 10, 20],
-            "css_class": "table-striped" # add table striped layout
-#             "selectable_persistence": False,
-        }
+#     self.var_table.options = {
+#             "selectable": "highlight", 
+#             "pagination_size_selector": [5, 10, 20],
+#             "css_class": "table-striped" # add table striped layout
+# #             "selectable_persistence": False,
+#         }
 
 
     
