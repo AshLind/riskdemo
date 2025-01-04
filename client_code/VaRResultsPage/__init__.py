@@ -61,15 +61,18 @@ class VaRResultsPage(VaRResultsPageTemplate):
     
     fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
     self.VaR_Structure.figure = fig
-    self.flow_panel_1.clear()
-    self.column_panel_2.clear()
+    self.flow_panel_pie.clear()
+    self.column_panel_bar.clear()
+    self.column_panel_table.clear()
     if self.Select_DisplayType.selected_value == 'Pie':
       for i in range(1, 25):
       # print('Calling Subplot')
       # print(i)
-          self.flow_panel_1.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
+          self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
     elif self.Select_DisplayType.selected_value == 'Bar':
-      self.column_panel_2.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+      self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+    elif self.Select_DisplayType.selected_value == 'Table':
+      self.column_panel_table.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
 
