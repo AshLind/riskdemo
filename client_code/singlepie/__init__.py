@@ -133,9 +133,9 @@ class singlepie(singlepieTemplate):
            direction='clockwise',
            sort=False,
            showlegend=False,
-           title=dict(text='Reference',
-                      position='top center'
-                      ),
+           # title=dict(text='Reference',
+           #            position='top center'
+           #            ),
            )
         ]
       plt = go.Figure(data=data, layout={'title': piedetail[in_pie-1]})
