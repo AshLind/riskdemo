@@ -1,31 +1,54 @@
 components:
 - components:
   - components:
-    - layout_properties: {width: 106}
-      name: text_box_1
-      properties: {}
-      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
     - layout_properties: {width: 53}
-      name: dropdown_menu_1
+      name: filter_label
+      properties:
+        label: 'Filter:'
+        label_bold: true
+        margin: [null, null, null, '0']
+      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    - layout_properties: {width: 106}
+      name: columns_dropdown
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-    - layout_properties: {width: 50}
-      name: dropdown_menu_2
-      properties: {}
+    - layout_properties: {width: 66}
+      name: comparison_dropdown
+      properties:
+        items: ['>', <, '>=', <=, like, '!=', =]
+        items_bold: true
+        label_bold: false
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-    - name: text_box_2
+    - layout_properties: {width: 219}
+      name: filter_textbox
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {width: 65.5}
-      name: button_filter1
-      properties: {}
+    - layout_properties: {width: 86.5}
+      name: button_filter
+      properties:
+        icon: mi:filter_alt
+        spacing:
+          margin: [null, '0', null, '0']
+          padding: [null, '8', null, '4']
+        text: Filter
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 73.5}
-      name: button_2
-      properties: {}
+    - layout_properties: {width: 130.266}
+      name: button_filter_reset
+      properties:
+        icon: mi:restart_alt
+        spacing:
+          margin: [null, '0', null, '0']
+          padding: [null, '8', null, '4']
+        text: Reset Filter
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - name: button_3
-      properties: {}
+    - layout_properties: {}
+      name: button_sort_reset
+      properties:
+        icon: mi:restart_alt
+        spacing:
+          margin: [null, '0', null, '0']
+          padding: [null, '8', null, '4']
+        text: Reset Sort
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {grid_position: 'VIKMTV,QDETSK'}
     name: filter_panel
