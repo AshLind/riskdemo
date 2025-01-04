@@ -72,7 +72,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     elif self.Select_DisplayType.selected_value == 'Bar':
       self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     elif self.Select_DisplayType.selected_value == 'Table':
-      self.column_panel_table.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+      self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
 
