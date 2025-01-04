@@ -18,8 +18,8 @@ class singlepie(singlepieTemplate):
     piedetail = list(set([(r['Plot_Variables_4']) for r in app_tables.var_plots.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill,
-                                                                        Plot_Variables_4 = q.not_(q.like('%VaR_%')))
-                                                                        )]))
+                                                                        Plot_Variables_4 = q.not_(q.like('%VaR_%'))
+                                                                        ))]))
     if in_pie <= len(piedetail):
       if in_drill == 1:
         values_out = [r['VaR_Pie'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
