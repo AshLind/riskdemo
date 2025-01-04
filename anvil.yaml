@@ -336,7 +336,7 @@ dependencies:
   version: {version_tag: v1.2.1}
 - dep_id: dep_v04xihjnchnsrr
   resolution_hints: {app_id: TGQCF3WT6FVL2EM2, name: Tabulator, package_name: tabulator}
-  version: {version_tag: v3.0.4}
+  version: {branch: master}
 metadata: {logo_img: 'asset:AshLind-Logo-Only.png'}
 name: RiskDemo
 native_deps:
