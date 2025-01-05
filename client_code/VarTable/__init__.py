@@ -33,7 +33,8 @@ class VarTable(VarTableTemplate):
         tmprow.append(dex['Drill_Variables'])
         tmprow.append(dex['VaR_Pie'])
         tmprow.append(dex['MktPosition'])
-        datatab.append(tmprow)
+        dicttab = dict(list(tmprow))
+        datatab.append(dicttab)
       
         
       # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
