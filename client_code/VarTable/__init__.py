@@ -16,29 +16,26 @@ class VarTable(VarTableTemplate):
     self.init_components(**properties)
     # Any code you write here will run before the form opens.
     try:
-      dataq = app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+      dataq = list(set(app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Plot_Variables_4 = q.like('%VaR_Net%')))
+                                                                        Plot_Variables_4 = q.like('%VaR_Net%')))))
       print(dataq)
 
-      datatab = []
-
-      
       
       self.var_table.data = dataq
       # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
 
-      machines = app_tables.machines.search(tables.order_by('Product'))
-machines_list = []
+    #   dex = app_tables.machines.search(tables.order_by('Product'))
+    #   datatab = []
 
-for machine in machines:
-    inner_list = []
+    #   for machine in machines:
+    #     inner_list = []
 
-    inner_list.append(machine['M1'])
-    inner_list.append(machine['M2'])
-    # etc for the other columns
+    #     inner_list.append(machine['M1'])
+    #     inner_list.append(machine['M2'])
+    # # etc for the other columns
 
-    machine_list.append(inner_list)
+    #     machine_list.append(inner_list)
 
 
   
