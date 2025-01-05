@@ -16,10 +16,13 @@ class VarTable(VarTableTemplate):
     self.init_components(**properties)
     # Any code you write here will run before the form opens.
     try:
-      self.var_table.data = app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+      dataq = [r['BusinessDate'] 
+                             for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Plot_Variables_4 = q.like('VaR_Net')))  
-      
+                                                                        Plot_Variables_4 = q.like('%VaR_Net%')))]  
+      print(dataq)
+      self.var_table.data = dataq
+      # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
     except anvil.server.AppOfflineError:
             Notification("App is offline", style="danger").show()
 
