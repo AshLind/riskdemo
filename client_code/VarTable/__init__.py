@@ -18,28 +18,43 @@ class VarTable(VarTableTemplate):
     self.init_components(**properties)
     # Any code you write here will run before the form opens.
     try:
-      dataq = list(set(app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+      dex = (app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
-                                                                        Plot_Variables_4 = q.like('%VaR_Net%')))))
-      print(dataq)
+                                                                        Plot_Variables_4 = q.like('%VaR_Net%')),
+                                             tables.order_by("Plot_Variables_4")))
 
+      datatab = []
+      for dex in dex:
+        tmprow = []
+        tmprow.append(dex['BusinessDate'])
+        tmprow.append(dex['AggScheme'])
+        tmprow.append(dex['JobID'])
+        tmprow.append(dex['Drill_Level'])
+        tmprow.append(dex['Drill_Variables'])
+        tmprow.append(dex['VaR_Pie'])
+        tmprow.append(dex['MktPosition'])
+        datatab.append(tmprow)
       
-      self.var_table.data = dataq
+        
       # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
 
     #   dex = app_tables.machines.search(tables.order_by('Product'))
     #   datatab = []
 
-    #   for machine in machines:
-    #     inner_list = []
+    #   machines = app_tables.machines.search(tables.order_by('Product'))
+# machines_list = []
 
-    #     inner_list.append(machine['M1'])
-    #     inner_list.append(machine['M2'])
-    # # etc for the other columns
+# for machine in machines:
+#     inner_list = []
 
-    #     machine_list.append(inner_list)
+#     inner_list.append(machine['M1'])
+#     inner_list.append(machine['M2'])
+#     # etc for the other columns
 
+    # machine_list.append(inner_list)
 
+      print(datatab)
+      self.var_table.data =  datatab
   
     except anvil.server.AppOfflineError:
             Notification("App is offline", style="danger").show()
