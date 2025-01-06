@@ -52,27 +52,7 @@ class VarTable(VarTableTemplate):
         # tmprow.append(dex['MktPosition'])
         
         datatab.append(tmprow)
-      # print(datatab)
-      
-        
-      # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
-
-    #   dex = app_tables.machines.search(tables.order_by('Product'))
-    #   datatab = []
-
-    #   machines = app_tables.machines.search(tables.order_by('Product'))
-# machines_list = []
-
-# for machine in machines:
-#     inner_list = []
-
-#     inner_list.append(machine['M1'])
-#     inner_list.append(machine['M2'])
-#     # etc for the other columns
-
-    # machine_list.append(inner_list)
-
-      # print(datatab)
+   
       self.var_table.data =  datatab
   
     except anvil.server.AppOfflineError:
@@ -84,7 +64,7 @@ class VarTable(VarTableTemplate):
             # {"title": "Job ID", "field": "JobID"},
             {"title": "Drill Level", "field": "Drill_Level", "resizable": True},
             # {"title": "Drill Variables", "field": "Drill_Variables"},
-            {"title": "Cell Values", "field": "TableLabel", "resizable": True, "width": 60},
+            {"title": "Cell Values", "field": "TableLabel", "resizable": True,},
             {"title": "VaR", "field": "VaR_Pie", "resizable": True},
             {"title": "Market Position", "field": "MktPosition", "resizable": True},
             # {
@@ -97,9 +77,10 @@ class VarTable(VarTableTemplate):
             #     "editor_params": {"format": "%d/%m/%Y"},
             # },
         ]
-
+    self.columns_dropdown.items = [col["field"] for col in self.var_table.columns]
+    
     self.var_table.options = {            
-            # "resizableColumnGuide": "true",
+            "resizableColumnGuide": "true",
             "selectable": "highlight", 
             "pagination_size_selector": [5, 10, 20],
             "css_class": "table-striped" # add table striped layout
