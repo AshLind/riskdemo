@@ -11,6 +11,11 @@ from anvil.tables import app_tables
 import anvil.js
 
 from tabulator.Tabulator import Tabulator
+# remove some modules we don't need
+Tabulator.modules.remove("FrozenColumns")
+# change some default options
+Tabulator.default_options["layout"] = "fitDataTable"
+
 
 class VarTable(VarTableTemplate):
   def __init__(self, in_jobid, in_aggscheme, in_drill, **properties):
@@ -64,14 +69,14 @@ class VarTable(VarTableTemplate):
             Notification("App is offline", style="danger").show()
 
     self.var_table.columns = [
-            {"title": "Business Date", "field": "BusinessDate"},
-            {"title": "Agg Scheme", "field": "AggScheme"},
-            {"title": "Job ID", "field": "JobID"},
-            {"title": "Drill Level", "field": "Drill_Level"},
-            {"title": "Drill Variables", "field": "Drill_Variables"},
-            {"title": "Cell Values", "field": "TableLabel"},
-            {"title": "VaR", "field": "VaR_Pie"},
-            {"title": "Market Position", "field": "MktPosition"},
+            # {"title": "Business Date", "field": "BusinessDate"},
+            # {"title": "Agg Scheme", "field": "AggScheme"},
+            # {"title": "Job ID", "field": "JobID"},
+            {"title": "Drill Level", "field": "Drill_Level", "resizable": True},
+            # {"title": "Drill Variables", "field": "Drill_Variables"},
+            {"title": "Cell Values", "field": "TableLabel", "resizable": True},
+            {"title": "VaR", "field": "VaR_Pie", "resizable": True},
+            {"title": "Market Position", "field": "MktPosition", "resizable": True},
             # {
             #     "title": "Date Of Birth",
             #     "field": "dob",

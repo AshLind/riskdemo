@@ -58,7 +58,7 @@ components:
     name: var_table
     properties: {}
     type: form:dep_v04xihjnchnsrr:Tabulator
-  layout_properties: {grid_position: 'TYROID,QHDTQS'}
+  layout_properties: {full_width_row: true, grid_position: 'TYROID,QHDTQS'}
   name: column_panel_1
   properties: {}
   type: ColumnPanel
