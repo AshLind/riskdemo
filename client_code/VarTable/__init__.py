@@ -14,7 +14,7 @@ from tabulator.Tabulator import Tabulator
 # remove some modules we don't need
 Tabulator.modules.remove("FrozenColumns")
 # change some default options
-Tabulator.default_options["layout"] = "fitDataTable"
+# Tabulator.default_options["layout"] = "fitDataTable"
 
 
 class VarTable(VarTableTemplate):
@@ -23,11 +23,21 @@ class VarTable(VarTableTemplate):
     self.init_components(**properties)
     # Any code you write here will run before the form opens.
     try:
-      dex = (app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
-                                                                        AggScheme=in_aggscheme,
-                                                                        Plot_Variables_4 = q.like('%VaR_Net%')),
-                                             tables.order_by("Plot_Variables_4")))
+      # dex = (app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
+      #                                                                   AggScheme=in_aggscheme,
+      #                                                                   Plot_Variables_4 = q.like('%VaR_Net%')),
+      #                                        tables.order_by("Plot_Variables_4")))
 
+      dex = app_tables.var_graphics.search(
+                        tables.order_by('Plot_Variables_4'),
+                        q.all_of(q.all_of(JobID=in_jobid,
+                                          AggScheme=in_aggscheme),
+                                 q.any_of(
+                                    q.all_of(Drill_Level=q.less_than(4),
+                                          Plot_Variables_4 = q.like('%VaR_Net%')),
+                                    q.all_of(Drill_Level=4,
+                                          Plot_Variables_4 = q.not_(q.like('%VaR_Hedge%'))))))
+      
       datatab = []
       for dex in dex:
         # tmprow = []
@@ -74,7 +84,7 @@ class VarTable(VarTableTemplate):
             # {"title": "Job ID", "field": "JobID"},
             {"title": "Drill Level", "field": "Drill_Level", "resizable": True},
             # {"title": "Drill Variables", "field": "Drill_Variables"},
-            {"title": "Cell Values", "field": "TableLabel", "resizable": True},
+            {"title": "Cell Values", "field": "TableLabel", "resizable": True, "width": 60},
             {"title": "VaR", "field": "VaR_Pie", "resizable": True},
             {"title": "Market Position", "field": "MktPosition", "resizable": True},
             # {
@@ -88,7 +98,8 @@ class VarTable(VarTableTemplate):
             # },
         ]
 
-    self.var_table.options = {
+    self.var_table.options = {            
+            # "resizableColumnGuide": "true",
             "selectable": "highlight", 
             "pagination_size_selector": [5, 10, 20],
             "css_class": "table-striped" # add table striped layout
