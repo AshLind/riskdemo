@@ -1,16 +1,16 @@
 components:
 - components:
   - components:
-    - layout_properties: {width: 53}
+    - layout_properties: {width: 100}
       name: filter_label
       properties:
         label: 'Filter:'
         label_bold: true
         margin: [null, null, null, '0']
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {width: 106}
+    - layout_properties: {width: 129}
       name: columns_dropdown
-      properties: {}
+      properties: {align: full}
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
     - layout_properties: {width: 66}
       name: comparison_dropdown
@@ -41,8 +41,7 @@ components:
           padding: [null, '8', null, '4']
         text: Reset Filter
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {}
-      name: button_sort_reset
+    - name: button_sort_reset
       properties:
         icon: mi:restart_alt
         spacing:
@@ -50,11 +49,11 @@ components:
           padding: [null, '8', null, '4']
         text: Reset Sort
       type: form:dep_odynrg9h8i44r:_Components.Button
-    layout_properties: {grid_position: 'VIKMTV,QDETSK'}
+    layout_properties: {full_width_row: true, grid_position: 'VIKMTV,QDETSK'}
     name: filter_panel
     properties: {}
     type: FlowPanel
-  - layout_properties: {grid_position: 'JNCRKJ,MYPARP'}
+  - layout_properties: {full_width_row: true, grid_position: 'JNCRKJ,MYPARP'}
     name: var_table
     properties: {}
     type: form:dep_v04xihjnchnsrr:Tabulator

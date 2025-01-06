@@ -79,7 +79,11 @@ class VarTable(VarTableTemplate):
         ]
     self.columns_dropdown.items = [col["field"] for col in self.var_table.columns]
     
-    self.var_table.options = {            
+    self.var_table.options = {  
+            "layout": "fitDataTable",
+            # "height": 400,
+            # "pagination": False,
+            # "progressive_load": "scroll", # load data into the table as the user scrolls
             "resizableColumnGuide": "true",
             "selectable": "highlight", 
             "pagination_size_selector": [5, 10, 20],
