@@ -25,16 +25,18 @@ class VarTable(VarTableTemplate):
 
       datatab = []
       for dex in dex:
-        tmprow = []
-        tmprow.append(dex['BusinessDate'])
-        tmprow.append(dex['AggScheme'])
-        tmprow.append(dex['JobID'])
-        tmprow.append(dex['Drill_Level'])
-        tmprow.append(dex['Drill_Variables'])
-        tmprow.append(dex['VaR_Pie'])
-        tmprow.append(dex['MktPosition'])
-        dicttab = dict(list(tmprow))
-        datatab.append(dicttab)
+        # tmprow = []
+        tmprow = dict(dex)
+        
+        # tmprow.append(dex['BusinessDate'])
+        # tmprow.append(dex['AggScheme'])
+        # tmprow.append(dex['JobID'])
+        # tmprow.append(dex['Drill_Level'])
+        # tmprow.append(dex['Drill_Variables'])
+        # tmprow.append(dex['VaR_Pie'])
+        # tmprow.append(dex['MktPosition'])
+        
+        datatab.append(tmprow)
       print(datatab)
       
         
