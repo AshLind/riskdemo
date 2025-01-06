@@ -37,7 +37,7 @@ class VarTable(VarTableTemplate):
         # tmprow.append(dex['MktPosition'])
         
         datatab.append(tmprow)
-      print(datatab)
+      # print(datatab)
       
         
       # , 'AggScheme', 'JobID', 'Drill_Level', 'Drill_Variables', 'VaR_Pie', 'Mkt_Position'
@@ -69,6 +69,7 @@ class VarTable(VarTableTemplate):
             {"title": "Job ID", "field": "JobID"},
             {"title": "Drill Level", "field": "Drill_Level"},
             {"title": "Drill Variables", "field": "Drill_Variables"},
+            {"title": "Cell Values", "field": "TableLabel"},
             {"title": "VaR", "field": "VaR_Pie"},
             {"title": "Market Position", "field": "MktPosition"},
             # {
