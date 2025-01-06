@@ -57,7 +57,7 @@ class VarTable(VarTableTemplate):
 
     # machine_list.append(inner_list)
 
-      print(datatab)
+      # print(datatab)
       self.var_table.data =  datatab
   
     except anvil.server.AppOfflineError:
@@ -70,7 +70,7 @@ class VarTable(VarTableTemplate):
             {"title": "Drill Level", "field": "Drill_Level"},
             {"title": "Drill Variables", "field": "Drill_Variables"},
             {"title": "VaR", "field": "VaR_Pie"},
-            {"title": "Market Position", "field": "Mkt_Position"},
+            {"title": "Market Position", "field": "MktPosition"},
             # {
             #     "title": "Date Of Birth",
             #     "field": "dob",
@@ -82,12 +82,12 @@ class VarTable(VarTableTemplate):
             # },
         ]
 
-#     self.var_table.options = {
-#             "selectable": "highlight", 
-#             "pagination_size_selector": [5, 10, 20],
-#             "css_class": "table-striped" # add table striped layout
-# #             "selectable_persistence": False,
-#         }
+    self.var_table.options = {
+            "selectable": "highlight", 
+            "pagination_size_selector": [5, 10, 20],
+            "css_class": "table-striped" # add table striped layout
+#             "selectable_persistence": False,
+        }
 
 
     
