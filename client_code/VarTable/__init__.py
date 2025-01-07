@@ -27,7 +27,8 @@ class VarTable(VarTableTemplate):
       #                                                                   AggScheme=in_aggscheme,
       #                                                                   Plot_Variables_4 = q.like('%VaR_Net%')),
       #                                        tables.order_by("Plot_Variables_4")))
-
+      self.var_table.visible = True
+      
       dex = app_tables.var_graphics.search(
                         tables.order_by('Plot_Variables_4'),
                         q.all_of(q.all_of(JobID=in_jobid,
@@ -64,9 +65,9 @@ class VarTable(VarTableTemplate):
             # {"title": "Job ID", "field": "JobID"},
             {"title": "Drill Level", "field": "Drill_Level", "resizable": True},
             # {"title": "Drill Variables", "field": "Drill_Variables"},
-            {"title": "Cell Values", "field": "TableLabel", "resizable": True,},
-            {"title": "VaR", "field": "VaR_Pie", "resizable": True},
-            {"title": "Market Position", "field": "MktPosition", "resizable": True},
+            {"title": "Cell Values", "field": "TableLabel", "resizable": True},
+            {"title": "VaR", "field": "VaR_Pie", "resizable": True, "hozAlign": "right"},
+            {"title": "Market Position", "field": "MktPosition", "resizable": True, "hozAlign": "right"},
             # {
             #     "title": "Date Of Birth",
             #     "field": "dob",
@@ -86,7 +87,7 @@ class VarTable(VarTableTemplate):
             # "progressive_load": "scroll", # load data into the table as the user scrolls
             "resizableColumnGuide": "true",
             "selectable": "highlight", 
-            "pagination_size_selector": [5, 10, 20],
+            "pagination_size_selector": [10, 20, 50],
             "css_class": "table-striped" # add table striped layout
 #             "selectable_persistence": False,
         }

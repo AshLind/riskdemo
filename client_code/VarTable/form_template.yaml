@@ -55,7 +55,7 @@ components:
     type: FlowPanel
   - layout_properties: {full_width_row: true, grid_position: 'JNCRKJ,MYPARP'}
     name: var_table
-    properties: {}
+    properties: {visible: false}
     type: form:dep_v04xihjnchnsrr:Tabulator
   layout_properties: {full_width_row: true, grid_position: 'TYROID,QHDTQS'}
   name: column_panel_1
