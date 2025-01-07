@@ -19,11 +19,13 @@ components:
         items_bold: true
         label_bold: false
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-    - layout_properties: {width: 219}
+    - event_bindings: {change: value_box_change}
+      layout_properties: {width: 219}
       name: filter_textbox
       properties: {}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {width: 86.5}
+    - event_bindings: {click: button_filter_click}
+      layout_properties: {width: 86.5}
       name: button_filter
       properties:
         icon: mi:filter_alt
@@ -32,22 +34,24 @@ components:
           padding: [null, '8', null, '4']
         text: Filter
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 130.266}
+    - layout_properties: {width: 85.2656}
       name: button_filter_reset
       properties:
         icon: mi:restart_alt
         spacing:
           margin: [null, '0', null, '0']
           padding: [null, '8', null, '4']
-        text: Reset Filter
+        text: Filter
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - name: button_sort_reset
+    - event_bindings: {click: reset_sort_click}
+      layout_properties: {}
+      name: button_sort_reset
       properties:
         icon: mi:restart_alt
         spacing:
           margin: [null, '0', null, '0']
           padding: [null, '8', null, '4']
-        text: Reset Sort
+        text: Sort
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {full_width_row: true, grid_position: 'VIKMTV,QDETSK'}
     name: filter_panel
