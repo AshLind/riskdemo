@@ -63,7 +63,7 @@ class VarTable(VarTableTemplate):
             # {"title": "Business Date", "field": "BusinessDate"},
             # {"title": "Agg Scheme", "field": "AggScheme"},
             # {"title": "Job ID", "field": "JobID"},
-            {"title": "Drill Level", "field": "Drill_Level", "resizable": True},
+            {"title": "Drill Level", "field": "Drill_Level", "resizable": True, "hozAlign": "center"},
             # {"title": "Drill Variables", "field": "Drill_Variables"},
             {"title": "Cell Values", "field": "TableLabel", "resizable": True},
             {"title": "VaR", "field": "VaR_Pie", "resizable": True, "hozAlign": "right"},
