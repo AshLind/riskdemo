@@ -86,33 +86,35 @@ class VarTable(VarTableTemplate):
             # "pagination": False,
             # "progressive_load": "scroll", # load data into the table as the user scrolls
             "resizableColumnGuide": "true",
-            "selectable": "highlight", 
+            "selectable": "highlight",
             "pagination_size_selector": [10, 20, 50],
             "css_class": "table-striped" # add table striped layout
 #             "selectable_persistence": False,
         }
 
 
-    def reset_sort_click(self, **event_args):
-        """This method is called when the button is clicked"""
-        self.var_table.clear_sort()
+  def reset_sort_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.var_table.clear_sort()
 
     # filtering example
-    def button_filter_click(self, **event_args):
-        """This method is called when the button is clicked"""
-        field = self.columns_dropdown.selected_value
-        symbol = self.comparison_dropdown.selected_value
-        value = self.filter_textbox.text
-        print(field, symbol, value)
-        self.var_table.set_filter(field, symbol, value)
+  def button_filter_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    field = self.columns_dropdown.selected_value
+    symbol = self.comparison_dropdown.selected_value
+    value = self.filter_textbox.text
+    # print(field, symbol, value)
+    self.var_table.set_filter(field, symbol, value)
 
-    def value_box_change(self, **event_args):
-        """This method is called when the text in this text box is edited"""
-        self.button_filter_click()
+  def value_box_change(self, **event_args):
+    """This method is called when the text in this text box is edited"""
+    self.button_filter_click()
 
-    def reset_filter_click(self, **event_args):
-        """This method is called when the button is clicked"""
-        self.var_table.clear_filter()
-        self.value_box.text = ""
+  def reset_filter_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.var_table.clear_filter()
+    self.filter_textbox.text = ""
+
+  
 
     

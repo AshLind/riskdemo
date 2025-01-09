@@ -1,18 +1,11 @@
 components:
 - components:
   - components:
-    - layout_properties: {width: 100}
-      name: filter_label
-      properties:
-        label: 'Filter:'
-        label_bold: true
-        margin: [null, null, null, '0']
-      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {width: 129}
+    - layout_properties: {width: 156}
       name: columns_dropdown
-      properties: {align: full}
+      properties: {align: full, placeholder: Filter Column}
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-    - layout_properties: {width: 66}
+    - layout_properties: {width: 100}
       name: comparison_dropdown
       properties:
         items: ['>', <, '>=', <=, like, '!=', =]
@@ -20,21 +13,12 @@ components:
         label_bold: false
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
     - event_bindings: {change: value_box_change}
-      layout_properties: {width: 219}
+      layout_properties: {width: 230}
       name: filter_textbox
-      properties: {}
+      properties: {label: Filter Value}
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - event_bindings: {click: button_filter_click}
-      layout_properties: {width: 86.5}
-      name: button_filter
-      properties:
-        icon: mi:filter_alt
-        spacing:
-          margin: [null, '0', null, '0']
-          padding: [null, '8', null, '4']
-        text: Filter
-      type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 85.2656}
+    - event_bindings: {click: reset_filter_click}
+      layout_properties: {width: 85.2656}
       name: button_filter_reset
       properties:
         icon: mi:restart_alt

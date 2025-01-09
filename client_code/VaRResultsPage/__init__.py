@@ -76,3 +76,4 @@ class VaRResultsPage(VaRResultsPageTemplate):
       self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
+    
