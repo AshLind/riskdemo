@@ -1,0 +1,9 @@
+components_by_slot:
+  content:
+  - layout_properties: {}
+    name: heading_1
+    properties: {text: Configuration}
+    type: form:dep_odynrg9h8i44r:_Components.Heading
+  navigation: []
+is_package: true
+layout: {type: 'form:RiskDemo_Layout'}
