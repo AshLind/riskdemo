@@ -1,0 +1,53 @@
+components:
+- components:
+  - components:
+    - layout_properties: {width: 156}
+      name: columns_dropdown
+      properties: {align: full, placeholder: Filter Column}
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+    - layout_properties: {width: 100}
+      name: comparison_dropdown
+      properties:
+        items: ['>', <, '>=', <=, like, '!=', =]
+        items_bold: true
+        label_bold: false
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+    - event_bindings: {change: value_box_change}
+      layout_properties: {width: 230}
+      name: filter_textbox
+      properties: {label: Filter Value}
+      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    - event_bindings: {click: reset_filter_click}
+      layout_properties: {width: 85.2656}
+      name: button_filter_reset
+      properties:
+        icon: mi:restart_alt
+        spacing:
+          margin: [null, '0', null, '0']
+          padding: [null, '8', null, '4']
+        text: Filter
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - event_bindings: {click: reset_sort_click}
+      layout_properties: {}
+      name: button_sort_reset
+      properties:
+        icon: mi:restart_alt
+        spacing:
+          margin: [null, '0', null, '0']
+          padding: [null, '8', null, '4']
+        text: Sort
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    layout_properties: {full_width_row: true, grid_position: 'VIKMTV,QDETSK'}
+    name: filter_panel
+    properties: {}
+    type: FlowPanel
+  - layout_properties: {full_width_row: true, grid_position: 'JNCRKJ,MYPARP'}
+    name: var_table
+    properties: {visible: false}
+    type: form:dep_v04xihjnchnsrr:Tabulator
+  layout_properties: {full_width_row: true, grid_position: 'TYROID,QHDTQS'}
+  name: column_panel_1
+  properties: {}
+  type: ColumnPanel
+container: {type: ColumnPanel}
+is_package: true

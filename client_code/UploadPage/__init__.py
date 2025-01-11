@@ -1,4 +1,4 @@
-from ._anvil_designer import SetupPageTemplate
+from ._anvil_designer import UploadPageTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -14,7 +14,7 @@ import datetime
 
 
 
-class SetupPage(SetupPageTemplate):
+class UploadPage(UploadPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

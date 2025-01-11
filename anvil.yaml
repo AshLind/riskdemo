@@ -116,6 +116,9 @@ db_schema:
       name: Drill_Variables
       type: string
     - admin_ui: {width: 200}
+      name: TableLabel
+      type: string
+    - admin_ui: {width: 200}
       name: Label_3
       type: string
     - admin_ui: {width: 200}
@@ -334,6 +337,9 @@ dependencies:
 - dep_id: dep_odynrg9h8i44r
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme, package_name: m3}
   version: {version_tag: v1.2.1}
+- dep_id: dep_v04xihjnchnsrr
+  resolution_hints: {app_id: TGQCF3WT6FVL2EM2, name: Tabulator, package_name: tabulator}
+  version: {branch: master}
 metadata: {logo_img: 'asset:AshLind-Logo-Only.png'}
 name: RiskDemo
 native_deps:

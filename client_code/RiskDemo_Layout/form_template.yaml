@@ -6,20 +6,15 @@ components_by_slot:
     name: HomeButton
     properties: {leading_icon: 'mi:home'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - event_bindings: {click: SetupButton_click}
+  - event_bindings: {click: AdminButton_click}
     layout_properties: {}
-    name: SetupButton
+    name: AdminButton
     properties: {leading_icon: 'mi:settings'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: OnDemandButton_click}
     layout_properties: {}
     name: OnDemandButton
     properties: {leading_icon: 'mi:play_circle'}
-    type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - event_bindings: {click: ScheduleButton_click}
-    layout_properties: {}
-    name: ScheduleButton
-    properties: {leading_icon: 'mi:schedule'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: PositionButton_click}
     layout_properties: {}
@@ -35,6 +30,11 @@ components_by_slot:
     layout_properties: {}
     name: StressResultsButton
     properties: {leading_icon: 'mi:airwave'}
+    type: form:dep_odynrg9h8i44r:_Components.MenuItem
+  - event_bindings: {click: DataloadButton_click}
+    layout_properties: {}
+    name: DataloadButton
+    properties: {leading_icon: 'mi:arrow_upload_ready'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - data_bindings: []
     event_bindings: {click: AboutButton_click}
