@@ -6,7 +6,7 @@ components_by_slot:
     name: HomeButton
     properties: {leading_icon: 'mi:home'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - event_bindings: {click: SetupButton_click}
+  - event_bindings: {click: AdminButton_click}
     layout_properties: {}
     name: AdminButton
     properties: {leading_icon: 'mi:settings'}
@@ -31,7 +31,8 @@ components_by_slot:
     name: StressResultsButton
     properties: {leading_icon: 'mi:airwave'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
-  - layout_properties: {}
+  - event_bindings: {click: DataloadButton_click}
+    layout_properties: {}
     name: DataloadButton
     properties: {leading_icon: 'mi:arrow_upload_ready'}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
