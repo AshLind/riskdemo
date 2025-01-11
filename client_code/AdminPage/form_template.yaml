@@ -1,9 +1,26 @@
 components_by_slot:
   content:
-  - layout_properties: {}
-    name: heading_1
-    properties: {text: Configuration}
-    type: form:dep_odynrg9h8i44r:_Components.Heading
+  - components:
+    - layout_properties: {width: 175.90599999999995, x: 0, y: 0}
+      name: heading_1
+      properties: {text: Configuration}
+      type: form:dep_odynrg9h8i44r:_Components.Heading
+    - layout_properties: {width: 200, x: 312.15625, y: 0}
+      name: button_1
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 200, x: 541.15625, y: 0}
+      name: button_2
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 200, x: 808.15625, y: 0}
+      name: button_3
+      properties: {}
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    layout_properties: {}
+    name: xypanel_1
+    properties: {height: 100}
+    type: XYPanel
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
