@@ -287,6 +287,59 @@ db_schema:
     client: search
     columns:
     - admin_ui: {width: 200}
+      name: AggScheme
+      type: string
+    - admin_ui: {width: 200}
+      name: Ucell
+      type: string
+    - admin_ui: {width: 200}
+      name: Structure_Label
+      type: string
+    - admin_ui: {width: 200}
+      name: AbsPosition
+      type: number
+    - admin_ui: {width: 200}
+      name: Uparent
+      type: string
+    - admin_ui: {width: 200}
+      name: MktPosition
+      type: number
+    - admin_ui: {width: 200}
+      name: VaR_Ratio
+      type: number
+    - admin_ui: {width: 200}
+      name: BusinessDate
+      type: string
+    - admin_ui: {width: 200}
+      name: VaR_Bar
+      type: number
+    - admin_ui: {width: 200}
+      name: Cell
+      type: string
+    - admin_ui: {width: 200}
+      name: JobID
+      type: string
+    - admin_ui: {width: 200}
+      name: SignPos
+      type: string
+    - admin_ui: {width: 200}
+      name: Parent
+      type: string
+    - admin_ui: {width: 200}
+      name: Drill_Level
+      type: number
+    - admin_ui: {width: 200}
+      name: Drill_Variables
+      type: string
+    - admin_ui: {width: 200}
+      name: VaR_Pie
+      type: number
+    server: full
+    title: var_structure
+  var_structure_hold:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
       name: BusinessDate
       type: string
     - admin_ui: {width: 200}
@@ -332,7 +385,7 @@ db_schema:
       name: AggScheme
       type: string
     server: full
-    title: var_structure
+    title: var_structure_hold
 dependencies:
 - dep_id: dep_odynrg9h8i44r
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme, package_name: m3}
