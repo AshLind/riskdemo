@@ -17,6 +17,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     self.init_components(**properties)
     # Initialize Pulldowns
     jlist = list(set([(r['JobID']) for r in app_tables.var_structure.search()]))
+    print(jlist)
     self.Select_JobID.items = jlist
     alist = list(set([(r['AggScheme']) for r in app_tables.var_structure.search()]))
     self.Select_AggScheme.items = alist
@@ -53,22 +54,44 @@ class VaRResultsPage(VaRResultsPageTemplate):
                                                                         AggScheme=aggscheme))]
     text = [r['Structure_Label'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
                                                                         AggScheme=aggscheme))]
-    fig=go.Figure(go.Sunburst(
-    ids=ids,
-    labels=labels,
-    parents=parents,
-    text=text,    
-    maxdepth=-1))
+    vratio = [r['VaR_Ratio'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    posval = [r['MktPosition'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    varval = [r['VaR_Bar'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
     
-    fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
+    mer = tuple(zip(posval, varval, vratio))
+    
+    fig=go.Figure(go.Sunburst(
+      ids=ids,
+      labels=labels,
+      parents=parents,
+      text=text,  
+      customdata=mer,
+      # colorbar=dict(
+      #   title=dict(
+      #       text="Surface Heat",
+      #       side="top",
+      #       )
+      #   ),
+      marker=dict(
+        color=varval,
+        colorscale='RdBu'),
+      hovertemplate='<b>%{label} </b> <br> Position: %{customdata[0]}<br> VaR: %{customdata[1]} <br> VaR_Ratio: %{customdata[2]}',
+      name='',
+      maxdepth=-1))
+    fig.update_layout(title=dict(text=f"Aggregation Scheme: <b>{aggscheme}</b>"),  
+                      margin = dict(t=30, l=0, r=0, b=0))
+
+    
     self.VaR_Structure.figure = fig
     self.flow_panel_pie.clear()
     self.column_panel_bar.clear()
     self.column_panel_table.clear()
+    
     if self.Select_DisplayType.selected_value == 'Pie':
       for i in range(1, 25):
-      # print('Calling Subplot')
-      # print(i)
           self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
     elif self.Select_DisplayType.selected_value == 'Bar':
       self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
