@@ -27,7 +27,7 @@ components_by_slot:
       type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
     - layout_properties: {width: 765, x: 6.453125, y: 91}
       name: VaR_Structure
-      properties: {height: 520}
+      properties: {height: 604}
       type: Plot
     - event_bindings: {click: Button_Refresh_click}
       layout_properties: {width: 54, x: 994.453125, y: 13}
@@ -40,11 +40,15 @@ components_by_slot:
         tooltip: Refresh
       type: form:dep_odynrg9h8i44r:_Components.IconButton
     - event_bindings: {}
-      layout_properties: {width: 200.546875, x: 890.90625, y: 114}
+      layout_properties: {width: 200.546875, x: 887.90625, y: 262}
       name: Slider_AggLevel
       properties: {max: 10, min: 1, show_label: true, show_markers: true, value: 2}
       type: form:dep_odynrg9h8i44r:_Components.Slider
-    - layout_properties: {width: 91, x: 781.90625, y: 104}
+    - layout_properties: {width: 104.546875, x: 935.90625, y: 330}
+      name: Select_DisplayType
+      properties: {label: 'Detail Plot Type:', placeholder: Pie}
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+    - layout_properties: {width: 91, x: 937.90625, y: 181}
       name: Label_AggLevel
       properties:
         background_color: theme:Secondary Container
@@ -54,13 +58,9 @@ components_by_slot:
         label_color: theme:On Background
         margin: [null, null, null, '1']
       type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-    - layout_properties: {width: 295.546875, x: 786.90625, y: 208}
-      name: Select_DisplayType
-      properties: {label: 'Detail Plot Type:', placeholder: Pie}
-      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
     layout_properties: {}
     name: xypanel_1
-    properties: {height: 621}
+    properties: {height: 697}
     type: XYPanel
   - layout_properties: {}
     name: divider_1
