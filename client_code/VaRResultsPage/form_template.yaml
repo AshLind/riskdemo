@@ -1,88 +1,67 @@
 components_by_slot:
   content:
   - components:
-    - components:
-      - layout_properties: {grid_position: 'RKXQKR,LAYQWB YCQAXN,XTUIPM'}
-        name: heading_1
-        properties: {text: VaR Results}
-        type: form:dep_odynrg9h8i44r:_Components.Heading
-      - data_bindings:
-        - {code: '', property: date, writeback: false}
-        layout_properties: {grid_position: 'RKXQKR,LAYQWB GVSAVY,LEHXGH'}
-        name: Select_BusinessDate
-        properties: {bold: true, font_size: 14, tooltip: Business Date}
-        type: DatePicker
-      - data_bindings: []
-        layout_properties: {grid_position: 'RKXQKR,LAYQWB OKTCZA,CVVEVX'}
-        name: Select_JobID
-        properties:
-          items: []
-          label: JobID
-          label_bold: true
-          label_font_size: 14
-          placeholder: ''
-        type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-      - layout_properties: {grid_position: 'RKXQKR,LAYQWB ZSUZJD,TNLTLO'}
-        name: Select_AggScheme
-        properties: {label: Aggregation Scheme, label_bold: true}
-        type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-      - layout_properties: {grid_position: 'RKXQKR,GIHWEH'}
-        name: VaR_Structure
-        properties: {height: '450'}
-        type: Plot
-      - layout_properties: {grid_position: 'RKXQKR,LAYQWB CMUBBG,IUQVKD'}
-        name: divider_2
-        properties: {}
-        type: form:dep_odynrg9h8i44r:_Components.Divider
-      - components:
-        - layout_properties: {grid_position: 'HILZID,TAVYZI'}
-          name: Label_AggLevel
-          properties:
-            background_color: theme:Secondary Container
-            enabled: false
-            label: ' Aggr Level'
-            label_bold: true
-            label_color: theme:On Background
-            margin: [null, null, null, '1']
-          type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
-        - event_bindings: {}
-          layout_properties: {grid_position: 'ZVBUDH,LQPUKG'}
-          name: Slider_AggLevel
-          properties: {max: 10, min: 1, show_label: true, show_markers: true, value: 2}
-          type: form:dep_odynrg9h8i44r:_Components.Slider
-        - layout_properties: {grid_position: 'GPKXQY,VENLBB'}
-          name: divider_3
-          properties: {}
-          type: form:dep_odynrg9h8i44r:_Components.Divider
-        - layout_properties: {grid_position: 'ZFYYEK,KKWSRP'}
-          name: Select_DisplayType
-          properties: {label: 'Detail Plot Type:', placeholder: Pie}
-          type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
-        - event_bindings: {click: Button_Refresh_click}
-          layout_properties: {grid_position: 'ZFYYEK,XAWUFT'}
-          name: Button_Refresh
-          properties:
-            align: right
-            appearance: filled
-            icon: mi:360
-            margin: [null, null, null, null]
-            tooltip: Refresh
-          type: form:dep_odynrg9h8i44r:_Components.IconButton
-        layout_properties: {grid_position: 'RKXQKR,LAYQWB FBLKTI,XAGSJL'}
-        name: column_panel_7
-        properties: {col_widths: '{"KKWSRP":45,"XAWUFT":15}'}
-        type: ColumnPanel
-      layout_properties: {grid_position: 'HSDUBB,LRDGWX'}
-      name: column_panel_6
-      properties: {col_widths: '{"LAYQWB":15,"GIHWEH":45}'}
-      type: ColumnPanel
+    - layout_properties: {width: 154, x: 0, y: 0}
+      name: heading_1
+      properties: {text: VaR Results}
+      type: form:dep_odynrg9h8i44r:_Components.Heading
+    - data_bindings: []
+      layout_properties: {width: 220, x: 484.453125, y: 0}
+      name: Select_JobID
+      properties:
+        items: []
+        label: JobID
+        label_bold: true
+        label_font_size: 14
+        placeholder: ''
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+    - data_bindings:
+      - {code: '', property: date, writeback: false}
+      layout_properties: {width: 220, x: 253.453125, y: 8}
+      name: Select_BusinessDate
+      properties: {bold: true, font_size: 14, tooltip: Business Date}
+      type: DatePicker
+    - layout_properties: {width: 220, x: 717.453125, y: 0}
+      name: Select_AggScheme
+      properties: {label: Aggregation Scheme, label_bold: true}
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+    - layout_properties: {width: 765, x: 6.453125, y: 91}
+      name: VaR_Structure
+      properties: {height: 520}
+      type: Plot
+    - event_bindings: {click: Button_Refresh_click}
+      layout_properties: {width: 54, x: 994.453125, y: 13}
+      name: Button_Refresh
+      properties:
+        align: right
+        appearance: filled
+        icon: mi:360
+        margin: [null, null, null, null]
+        tooltip: Refresh
+      type: form:dep_odynrg9h8i44r:_Components.IconButton
+    - event_bindings: {}
+      layout_properties: {width: 200.546875, x: 890.90625, y: 114}
+      name: Slider_AggLevel
+      properties: {max: 10, min: 1, show_label: true, show_markers: true, value: 2}
+      type: form:dep_odynrg9h8i44r:_Components.Slider
+    - layout_properties: {width: 91, x: 781.90625, y: 104}
+      name: Label_AggLevel
+      properties:
+        background_color: theme:Secondary Container
+        enabled: false
+        label: Aggr Level
+        label_bold: true
+        label_color: theme:On Background
+        margin: [null, null, null, '1']
+      type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+    - layout_properties: {width: 295.546875, x: 786.90625, y: 208}
+      name: Select_DisplayType
+      properties: {label: 'Detail Plot Type:', placeholder: Pie}
+      type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
     layout_properties: {}
-    name: column_panel_5
-    properties:
-      col_spacing: tiny
-      spacing:
-        padding: [null, null, null, null]
-    type: ColumnPanel
+    name: xypanel_1
+    properties: {height: 621}
+    type: XYPanel
   - layout_properties: {}
     name: divider_1
     properties: {}
