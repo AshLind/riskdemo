@@ -14,6 +14,65 @@ db_schema:
       type: string
     server: full
     title: Files
+  job_definition:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: JobDef
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: PositionGroup
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: Price_Group
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: Analysis_Type
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: Alpha
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: Lambda
+      type: number
+    - admin_ui: {order: 0.5, width: 200}
+      name: AggScheme
+      type: string
+    server: full
+    title: job_definition
+  job_schedule:
+    client: none
+    columns: []
+    server: full
+    title: job_schedule
+  position_group:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: PositionGroup
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: PosBaseDate
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: PositionFilter
+      type: string
+    server: full
+    title: position_group
+  price_group:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: PricGroup
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: PriceBaseDate
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: PriceRule
+      type: string
+    server: full
+    title: price_group
   users:
     client: none
     columns:
