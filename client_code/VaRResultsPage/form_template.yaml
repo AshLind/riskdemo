@@ -87,10 +87,7 @@ components_by_slot:
     name: divider_1
     properties: {}
     type: form:dep_odynrg9h8i44r:_Components.Divider
-  - components:
-    - name: column_panel_1
-      properties: {}
-      type: ColumnPanel
+  - components: []
     layout_properties: {}
     name: flow_panel_pie
     properties: {}
