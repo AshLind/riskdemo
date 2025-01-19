@@ -5,17 +5,21 @@ components_by_slot:
       name: heading_1
       properties: {text: Configuration}
       type: form:dep_odynrg9h8i44r:_Components.Heading
-    - layout_properties: {width: 200, x: 312.15625, y: 0}
-      name: button_1
-      properties: {}
+    - layout_properties: {width: 159, x: 312.15625, y: 0}
+      name: button_jobdef
+      properties: {align: center, appearance: tonal, text: Job Definition}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 200, x: 541.15625, y: 0}
-      name: button_2
-      properties: {}
+    - layout_properties: {width: 162, x: 478.15000915527344, y: 0}
+      name: button_PosGroup
+      properties: {align: center, appearance: tonal, text: Position Group}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 200, x: 808.15625, y: 0}
+    - layout_properties: {width: 137, x: 646.1500091552734, y: 2}
       name: button_3
-      properties: {}
+      properties: {align: center, appearance: tonal, text: Price Group}
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 146, x: 790.9499969482422, y: 0.9499969482421875}
+      name: button_schedule
+      properties: {appearance: tonal, text: Job Schedule}
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: xypanel_1
