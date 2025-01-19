@@ -38,7 +38,7 @@ class barplots(barplotsTemplate):
     colors = [r['ColorValue'] for r in app_tables.var_graphics.search(q.all_of(JobID=in_jobid,
                                                                         AggScheme=in_aggscheme,
                                                                         Drill_Level=in_drill+1))]
-    plt = go.Figure(go.Bar(x=xlist, y=ylist, orientation='h', barmode="stack", marker_color=colors,  marker_line_color='black', marker_line_width=2))
+    plt = go.Figure(go.Bar(x=xlist, y=ylist, orientation='h', barmode="stack", marker_color=colors,  marker_line_color='black', marker_line_width=1))
     # print(xlist)
     # print(ylist)
     # print(colors)
