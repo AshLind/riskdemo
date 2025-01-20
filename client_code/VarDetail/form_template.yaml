@@ -1,0 +1,7 @@
+components:
+- layout_properties: {grid_position: 'CJYKAY,FLVDIM'}
+  name: text_1
+  properties: {text: Var Detail}
+  type: form:dep_odynrg9h8i44r:_Components.Text
+container: {type: ColumnPanel}
+is_package: true

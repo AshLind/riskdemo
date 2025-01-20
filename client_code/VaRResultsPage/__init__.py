@@ -99,4 +99,6 @@ class VaRResultsPage(VaRResultsPageTemplate):
       self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
-    
+  def VaRDetailButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    open_form('VarDetail')

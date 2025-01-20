@@ -16,9 +16,10 @@ components_by_slot:
         properties: {max: 10, min: 1, show_label: true, show_markers: true, tooltip: Aggregation Level, value: 2}
         type: form:dep_odynrg9h8i44r:_Components.Slider
       - components:
-        - layout_properties: {slot: card-content-container-slot}
-          name: button_1
-          properties: {align: center}
+        - event_bindings: {click: VaRDetailButton_click}
+          layout_properties: {slot: card-content-container-slot}
+          name: button_detail
+          properties: {align: center, text: VaR Details}
           type: form:dep_odynrg9h8i44r:_Components.Button
         layout_properties: {slot: card-content-slot}
         name: card_content_container_1

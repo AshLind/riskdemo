@@ -135,6 +135,7 @@ class singlepie(singlepieTemplate):
            direction='clockwise',
            sort=False,
            showlegend=False,
+           name='',
            # title=dict(text='Reference',
            #            position='top center'
            #            ),
