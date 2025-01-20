@@ -7,6 +7,7 @@ from anvil.tables import app_tables
 from ..singlepie import singlepie
 from ..barplots import barplots
 from ..VarTable import VarTable
+from ..VarDetail import VarDetail
 
 import plotly.graph_objects as go
 
@@ -90,15 +91,24 @@ class VaRResultsPage(VaRResultsPageTemplate):
     self.column_panel_bar.clear()
     self.column_panel_table.clear()
     
-    if self.Select_DisplayType.selected_value == 'Pie':
-      for i in range(1, 25):
-          self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
-    elif self.Select_DisplayType.selected_value == 'Bar':
-      self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
-    elif self.Select_DisplayType.selected_value == 'Table':
-      self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+    # if self.Select_DisplayType.selected_value == 'Pie':
+    #   for i in range(1, 25):
+    #       self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
+    # elif self.Select_DisplayType.selected_value == 'Bar':
+    #   self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+    # elif self.Select_DisplayType.selected_value == 'Table':
+    #   self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
   def VaRDetailButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    open_form('VarDetail')
+    #pass in an empty dictionary to VarDetail
+    jobid =  self.Select_JobID.selected_value
+    aggscheme = self.Select_AggScheme.selected_value
+    drill_level = self.Slider_AggLevel.value
+    detailtype=self.Select_DisplayType.selected_value
+    alert(
+      content=VarDetail(jobid, aggscheme, drill_level, detailtype),
+      title="VaR Results Detail",
+      large=True,
+    )

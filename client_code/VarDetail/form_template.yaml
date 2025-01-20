@@ -3,5 +3,23 @@ components:
   name: text_1
   properties: {text: Var Detail}
   type: form:dep_odynrg9h8i44r:_Components.Text
+- layout_properties: {grid_position: 'DHWYLZ,YTOBXY'}
+  name: flow_panel_pie_det
+  properties: {}
+  type: FlowPanel
+- components: []
+  layout_properties: {grid_position: 'ABXBPJ,TWVQJH'}
+  name: column_panel_bar_det
+  properties: {}
+  type: ColumnPanel
+- components:
+  - layout_properties: {grid_position: 'TSMZLK,MRLVHD'}
+    name: tabulator_table_det1
+    properties: {}
+    type: form:dep_v04xihjnchnsrr:Tabulator
+  layout_properties: {grid_position: 'AVZFID,JGYOHN'}
+  name: column_panel_table_det
+  properties: {}
+  type: ColumnPanel
 container: {type: ColumnPanel}
 is_package: true
