@@ -15,7 +15,9 @@ class VarDetail(VarDetailTemplate):
   def __init__(self, jobid, aggscheme, drill_level, detailtype, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-
+    self.flow_panel_pie_det.clear()
+    self.column_panel_bar_det.clear()
+    self.column_panel_table_det.clear()
     # Any code you write here will run before the form opens.
     if detailtype == 'Pie':
       for i in range(1, 25):
