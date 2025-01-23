@@ -1,5 +1,40 @@
 allow_embedding: false
 db_schema:
+  aggregation_group:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: AggregationGroup
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: AggregationScheme
+      type: string
+    - admin_ui: {order: 2, width: 200}
+      name: Level1
+      type: string
+    - admin_ui: {order: 3, width: 200}
+      name: Level2
+      type: string
+    - admin_ui: {order: 4, width: 200}
+      name: Level3
+      type: string
+    - admin_ui: {order: 5, width: 200}
+      name: Level4
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: Level5
+      type: string
+    - admin_ui: {order: 7, width: 200}
+      name: Level6
+      type: string
+    - admin_ui: {order: 8, width: 200}
+      name: Level7
+      type: string
+    - admin_ui: {order: 9, width: 200}
+      name: Level8
+      type: string
+    server: full
+    title: aggregation_group
   files:
     client: none
     columns:
@@ -63,7 +98,7 @@ db_schema:
     client: none
     columns:
     - admin_ui: {order: 0, width: 200}
-      name: PricGroup
+      name: PriceGroup
       type: string
     - admin_ui: {order: 1, width: 200}
       name: PriceBaseDate

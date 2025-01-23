@@ -5,7 +5,8 @@ components_by_slot:
       name: heading_1
       properties: {text: Configuration}
       type: form:dep_odynrg9h8i44r:_Components.Heading
-    - layout_properties: {width: 159, x: 218.15000915527344, y: 3}
+    - event_bindings: {click: Button_JobDef_click}
+      layout_properties: {width: 159, x: 218.15000915527344, y: 3}
       name: button_jobdef
       properties: {align: center, appearance: filled, bold: false, text: Job Definition}
       type: form:dep_odynrg9h8i44r:_Components.Button
@@ -13,16 +14,19 @@ components_by_slot:
       name: button_schedule
       properties: {appearance: filled, bold: false, text: Job Schedule}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 137, x: 708.1500091552734, y: 2}
+    - event_bindings: {click: Button_Price_click}
+      layout_properties: {width: 137, x: 708.1500091552734, y: 2}
       name: button_PriceGroup
       properties: {align: center, appearance: filled, bold: false, text: Price Group}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 162, x: 545.1500091552734, y: 2}
+    - event_bindings: {click: Button_Pos_click}
+      layout_properties: {width: 162, x: 545.1500091552734, y: 2}
       name: button_PosGroup
       properties: {align: center, appearance: filled, bold: false, text: Position Group}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 156, x: 382.15000915527344, y: 0.75}
-      name: button_1
+    - event_bindings: {click: Button_Agg_click}
+      layout_properties: {width: 156, x: 382.15000915527344, y: 0.75}
+      name: button_AggGroup
       properties: {align: center, text: Aggregation}
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
@@ -34,12 +38,78 @@ components_by_slot:
       - name: JobDef_Repeating
         properties: {item_template: AdminPage.JobDefRowTemplate}
         type: RepeatingPanel
-      layout_properties: {grid_position: 'IABMSX,SNWDAT'}
+      layout_properties: {full_width_row: true, grid_position: 'IABMSX,SNWDAT'}
       name: JobDef_Grid
-      properties: {}
+      properties:
+        columns:
+        - {data_key: JobDef, id: EWTXDA, title: JobDef}
+        - {data_key: AggScheme, id: VJAQGY, title: AggScheme}
+        - {data_key: PositionGroup, id: SASXYY, title: PositionGroup}
+        - {data_key: Price_Group, id: NOFEZY, title: Price_Group}
+        - {data_key: Analysis_Type, id: MLGXCH, title: Analysis_Type}
+        - {data_key: Alpha, id: YTXOCF, title: Alpha}
+        - {data_key: Lambda, id: AYNQVI, title: Lambda}
       type: DataGrid
     layout_properties: {}
     name: JobDef_Panel
+    properties: {}
+    type: ColumnPanel
+  - components:
+    - components:
+      - name: Agg_Repeating
+        properties: {item_template: AdminPage.AggRowTemplate}
+        type: RepeatingPanel
+      layout_properties: {full_width_row: true, grid_position: 'SWXDVX,IHOXWG'}
+      name: Agg_Grid
+      properties:
+        columns:
+        - {data_key: AggregationGroup, expand: false, id: MZZCZG, title: AggregationGroup, width: 149}
+        - {data_key: AggregationScheme, expand: false, id: HQYSDH, title: AggregationScheme, width: 149}
+        - {data_key: Level1, id: PJYANU, title: Level1}
+        - {data_key: Level2, id: AYTCFY, title: Level2}
+        - {data_key: Level3, id: NPXMGA, title: Level3}
+        - {data_key: Level4, id: MEIPAL, title: Level4}
+        - {data_key: Level5, id: NCPOUI, title: Level5}
+        - {data_key: Level6, id: HSDHBE, title: Level6}
+        - {data_key: Level7, id: DWHXUL, title: Level7}
+        - {data_key: Level8, id: TRUNED, title: Level8}
+      type: DataGrid
+    layout_properties: {}
+    name: Agg_Panel
+    properties: {}
+    type: ColumnPanel
+  - components:
+    - components:
+      - name: Pos_Repeating
+        properties: {item_template: AdminPage.PriceRowTemplate}
+        type: RepeatingPanel
+      layout_properties: {full_width_row: true, grid_position: 'PUVMAM,WIGDKT'}
+      name: Pos_Grid
+      properties:
+        columns:
+        - {data_key: PositionGroup, id: BJUDWZ, title: PositionGroup}
+        - {data_key: PosBaseDate, id: FOSKUP, title: PosBaseDate}
+        - {data_key: PositionFilter, id: ZIBGGF, title: PositionFilter}
+      type: DataGrid
+    layout_properties: {}
+    name: Position_Panel
+    properties: {}
+    type: ColumnPanel
+  - components:
+    - components:
+      - name: Price_Repeating
+        properties: {item_template: AdminPage.PriceRowTemplate}
+        type: RepeatingPanel
+      layout_properties: {full_width_row: true, grid_position: 'JGMNMU,RPNXWL'}
+      name: Price_Grid
+      properties:
+        columns:
+        - {data_key: PriceGroup, id: KBOEEO, title: PriceGroup}
+        - {data_key: PriceBaseDate, id: TOXPZW, title: PriceBaseDate}
+        - {data_key: PriceRule, id: XVEHGG, title: PriceRule}
+      type: DataGrid
+    layout_properties: {}
+    name: Price_Panel
     properties: {}
     type: ColumnPanel
   navigation: []

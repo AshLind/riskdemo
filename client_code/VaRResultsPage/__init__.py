@@ -39,7 +39,6 @@ class VaRResultsPage(VaRResultsPageTemplate):
       # parents = StructureDF['Uparent'].to_list()
       # labels = StructureDF['Cell'].to_list()
       # text = StructureDF['Structure_Label'].to_list()
-   
     pass
 
   def Button_Refresh_click(self, **event_args):
