@@ -5,26 +5,43 @@ components_by_slot:
       name: heading_1
       properties: {text: Configuration}
       type: form:dep_odynrg9h8i44r:_Components.Heading
-    - layout_properties: {width: 159, x: 312.15625, y: 0}
+    - layout_properties: {width: 159, x: 218.15000915527344, y: 3}
       name: button_jobdef
       properties: {align: center, appearance: filled, bold: false, text: Job Definition}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 162, x: 478.15000915527344, y: 0}
-      name: button_PosGroup
-      properties: {align: center, appearance: filled, bold: false, text: Position Group}
+    - layout_properties: {width: 146, x: 846.9333343505859, y: 0.9333343505859375}
+      name: button_schedule
+      properties: {appearance: filled, bold: false, text: Job Schedule}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 137, x: 646.1500091552734, y: 2}
+    - layout_properties: {width: 137, x: 708.1500091552734, y: 2}
       name: button_PriceGroup
       properties: {align: center, appearance: filled, bold: false, text: Price Group}
       type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 146, x: 784.9375, y: 1.9375}
-      name: button_schedule
-      properties: {appearance: filled, bold: false, text: Job Schedule}
+    - layout_properties: {width: 162, x: 545.1500091552734, y: 2}
+      name: button_PosGroup
+      properties: {align: center, appearance: filled, bold: false, text: Position Group}
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 156, x: 382.15000915527344, y: 0.75}
+      name: button_1
+      properties: {align: center, text: Aggregation}
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: xypanel_1
     properties: {align: left, height: 64}
     type: XYPanel
+  - components:
+    - components:
+      - name: JobDef_Repeating
+        properties: {item_template: AdminPage.JobDefRowTemplate}
+        type: RepeatingPanel
+      layout_properties: {grid_position: 'IABMSX,SNWDAT'}
+      name: JobDef_Grid
+      properties: {}
+      type: DataGrid
+    layout_properties: {}
+    name: JobDef_Panel
+    properties: {}
+    type: ColumnPanel
   navigation: []
 is_package: true
 layout: {type: 'form:RiskDemo_Layout'}
