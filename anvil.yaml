@@ -1,7 +1,7 @@
 allow_embedding: false
 db_schema:
   aggregation_group:
-    client: none
+    client: search
     columns:
     - admin_ui: {order: 0, width: 200}
       name: AggregationGroup
@@ -50,7 +50,7 @@ db_schema:
     server: full
     title: Files
   job_definition:
-    client: none
+    client: search
     columns:
     - admin_ui: {order: 0, width: 200}
       name: JobDef
@@ -76,12 +76,12 @@ db_schema:
     server: full
     title: job_definition
   job_schedule:
-    client: none
+    client: search
     columns: []
     server: full
     title: job_schedule
   position_group:
-    client: none
+    client: search
     columns:
     - admin_ui: {order: 0, width: 200}
       name: PositionGroup
@@ -95,7 +95,7 @@ db_schema:
     server: full
     title: position_group
   price_group:
-    client: none
+    client: search
     columns:
     - admin_ui: {order: 0, width: 200}
       name: PriceGroup

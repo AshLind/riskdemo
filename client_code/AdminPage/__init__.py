@@ -7,22 +7,23 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 
-
 class AdminPage(AdminPageTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
-    self.JobDef_Panel.clear()
-    self.Agg_Panel.clear()
-    self.Position_Panel.clear()
-    self.Price_Panel.clear()
+    self.Agg_Panel.items = app_tables.aggregation_group.search()
+    # self.JobDef_Panel.clear()
+    # self.Agg_Panel.clear()
+    # self.Position_Panel.clear()
+    # self.Price_Panel.clear()
 
   def Button_JobDef_click(self, **event_args):
     self.JobDef_Panel.clear()
     self.Agg_Panel.clear()
     self.Position_Panel.clear()
     self.Price_Panel.clear()
-    self.JobDef_Panel.add_component(self.JobDef_Grid)
+    self.JobDef_Panel.add_component(self.JobDef_Grid)  
+    self.JobDef_Panel.items = app_tables.job_definition.search()
     pass
 
   def Button_Agg_click(self, **event_args):
@@ -31,6 +32,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Agg_Panel.add_component(self.Agg_Grid)
+    self.Agg_Panel.items = app_tables.aggregation_group.search()
     pass
     
   def Button_Pos_click(self, **event_args):
@@ -39,6 +41,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Position_Panel.add_component(self.Pos_Grid)
+    self.Position_Panel.items = app_tables.position_group.search()
     pass
     
   def Button_Price_click(self, **event_args):
@@ -47,4 +50,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Price_Panel.add_component(self.Price_Grid)
+    self.Price_Panel.items = app_tables.price_group.search()
     pass
+
+    
