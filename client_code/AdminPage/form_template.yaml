@@ -76,7 +76,7 @@ components_by_slot:
       type: DataGrid
     layout_properties: {}
     name: Agg_Panel
-    properties: {}
+    properties: {col_spacing: tiny}
     type: ColumnPanel
   - components:
     - components:
