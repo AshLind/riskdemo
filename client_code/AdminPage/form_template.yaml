@@ -35,20 +35,23 @@ components_by_slot:
     type: XYPanel
   - components:
     - components:
-      - name: JobDef_Repeating
+      - layout_properties: {pinned: false}
+        name: JobDef_Repeating
         properties: {item_template: AdminPage.JobDefRowTemplate}
         type: RepeatingPanel
       layout_properties: {full_width_row: true, grid_position: 'IABMSX,SNWDAT'}
       name: JobDef_Grid
       properties:
+        auto_header: true
         columns:
-        - {data_key: JobDef, id: EWTXDA, title: JobDef}
-        - {data_key: AggScheme, id: VJAQGY, title: AggScheme}
+        - {data_key: JobDef, expand: false, id: EWTXDA, title: JobDef, width: 120}
+        - {data_key: AggScheme, expand: false, id: VJAQGY, title: AggScheme, width: 131}
         - {data_key: PositionGroup, id: SASXYY, title: PositionGroup}
-        - {data_key: Price_Group, id: NOFEZY, title: Price_Group}
-        - {data_key: Analysis_Type, id: MLGXCH, title: Analysis_Type}
-        - {data_key: Alpha, id: YTXOCF, title: Alpha}
-        - {data_key: Lambda, id: AYNQVI, title: Lambda}
+        - {data_key: Price_Group, expand: false, id: NOFEZY, title: Price_Group, width: 152}
+        - {data_key: Analysis_Type, expand: false, id: MLGXCH, title: Analysis_Type, width: 128}
+        - {data_key: Alpha, expand: false, id: YTXOCF, title: Alpha, width: 68}
+        - {data_key: Lambda, expand: false, id: AYNQVI, title: Lambda, width: 67}
+        - {data_key: column_1, id: UKLQDX, title: ''}
       type: DataGrid
     layout_properties: {}
     name: JobDef_Panel
