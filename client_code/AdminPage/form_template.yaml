@@ -53,6 +53,10 @@ components_by_slot:
         - {data_key: Lambda, expand: false, id: AYNQVI, title: Lambda, width: 67}
         - {data_key: column_1, id: UKLQDX, title: ''}
       type: DataGrid
+    - layout_properties: {grid_position: 'CFZKMU,EYGRHM'}
+      name: Button_Add_JobDef
+      properties: {align: center, appearance: filled, text: Add Job Definition}
+      type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: JobDef_Panel
     properties: {}
@@ -62,7 +66,7 @@ components_by_slot:
       - name: Agg_Repeating
         properties: {item_template: AdminPage.AggRowTemplate}
         type: RepeatingPanel
-      layout_properties: {full_width_row: true, grid_position: 'SWXDVX,IHOXWG'}
+      layout_properties: {full_width_row: true, grid_position: 'RKARTO,FLTECK'}
       name: Agg_Grid
       properties:
         columns:
@@ -77,6 +81,10 @@ components_by_slot:
         - {data_key: Level7, id: DWHXUL, title: Level7}
         - {data_key: Level8, id: TRUNED, title: Level8}
       type: DataGrid
+    - layout_properties: {grid_position: 'UMSSMI,OYOPLJ'}
+      name: Button_Add_Agg
+      properties: {align: center, appearance: filled, text: Add Aggregation Group/Scheme}
+      type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: Agg_Panel
     properties: {col_spacing: tiny}
@@ -86,7 +94,7 @@ components_by_slot:
       - name: Pos_Repeating
         properties: {item_template: AdminPage.PriceRowTemplate}
         type: RepeatingPanel
-      layout_properties: {full_width_row: true, grid_position: 'PUVMAM,WIGDKT'}
+      layout_properties: {full_width_row: true, grid_position: 'MRUOZB,BGLXKF'}
       name: Pos_Grid
       properties:
         columns:
@@ -94,6 +102,10 @@ components_by_slot:
         - {data_key: PosBaseDate, id: FOSKUP, title: PosBaseDate}
         - {data_key: PositionFilter, id: ZIBGGF, title: PositionFilter}
       type: DataGrid
+    - layout_properties: {grid_position: 'OIEXWA,QSMXRP'}
+      name: Button_Add_Pos
+      properties: {align: center, appearance: filled, text: Add Position Group}
+      type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: Position_Panel
     properties: {}
@@ -103,7 +115,7 @@ components_by_slot:
       - name: Price_Repeating
         properties: {item_template: AdminPage.PriceRowTemplate}
         type: RepeatingPanel
-      layout_properties: {full_width_row: true, grid_position: 'JGMNMU,RPNXWL'}
+      layout_properties: {full_width_row: true, grid_position: 'NMGXCJ,VXQCEF'}
       name: Price_Grid
       properties:
         columns:
@@ -111,6 +123,10 @@ components_by_slot:
         - {data_key: PriceBaseDate, id: TOXPZW, title: PriceBaseDate}
         - {data_key: PriceRule, id: XVEHGG, title: PriceRule}
       type: DataGrid
+    - layout_properties: {grid_position: 'RTLEIP,UTIBLO'}
+      name: Button_Add_Price
+      properties: {align: center, appearance: filled, text: Add Price Group}
+      type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: Price_Panel
     properties: {}

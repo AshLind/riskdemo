@@ -21,7 +21,8 @@ class AdminPage(AdminPageTemplate):
     self.Agg_Panel.clear()
     self.Position_Panel.clear()
     self.Price_Panel.clear()
-    self.JobDef_Panel.add_component(self.JobDef_Grid)  
+    self.JobDef_Panel.add_component(self.JobDef_Grid)
+    self.JobDef_Panel.add_component(self.Button_Add_JobDef)
     self.JobDef_Repeating.items = app_tables.job_definition.search()
     pass
 
@@ -31,6 +32,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Agg_Panel.add_component(self.Agg_Grid)
+    self.Agg_Panel.add_component(self.Button_Add_Agg)
     self.Agg_Repeating.items = app_tables.aggregation_group.search()
     pass
     
@@ -40,6 +42,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Position_Panel.add_component(self.Pos_Grid)
+    self.Position_Panel.add_component(self.Button_Add_Pos)
     self.Pos_Repeating.items = app_tables.position_group.search()
     pass
     
@@ -49,6 +52,7 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.clear()
     self.Price_Panel.clear()
     self.Price_Panel.add_component(self.Price_Grid)
+    self.Price_Panel.add_component(self.Button_Add_Price)
     self.Price_Repeating.items = app_tables.price_group.search()
     pass
 
