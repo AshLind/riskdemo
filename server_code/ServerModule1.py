@@ -27,7 +27,11 @@ import numpy as np
 #   print("Hello, " + name + "!")
 #   return 42
 #
-
+@anvil.server.callable
+def add_jobdef(jobdef):
+  if movie_data.get('director') and movie_data.get('movie_name') and movie_data.get('summary') and movie_data.get('year'):
+      app_tables.movies.add_row(**movie_data)
+    
 @anvil.server.callable
 def create_fig(year):
   df = px.data.gapminder().query("year == year")
