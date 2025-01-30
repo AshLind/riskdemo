@@ -28,9 +28,18 @@ import numpy as np
 #   return 42
 #
 @anvil.server.callable
-def add_jobdef(jobdef):
-  if movie_data.get('director') and movie_data.get('movie_name') and movie_data.get('summary') and movie_data.get('year'):
-      app_tables.movies.add_row(**movie_data)
+def add_jobdef(jddata):
+  if jddata.get('JobDef') and jddata.get('AggScheme') and jddata.get('PositionGroup') and jddata.get('Price_Group') and jddata.get('Analysis_Type') and jddata.get('Alpha') and jddata.get('Lambda'):
+      app_tables.job_definition.add_row(**jddata)
+
+@anvil.server.callable
+def update_jobdef(jobdef, jddata):
+  if jddata['director'] and jddata['movie_name'] and jddata['summary'] and jddata['year']:
+    jobdef.update(**jddata)
+
+@anvil.server.callable
+def delete_jobdef(jobdef):
+    jobdef.delete()
     
 @anvil.server.callable
 def create_fig(year):
