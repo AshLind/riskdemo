@@ -4,47 +4,47 @@ components:
   properties: {text: Job Name}
   type: form:dep_odynrg9h8i44r:_Components.Heading
 - layout_properties: {grid_position: 'FJLDDD,HGPHUG'}
-  name: JobName_Textbox
+  name: JobName_input
   properties: {}
   type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
 - layout_properties: {grid_position: 'NPYLRX,OSWHUI'}
   name: heading_2
   properties: {text: Aggregation Scheme}
   type: form:dep_odynrg9h8i44r:_Components.Heading
-- layout_properties: {grid_position: 'NPYLRX,VBMXHC URXJEM,XVYCTH'}
-  name: dropdown_menu_1
+- layout_properties: {grid_position: 'NPYLRX,VBMXHC'}
+  name: AggScheme_input
   properties: {}
   type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
 - layout_properties: {grid_position: 'GIHSXY,JXYDHJ'}
   name: heading_3
   properties: {text: Position Group}
   type: form:dep_odynrg9h8i44r:_Components.Heading
-- layout_properties: {grid_position: 'GIHSXY,RUODUJ'}
-  name: text_box_3
+- layout_properties: {grid_position: 'GIHSXY,YJBGWF'}
+  name: posgrp_input
   properties: {}
-  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
 - layout_properties: {grid_position: 'CQFTUP,OVCGKU'}
   name: heading_4
   properties: {text: Price Group}
   type: form:dep_odynrg9h8i44r:_Components.Heading
-- layout_properties: {grid_position: 'CQFTUP,MCPUET'}
-  name: text_box_4
+- layout_properties: {grid_position: 'CQFTUP,TDIPVU'}
+  name: pricegrp_input
   properties: {}
-  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
 - layout_properties: {grid_position: 'PBKFJU,FJPGWL'}
   name: heading_5
   properties: {text: Analysis Type}
   type: form:dep_odynrg9h8i44r:_Components.Heading
-- layout_properties: {grid_position: 'PBKFJU,ESVUPP'}
-  name: text_box_5
+- layout_properties: {grid_position: 'PBKFJU,BWZNTM'}
+  name: analysis_input
   properties: {}
-  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
 - layout_properties: {grid_position: 'WBXYME,ELKWIW'}
   name: heading_6
   properties: {text: Alpha}
   type: form:dep_odynrg9h8i44r:_Components.Heading
 - layout_properties: {grid_position: 'WBXYME,GTNGBD'}
-  name: text_box_6
+  name: alpha_input
   properties: {}
   type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
 - layout_properties: {grid_position: 'ETOJVX,QBGLIF'}
@@ -53,7 +53,7 @@ components:
   type: form:dep_odynrg9h8i44r:_Components.Heading
 - layout_properties: {grid_position: 'ETOJVX,GJHFBB'}
   name: text_box_7
-  properties: {}
+  properties: {label: lambda_input}
   type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
 container: {type: ColumnPanel}
 is_package: true
