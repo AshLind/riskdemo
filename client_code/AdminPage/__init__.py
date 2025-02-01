@@ -6,6 +6,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+from ..JobDefEdit import JobDefEdit
 
 class AdminPage(AdminPageTemplate):
   def __init__(self, **properties):
@@ -25,6 +26,16 @@ class AdminPage(AdminPageTemplate):
     self.JobDef_Panel.add_component(self.Button_Add_JobDef)
     self.JobDef_Repeating.items = app_tables.job_definition.search()
     pass
+
+  def add_jobdef_click(self, **event_args):
+    item = {}
+    editing_form = JobDefEdit(item=item)
+      #if the user clicks OK on the alert
+    if alert(content=editing_form, large=False):
+      #add the movie to the Data Table with the filled in information
+      anvil.server.call('add_jobdef', item)
+      #refresh the Data Grid
+      self.JobDef_Repeating.items = app_tables.job_definition.search()
 
   def Button_Agg_click(self, **event_args):
     self.JobDef_Panel.clear()
