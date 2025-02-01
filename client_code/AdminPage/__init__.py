@@ -42,14 +42,14 @@ class AdminPage(AdminPageTemplate):
 
   def edit_jobdef_click(self, jdef, **event_args):
       #movie is the row from the Data Table
-    print(jdef)
-    item = dict(jdef)
-    editing_form = JobDefEdit(item=item)
+    print(dict(list(jdef)))
+    ritem = dict(list(jdef))
+    editing_form = JobDefEdit(item=ritem)
   
     #if the user clicks OK on the alert
     if alert(content=editing_form, large=True):
       #pass in the Data Table row and the updated info
-      anvil.server.call('update_jobdef', item)
+      anvil.server.call('update_jobdef', jdef, ritem)
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
 
