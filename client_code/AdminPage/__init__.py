@@ -40,8 +40,8 @@ class AdminPage(AdminPageTemplate):
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
 
-  def edit_jobdef_click(self, jdef, **event_args):
-    #movie is the row from the Data Table
+  def edit_jobdef(self, jdef, **event_args):
+      #movie is the row from the Data Table
     item = dict(jdef)
     editing_form = JobDefEdit(item=item)
   
@@ -52,11 +52,17 @@ class AdminPage(AdminPageTemplate):
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
 
-  def delete_jobdef_click(self, jdef, **event_args):
+  def edit_jobdef_click(self, **event_args):
+    self.parent.raise_event('x-edit-jobdef', jobdef=self.item)
+
+  def delete_jobdef(self, jdef, **event_args):
     if confirm(f"Do you really want to delete the Job Definition {jdef['JobDef']}?"):
       anvil.server.call('delete_jobdef', jdef)
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
+
+  def delete_jobdef_click(self, **event_args):
+    self.parent.raise_event('x-delete-jobdef', jobdef=self.item)
   
   def Button_Agg_click(self, **event_args):
     self.JobDef_Panel.clear()
