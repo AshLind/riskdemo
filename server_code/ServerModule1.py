@@ -34,13 +34,13 @@ def add_jobdef(jddata):
       app_tables.job_definition.add_row(**jddata)
 
 @anvil.server.callable
-def update_jobdef(jobdef, jddata):
+def update_jobdef(jddata):
   if jddata('JobDef') and jddata('AggScheme') and jddata('PositionGroup') and jddata('Price_Group') and jddata('Analysis_Type') and jddata('Alpha') and jddata('Lambda'):
-    jobdef.update(**jddata)
+    jddata.update(**jddata)
 
 @anvil.server.callable
-def delete_jobdef(jobdef):
-    jobdef.delete()
+def delete_jobdef(jddata):
+    jddata.delete()
     
 @anvil.server.callable
 def create_fig(year):

@@ -14,3 +14,9 @@ class JobDefRowTemplate(JobDefRowTemplateTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+  def edit_row_click(self, **event_args):
+    self.parent.raise_event('x-edit-jobdef', jdef=self.item)
+
+  def delete_row_click(self, **event_args):
+    self.parent.raise_event('x-delete-jobdef', jdef=self.item)
+  

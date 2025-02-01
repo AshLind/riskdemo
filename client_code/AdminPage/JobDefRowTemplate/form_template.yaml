@@ -1,11 +1,11 @@
 components:
 - components:
-  - event_bindings: {click: edit_jobdef_click}
+  - event_bindings: {click: edit_row_click}
     layout_properties: {width: 31}
     name: jobdef_edit
     properties: {align: center, icon: 'mi:edit'}
     type: form:dep_odynrg9h8i44r:_Components.IconButton
-  - event_bindings: {click: delete_jobdef_click}
+  - event_bindings: {click: delete_row_click}
     layout_properties: {width: 38}
     name: jobdef_delete
     properties: {icon: 'mi:delete'}
