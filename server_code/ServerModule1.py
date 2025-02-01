@@ -29,12 +29,13 @@ import numpy as np
 #
 @anvil.server.callable
 def add_jobdef(jddata):
+  print(jddata)
   if jddata.get('JobDef') and jddata.get('AggScheme') and jddata.get('PositionGroup') and jddata.get('Price_Group') and jddata.get('Analysis_Type') and jddata.get('Alpha') and jddata.get('Lambda'):
       app_tables.job_definition.add_row(**jddata)
 
 @anvil.server.callable
 def update_jobdef(jobdef, jddata):
-  if jddata['director'] and jddata['movie_name'] and jddata['summary'] and jddata['year']:
+  if jddata.get('JobDef') and jddata.get('AggScheme') and jddata.get('PositionGroup') and jddata.get('Price_Group') and jddata.get('Analysis_Type') and jddata.get('Alpha') and jddata.get('Lambda'):
     jobdef.update(**jddata)
 
 @anvil.server.callable

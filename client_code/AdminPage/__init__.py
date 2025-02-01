@@ -31,12 +31,31 @@ class AdminPage(AdminPageTemplate):
     item = {}
     editing_form = JobDefEdit(item=item)
       #if the user clicks OK on the alert
-    if alert(content=editing_form, large=False):
+    if alert(content=editing_form, large=True):
       #add the movie to the Data Table with the filled in information
+      print(item)
       anvil.server.call('add_jobdef', item)
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
 
+  def edit_jobdef_click(self, jdef, **event_args):
+    #movie is the row from the Data Table
+    item = dict(jdef)
+    editing_form = JobDefEdit(item=item)
+  
+    #if the user clicks OK on the alert
+    if alert(content=editing_form, large=True):
+      #pass in the Data Table row and the updated info
+      anvil.server.call('update_jobdef', jdef, item)
+      #refresh the Data Grid
+      self.JobDef_Repeating.items = app_tables.job_definition.search()
+
+  def delete_jobdef_click(self, jdef, **event_args):
+    if confirm(f"Do you really want to delete the Job Definition {jdef['JobDef']}?"):
+      anvil.server.call('delete_jobdef', jdef)
+      #refresh the Data Grid
+      self.JobDef_Repeating.items = app_tables.job_definition.search()
+  
   def Button_Agg_click(self, **event_args):
     self.JobDef_Panel.clear()
     self.Agg_Panel.clear()
