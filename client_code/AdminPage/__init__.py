@@ -25,6 +25,8 @@ class AdminPage(AdminPageTemplate):
     self.JobDef_Panel.add_component(self.JobDef_Grid)
     self.JobDef_Panel.add_component(self.Button_Add_JobDef)
     self.JobDef_Repeating.items = app_tables.job_definition.search()
+    self.JobDef_Repeating.add_event_handler('x-edit-jobdef', self.edit_jobdef)
+    self.JobDef_Repeating.add_event_handler('x-delete-jobdef', self.delete_jobdef)
     pass
 
   def add_jobdef_click(self, **event_args):

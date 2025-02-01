@@ -35,7 +35,7 @@ def add_jobdef(jddata):
 
 @anvil.server.callable
 def update_jobdef(jobdef, jddata):
-  if jddata.get('JobDef') and jddata.get('AggScheme') and jddata.get('PositionGroup') and jddata.get('Price_Group') and jddata.get('Analysis_Type') and jddata.get('Alpha') and jddata.get('Lambda'):
+  if jddata('JobDef') and jddata('AggScheme') and jddata('PositionGroup') and jddata('Price_Group') and jddata('Analysis_Type') and jddata('Alpha') and jddata('Lambda'):
     jobdef.update(**jddata)
 
 @anvil.server.callable
