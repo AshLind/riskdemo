@@ -1,8 +1,4 @@
-components:
-- layout_properties: {}
-  name: flow_panel_1
-  properties: {visible: true}
-  type: FlowPanel
+components: []
 container:
   properties: {align: center, auto_display_data: true}
   type: DataRowPanel

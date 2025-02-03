@@ -99,9 +99,9 @@ components_by_slot:
       name: Pos_Grid
       properties:
         columns:
-        - {data_key: PositionGroup, id: BJUDWZ, title: PositionGroup}
-        - {data_key: PosBaseDate, id: FOSKUP, title: PosBaseDate}
-        - {data_key: PositionFilter, id: ZIBGGF, title: PositionFilter}
+        - {data_key: PositionGroup, expand: false, id: BJUDWZ, title: PositionGroup, width: 151.3636474609375}
+        - {data_key: PosBaseDate, expand: false, id: FOSKUP, title: PosBaseDate, width: 163.63641357421875}
+        - {data_key: PositionFilter, expand: false, id: ZIBGGF, title: PositionFilter, width: 272.181884765625}
       type: DataGrid
     - layout_properties: {grid_position: 'OIEXWA,QSMXRP'}
       name: Button_Add_Pos
@@ -120,9 +120,9 @@ components_by_slot:
       name: Price_Grid
       properties:
         columns:
-        - {data_key: PriceGroup, id: KBOEEO, title: PriceGroup}
-        - {data_key: PriceBaseDate, id: TOXPZW, title: PriceBaseDate}
-        - {data_key: PriceRule, id: XVEHGG, title: PriceRule}
+        - {data_key: PriceGroup, expand: false, id: KBOEEO, title: PriceGroup, width: 223.3636474609375}
+        - {data_key: PriceBaseDate, expand: false, id: TOXPZW, title: PriceBaseDate, width: 188.45458984375}
+        - {data_key: PriceRule, expand: false, id: XVEHGG, title: PriceRule, width: 209.45458984375}
       type: DataGrid
     - layout_properties: {grid_position: 'RTLEIP,UTIBLO'}
       name: Button_Add_Price
