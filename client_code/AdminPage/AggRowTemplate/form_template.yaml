@@ -1,3 +1,20 @@
-components: []
-container: {type: DataRowPanel}
+components:
+- components:
+  - name: agg_delete
+    properties: {icon: 'mi:delete'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  - name: agg_edit
+    properties: {icon: 'mi:edit'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  layout_properties: {column: RQKUQI}
+  name: flow_panel_1
+  properties:
+    align: center
+    gap: tiny
+    spacing:
+      margin: ['0', null, '0', '0']
+  type: FlowPanel
+container:
+  properties: {align: center, auto_display_data: true}
+  type: DataRowPanel
 is_package: true

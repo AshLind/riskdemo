@@ -6,7 +6,8 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
-from ..JobDefEdit import JobDefEdit
+from ..Admin_JobDefEdit import Admin_JobDefEdit
+from ..Admin_AggEdit import Admin_AggEdit
 
 class AdminPage(AdminPageTemplate):
   def __init__(self, **properties):
@@ -27,11 +28,13 @@ class AdminPage(AdminPageTemplate):
     self.JobDef_Repeating.items = app_tables.job_definition.search()
     self.JobDef_Repeating.add_event_handler('x-edit-jobdef', self.edit_jobdef_click)
     self.JobDef_Repeating.add_event_handler('x-delete-jobdef', self.delete_jobdef_click)
+    self.Agg_Repeating.add_event_handler('x-edit-agg', self.edit_agg_click)
+    self.Agg_Repeating.add_event_handler('x-delete-agg', self.delete_agg_click)
     pass
 
   def add_jobdef_click(self, **event_args):
     item = {}
-    editing_form = JobDefEdit(item=item)
+    editing_form = Admin_JobDefEdit(item=item)
       #if the user clicks OK on the alert
     if alert(content=editing_form, large=True):
       #add the movie to the Data Table with the filled in information
@@ -44,7 +47,7 @@ class AdminPage(AdminPageTemplate):
       #movie is the row from the Data Table
     item = dict(list(jdef))
     print(item)
-    editing_jdef = JobDefEdit(item=item)
+    editing_jdef = Admin_JobDefEdit(item=item)
     print(item)
     #if the user clicks OK on the alert
     if alert(content=editing_jdef, large=True):
@@ -59,6 +62,36 @@ class AdminPage(AdminPageTemplate):
       #refresh the Data Grid
       self.JobDef_Repeating.items = app_tables.job_definition.search()
 
+  def add_agg_click(self, **event_args):
+    item = {}
+    editing_form = Admin_AggEdit(item=item)
+      #if the user clicks OK on the alert
+    if alert(content=editing_form, large=True):
+      #add the movie to the Data Table with the filled in information
+      print(item)
+      anvil.server.call('add_agg', item)
+      #refresh the Data Grid
+      self.Agg_Repeating.items = app_tables.aggregation_group.search()
+
+  def edit_agg_click(self, agg, **event_args):
+      #movie is the row from the Data Table
+    item = dict(list(agg))
+    print(item)
+    editing_agg = Admin_AggEdit(item=item)
+    print(item)
+    #if the user clicks OK on the alert
+    if alert(content=editing_agg, large=True):
+      #pass in the Data Table row and the updated info
+      anvil.server.call('update_jobdef', agg, item)
+      #refresh the Data Grid
+      self.Agg_Repeating.items = app_tables.aggregation_group.search()
+
+  def delete_agg_click(self, agg, **event_args):
+    if confirm(f"Do you really want to delete the Aggregation Group/Scheme {agg['AggregationGroup']} / {agg['AggregationScheme']}?"):
+      anvil.server.call('delete_agg', agg)
+      #refresh the Data Grid
+      self.Agg_Repeating.items = app_tables.aggregation_group.search()
+      
   def Button_Agg_click(self, **event_args):
     self.JobDef_Panel.clear()
     self.Agg_Panel.clear()

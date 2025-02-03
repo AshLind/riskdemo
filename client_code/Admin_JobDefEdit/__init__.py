@@ -1,4 +1,4 @@
-from ._anvil_designer import JobDefEditTemplate
+from ._anvil_designer import Admin_JobDefEditTemplate
 from anvil import *
 import anvil.server
 import anvil.facebook.auth
@@ -8,7 +8,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 
 
-class JobDefEdit(JobDefEditTemplate):
+class Admin_JobDefEdit(Admin_JobDefEditTemplate):
   def __init__(self, **properties):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)

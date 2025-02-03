@@ -39,8 +39,19 @@ def update_jobdef(jdef, jddata):
     jdef.update(**jddata)
 
 @anvil.server.callable
-def delete_jobdef(jddata):
-    jddata.delete()
+def add_agg(adata):
+  print(adata)
+  if adata.get('AggregationGroup') and adata.get('AggregationScheme') and adata.get('Level1') and adata.get('Level2') and adata.get('Level3') and adata.get('Level4') and adata.get('Level5') and adata.get('Level6') and adata.get('Level7') and adata.get('Level8') :
+      app_tables.aggregation_group.add_row(**adata)
+
+@anvil.server.callable
+def update_jobdef(agg, adata):
+  if adatadata['AggregationGroup'] and adata['AggregationScheme'] and adata['Level1'] and adata['Level2'] and adata['Level3'] and adata['Level4'] and adata['Level5'] and adata['Level6'] and adata['Level7'] and adata['Level8']:
+    agg.update(**adata)
+    
+@anvil.server.callable
+def delete_jobdef(adata):
+    adata.delete()
     
 @anvil.server.callable
 def create_fig(year):

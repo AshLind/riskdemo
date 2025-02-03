@@ -15,6 +15,7 @@ components:
   properties: {align: center}
   type: FlowPanel
 container:
+  data_bindings: []
   properties: {align: center}
   type: DataRowPanel
 is_package: true
