@@ -44,7 +44,7 @@ components_by_slot:
       properties:
         auto_header: true
         columns:
-        - {data_key: JobDef, expand: false, id: EWTXDA, title: JobDef, width: 120}
+        - {data_key: JobDef, expand: false, id: EWTXDA, title: JobDef, width: 118.54547119140625}
         - {data_key: AggScheme, expand: false, id: VJAQGY, title: AggScheme, width: 131}
         - {data_key: PositionGroup, id: SASXYY, title: PositionGroup}
         - {data_key: Price_Group, expand: false, id: NOFEZY, title: Price_Group, width: 152}
@@ -71,8 +71,8 @@ components_by_slot:
       name: Agg_Grid
       properties:
         columns:
-        - {data_key: AggregationGroup, expand: false, id: MZZCZG, title: AggregationGroup, width: 149}
-        - {data_key: AggregationScheme, expand: false, id: HQYSDH, title: AggregationScheme, width: 149}
+        - {data_key: AggregationGroup, expand: false, id: MZZCZG, title: AggregationGroup, width: 121.3636474609375}
+        - {data_key: AggregationScheme, expand: false, id: HQYSDH, title: AggregationScheme, width: 150}
         - {data_key: Level1, expand: false, id: PJYANU, title: Level1, width: 63.3636474609375}
         - {data_key: Level2, expand: false, id: AYTCFY, title: Level2, width: 66.45458984375}
         - {data_key: Level3, expand: false, id: NPXMGA, title: Level3, width: 64.27276611328125}
