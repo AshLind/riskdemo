@@ -15,8 +15,8 @@ class AggRowTemplate(AggRowTemplateTemplate):
 
     # Any code you write here will run before the form opens.
         # Any code you write here will run before the form opens.
-  def edit_row_click(self, **event_args):
+  def edit_aggrow_click(self, **event_args):
     self.parent.raise_event('x-edit-agg', agg=self.item)
 
-  def delete_row_click(self, **event_args):
+  def delete_aggrow_click(self, **event_args):
     self.parent.raise_event('x-delete-agg', agg=self.item)

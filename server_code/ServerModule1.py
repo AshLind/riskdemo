@@ -39,52 +39,56 @@ def update_jobdef(jdef, jddata):
     jdef.update(**jddata)
 
 @anvil.server.callable
+def delete_jobdef(jdef):
+    jdef.delete()
+  
+@anvil.server.callable
 def add_agg(adata):
   print(adata)
-  if adata.get('AggregationGroup') and adata.get('AggregationScheme') and adata.get('Level1') and adata.get('Level2') and adata.get('Level3') and adata.get('Level4') and adata.get('Level5') and adata.get('Level6') and adata.get('Level7') and adata.get('Level8') :
+  if adata.get('AggregationGroup') and adata.get('AggregationScheme') and adata.get('Level1'):
       app_tables.aggregation_group.add_row(**adata)
 
 @anvil.server.callable
-def update_jobdef(agg, adata):
-  if adatadata['AggregationGroup'] and adata['AggregationScheme'] and adata['Level1'] and adata['Level2'] and adata['Level3'] and adata['Level4'] and adata['Level5'] and adata['Level6'] and adata['Level7'] and adata['Level8']:
+def update_agg(agg, adata):
+  if adata['AggregationGroup'] and adata['AggregationScheme'] and adata['Level1']:
     agg.update(**adata)
     
 @anvil.server.callable
-def delete_jobdef(adata):
-    adata.delete()
+def delete_agg(aggrow):
+    aggrow.delete()
     
-@anvil.server.callable
-def create_fig(year):
-  df = px.data.gapminder().query("year == year")
+# @anvil.server.callable
+# def create_fig(year):
+#   df = px.data.gapminder().query("year == year")
 
-  fig = px.treemap(df, path=[px.Constant("world"), 'continent', 'country'], values='pop',
-                  color='lifeExp', hover_data=['iso_alpha'],
-                  color_continuous_scale='RdBu',
-                  color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
-  fig.update_layout(margin = dict(t=25, l=25, r=25, b=25))
+#   fig = px.treemap(df, path=[px.Constant("world"), 'continent', 'country'], values='pop',
+#                   color='lifeExp', hover_data=['iso_alpha'],
+#                   color_continuous_scale='RdBu',
+#                   color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
+#   fig.update_layout(margin = dict(t=25, l=25, r=25, b=25))
 
 
-  sunfig =go.Figure(go.Sunburst( ids=[
-    "North America", "Europe", "Australia", "North America - Football", "Soccer",
-    "North America - Rugby", "Europe - Football", "Rugby",
-    "Europe - American Football","Australia - Football", "Association",
-    "Australian Rules", "Autstralia - American Football", "Australia - Rugby",
-    "Rugby League", "Rugby Union"
-  ],
-  labels= [
-    "North<br>America", "Europe", "Australia", "Football", "Soccer", "Rugby",
-    "Football", "Rugby", "American<br>Football", "Football", "Association",
-    "Australian<br>Rules", "American<br>Football", "Rugby", "Rugby<br>League",
-    "Rugby<br>Union"
-  ],
-  parents=[
-    "", "", "", "North America", "North America", "North America", "Europe",
-    "Europe", "Europe","Australia", "Australia - Football", "Australia - Football",
-    "Australia - Football", "Australia - Football", "Australia - Rugby",
-    "Australia - Rugby"
-  ], ))
-  sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
-  return fig, sunfig
+#   sunfig =go.Figure(go.Sunburst( ids=[
+#     "North America", "Europe", "Australia", "North America - Football", "Soccer",
+#     "North America - Rugby", "Europe - Football", "Rugby",
+#     "Europe - American Football","Australia - Football", "Association",
+#     "Australian Rules", "Autstralia - American Football", "Australia - Rugby",
+#     "Rugby League", "Rugby Union"
+#   ],
+#   labels= [
+#     "North<br>America", "Europe", "Australia", "Football", "Soccer", "Rugby",
+#     "Football", "Rugby", "American<br>Football", "Football", "Association",
+#     "Australian<br>Rules", "American<br>Football", "Rugby", "Rugby<br>League",
+#     "Rugby<br>Union"
+#   ],
+#   parents=[
+#     "", "", "", "North America", "North America", "North America", "Europe",
+#     "Europe", "Europe","Australia", "Australia - Football", "Australia - Football",
+#     "Australia - Football", "Australia - Football", "Australia - Rugby",
+#     "Australia - Rugby"
+#   ], ))
+#   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
+#   return fig, sunfig
 
 
 @anvil.server.callable
