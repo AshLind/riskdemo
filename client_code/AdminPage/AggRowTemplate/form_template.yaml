@@ -6,13 +6,16 @@ components:
   - name: agg_edit
     properties: {icon: 'mi:edit'}
     type: form:dep_odynrg9h8i44r:_Components.IconButton
-  layout_properties: {column: RQKUQI}
+  data_bindings: []
+  layout_properties: {}
   name: flow_panel_1
   properties:
-    align: center
+    align: left
     gap: tiny
     spacing:
       margin: ['0', null, '0', '0']
+    spacing_above: none
+    spacing_below: none
   type: FlowPanel
 container:
   properties: {align: center, auto_display_data: true}
