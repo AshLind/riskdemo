@@ -1,3 +1,16 @@
-components: []
+components:
+- components:
+  - layout_properties: {}
+    name: icon_button_1
+    properties: {align: center, icon: 'mi:edit'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  - layout_properties: {}
+    name: icon_button_2
+    properties: {align: center, icon: 'mi:delete'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  layout_properties: {column: IXZMZW}
+  name: flow_panel_1
+  properties: {}
+  type: FlowPanel
 container: {type: DataRowPanel}
 is_package: true

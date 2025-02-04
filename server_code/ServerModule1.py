@@ -44,7 +44,6 @@ def delete_jobdef(jdef):
   
 @anvil.server.callable
 def add_agg(adata):
-  print(adata)
   if adata.get('AggregationGroup') and adata.get('AggregationScheme') and adata.get('Level1'):
       app_tables.aggregation_group.add_row(**adata)
 
@@ -56,7 +55,36 @@ def update_agg(agg, adata):
 @anvil.server.callable
 def delete_agg(aggrow):
     aggrow.delete()
+
+@anvil.server.callable
+def add_posgrp(pdata):
+  if pdata.get('PositionGroup') and pdata.get('PositionDate'):
+      app_tables.position_group.add_row(**pdata)
+
+@anvil.server.callable
+def update_posgrp(pos, pdata):
+  if adata['PositionGroup'] and adata['PositionDate']:
+    pos.update(**pdata)
     
+@anvil.server.callable
+def delete_posgrp(aggrow):
+    aggrow.delete()
+
+
+@anvil.server.callable
+def add_prcgrp(pdata):
+  if pdata.get('PositionGroup') and pdata.get('PriceBaseDate'):
+      app_tables.price_group.add_row(**pdata)
+
+@anvil.server.callable
+def update_prcgrp(prc, pdata):
+  if adata['PriceGroup'] and adata['PriceBaseDate']:
+    prc.update(**pdata)
+    
+@anvil.server.callable
+def delete_prcgrp(prcrow):
+    prcrow.delete()
+  
 # @anvil.server.callable
 # def create_fig(year):
 #   df = px.data.gapminder().query("year == year")
