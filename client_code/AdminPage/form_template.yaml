@@ -5,19 +5,6 @@ components_by_slot:
       name: heading_1
       properties: {text: Configuration}
       type: form:dep_odynrg9h8i44r:_Components.Heading
-    - event_bindings: {click: Button_JobDef_click}
-      layout_properties: {width: 118, x: 218.15000915527344, y: 3}
-      name: button_jobdef
-      properties:
-        align: center
-        appearance: filled
-        bold: false
-        icon_size: 12
-        spacing:
-          margin: [null, '2', null, '2']
-          padding: [null, '12', null, '12']
-        text: Job Definition
-      type: form:dep_odynrg9h8i44r:_Components.Button
     - event_bindings: {click: Button_Price_click}
       layout_properties: {width: 109, x: 582.1500091552734, y: 0}
       name: button_PriceGroup
@@ -81,6 +68,19 @@ components_by_slot:
           margin: [null, '2', null, '2']
           padding: [null, '12', null, '12']
         text: Job Schedule
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - event_bindings: {click: Button_JobDef_click}
+      layout_properties: {width: 128, x: 212.15000915527344, y: 0}
+      name: button_jobdef
+      properties:
+        align: center
+        appearance: filled
+        bold: false
+        icon_size: 12
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Job Definition
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: xypanel_1
