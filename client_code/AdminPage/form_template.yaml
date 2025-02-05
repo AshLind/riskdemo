@@ -6,28 +6,81 @@ components_by_slot:
       properties: {text: Configuration}
       type: form:dep_odynrg9h8i44r:_Components.Heading
     - event_bindings: {click: Button_JobDef_click}
-      layout_properties: {width: 159, x: 218.15000915527344, y: 3}
+      layout_properties: {width: 118, x: 218.15000915527344, y: 3}
       name: button_jobdef
-      properties: {align: center, appearance: filled, bold: false, text: Job Definition}
-      type: form:dep_odynrg9h8i44r:_Components.Button
-    - layout_properties: {width: 146, x: 846.9333343505859, y: 0.9333343505859375}
-      name: button_schedule
-      properties: {appearance: filled, bold: false, text: Job Schedule}
+      properties:
+        align: center
+        appearance: filled
+        bold: false
+        icon_size: 12
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Job Definition
       type: form:dep_odynrg9h8i44r:_Components.Button
     - event_bindings: {click: Button_Price_click}
-      layout_properties: {width: 137, x: 708.1500091552734, y: 2}
+      layout_properties: {width: 109, x: 582.1500091552734, y: 0}
       name: button_PriceGroup
-      properties: {align: center, appearance: filled, bold: false, text: Price Group}
+      properties:
+        align: center
+        appearance: filled
+        bold: false
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Price Group
       type: form:dep_odynrg9h8i44r:_Components.Button
     - event_bindings: {click: Button_Pos_click}
-      layout_properties: {width: 162, x: 545.1500091552734, y: 2}
+      layout_properties: {width: 128, x: 451.15000915527344, y: 0}
       name: button_PosGroup
-      properties: {align: center, appearance: filled, bold: false, text: Position Group}
+      properties:
+        align: center
+        appearance: filled
+        bold: false
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Position Group
       type: form:dep_odynrg9h8i44r:_Components.Button
     - event_bindings: {click: Button_Agg_click}
-      layout_properties: {width: 156, x: 382.15000915527344, y: 0.75}
+      layout_properties: {width: 106, x: 342.15000915527344, y: 0}
       name: button_AggGroup
-      properties: {align: center, text: Aggregation}
+      properties:
+        align: center
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Aggregation
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 115, x: 693.9499969482422, y: 0}
+      name: button_1
+      properties:
+        background_color: theme:Secondary
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Stress Group
+        text_color: theme:On Secondary
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 132.983, x: 807.9499969482422, y: 0}
+      name: button_2
+      properties:
+        background_color: theme:Secondary
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Stress Scenario
+      type: form:dep_odynrg9h8i44r:_Components.Button
+    - layout_properties: {width: 114, x: 950.9333953857422, y: 0.9333343505859375}
+      name: button_schedule
+      properties:
+        appearance: filled
+        background_color: theme:Secondary
+        bold: false
+        spacing:
+          margin: [null, '2', null, '2']
+          padding: [null, '12', null, '12']
+        text: Job Schedule
       type: form:dep_odynrg9h8i44r:_Components.Button
     layout_properties: {}
     name: xypanel_1
@@ -118,8 +171,11 @@ components_by_slot:
     type: ColumnPanel
   - components:
     - components:
-      - name: Price_Repeating
-        properties: {item_template: AdminPage.PriceRowTemplate}
+      - layout_properties: {}
+        name: Price_Repeating
+        properties:
+          item_template: AdminPage.PriceRowTemplate
+          margin: ['1', null, '1', null]
         type: RepeatingPanel
       layout_properties: {full_width_row: true, grid_position: 'NMGXCJ,VXQCEF'}
       name: Price_Grid
