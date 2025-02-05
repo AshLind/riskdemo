@@ -58,11 +58,13 @@ def delete_agg(aggrow):
 
 @anvil.server.callable
 def add_posgrp(pdata):
+  print(pdata)
   if pdata.get('PositionGroup') and pdata.get('PosBaseDate'):
       app_tables.position_group.add_row(**pdata)
 
 @anvil.server.callable
 def update_posgrp(pos, pdata):
+  print(pdata)
   if pdata['PositionGroup'] and pdata['PosBaseDate']:
     pos.update(**pdata)
     

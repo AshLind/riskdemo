@@ -132,8 +132,8 @@ class AdminPage(AdminPageTemplate):
     self.Position_Panel.add_component(self.Pos_Grid)
     self.Position_Panel.add_component(self.Button_Add_Pos)
     self.Pos_Repeating.items = app_tables.position_group.search()
-    self.Agg_Repeating.add_event_handler('x-edit-posgrp', self.edit_posgrp_click)
-    self.Agg_Repeating.add_event_handler('x-delete-posgrp', self.delete_posgrp_click)
+    self.Pos_Repeating.add_event_handler('x-edit-posgrp', self.edit_posgrp_click)
+    self.Pos_Repeating.add_event_handler('x-delete-posgrp', self.delete_posgrp_click)
     pass
     
   def add_posgrp_click(self, **event_args):
@@ -181,8 +181,8 @@ class AdminPage(AdminPageTemplate):
     self.Price_Panel.add_component(self.Price_Grid)
     self.Price_Panel.add_component(self.Button_Add_Price)
     self.Price_Repeating.items = app_tables.price_group.search()
-    self.Agg_Repeating.add_event_handler('x-edit-prcgrp', self.edit_prcgrp_click)
-    self.Agg_Repeating.add_event_handler('x-delete-prcgrp', self.delete_prcgrp_click)
+    self.Price_Repeating.add_event_handler('x-edit-prcgrp', self.edit_prcgrp_click)
+    self.Price_Repeating.add_event_handler('x-delete-prcgrp', self.delete_prcgrp_click)
     pass
     
   def add_prcgrp_click(self, **event_args):
