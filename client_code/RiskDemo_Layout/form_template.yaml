@@ -4,43 +4,43 @@ components_by_slot:
   - event_bindings: {click: HomeButton_click}
     layout_properties: {}
     name: HomeButton
-    properties: {leading_icon: 'mi:home'}
+    properties: {leading_icon: 'mi:home', tooltip: Home}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: AdminButton_click}
     layout_properties: {}
     name: AdminButton
-    properties: {leading_icon: 'mi:settings'}
+    properties: {leading_icon: 'mi:settings', tooltip: Administration}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: OnDemandButton_click}
     layout_properties: {}
     name: OnDemandButton
-    properties: {leading_icon: 'mi:play_circle'}
+    properties: {leading_icon: 'mi:play_circle', tooltip: On Demand}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: PositionButton_click}
     layout_properties: {}
     name: PositionButton
-    properties: {leading_icon: 'mi:document_scanner'}
+    properties: {leading_icon: 'mi:document_scanner', tooltip: Positions}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: VaRResultsButton_click}
     layout_properties: {}
     name: VaRResultsButton
-    properties: {leading_icon: 'mi:stacked_bar_chart'}
+    properties: {background_color: '', leading_icon: 'mi:stacked_bar_chart', leading_icon_color: '', tooltip: VaR Results}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: StressResultsButton_click}
     layout_properties: {}
     name: StressResultsButton
-    properties: {leading_icon: 'mi:airwave'}
+    properties: {leading_icon: 'mi:airwave', tooltip: Stress Testing Results}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - event_bindings: {click: DataloadButton_click}
     layout_properties: {}
     name: DataloadButton
-    properties: {leading_icon: 'mi:arrow_upload_ready'}
+    properties: {leading_icon: 'mi:arrow_upload_ready', tooltip: Data Upload}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   - data_bindings: []
     event_bindings: {click: AboutButton_click}
     layout_properties: {}
     name: AboutButton
-    properties: {leading_icon: 'mi:shield_question'}
+    properties: {leading_icon: 'mi:shield_question', tooltip: About}
     type: form:dep_odynrg9h8i44r:_Components.MenuItem
   sidesheet:
   - components:

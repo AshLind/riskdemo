@@ -7,6 +7,7 @@ from anvil.tables import app_tables
 from ..singlepie import singlepie
 from ..barplots import barplots
 from ..VarTable import VarTable
+from ..VarDetail import VarDetail
 
 import plotly.graph_objects as go
 
@@ -17,6 +18,7 @@ class VaRResultsPage(VaRResultsPageTemplate):
     self.init_components(**properties)
     # Initialize Pulldowns
     jlist = list(set([(r['JobID']) for r in app_tables.var_structure.search()]))
+    print(jlist)
     self.Select_JobID.items = jlist
     alist = list(set([(r['AggScheme']) for r in app_tables.var_structure.search()]))
     self.Select_AggScheme.items = alist
@@ -37,7 +39,6 @@ class VaRResultsPage(VaRResultsPageTemplate):
       # parents = StructureDF['Uparent'].to_list()
       # labels = StructureDF['Cell'].to_list()
       # text = StructureDF['Structure_Label'].to_list()
-   
     pass
 
   def Button_Refresh_click(self, **event_args):
@@ -53,27 +54,61 @@ class VaRResultsPage(VaRResultsPageTemplate):
                                                                         AggScheme=aggscheme))]
     text = [r['Structure_Label'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
                                                                         AggScheme=aggscheme))]
-    fig=go.Figure(go.Sunburst(
-    ids=ids,
-    labels=labels,
-    parents=parents,
-    text=text,    
-    maxdepth=-1))
+    vratio = [r['VaR_Ratio'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    posval = [r['MktPosition'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
+    varval = [r['VaR_Bar'] for r in app_tables.var_structure.search(q.all_of(JobID=jobid,
+                                                                        AggScheme=aggscheme))]
     
-    fig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
+    mer = tuple(zip(posval, varval, vratio))
+    
+    fig=go.Figure(go.Sunburst(
+      ids=ids,
+      labels=labels,
+      parents=parents,
+      text=text,  
+      customdata=mer,
+      # colorbar=dict(
+      #   title=dict(
+      #       text="Surface Heat",
+      #       side="top",
+      #       )
+      #   ),
+      marker=dict(
+        color=varval,
+        colorscale='RdBu'),
+      hovertemplate='<b>%{label} </b> <br> Position: %{customdata[0]}<br> VaR: %{customdata[1]} <br> VaR_Ratio: %{customdata[2]}',
+      name='',
+      maxdepth=-1))
+    fig.update_layout(title=dict(text=f"Aggregation Scheme: <b>{aggscheme}</b>"),  
+                      margin = dict(t=30, l=0, r=0, b=0))
+
+    
     self.VaR_Structure.figure = fig
-    self.flow_panel_pie.clear()
-    self.column_panel_bar.clear()
-    self.column_panel_table.clear()
-    if self.Select_DisplayType.selected_value == 'Pie':
-      for i in range(1, 25):
-      # print('Calling Subplot')
-      # print(i)
-          self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
-    elif self.Select_DisplayType.selected_value == 'Bar':
-      self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
-    elif self.Select_DisplayType.selected_value == 'Table':
-      self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+    # self.flow_panel_pie.clear()
+    # self.column_panel_bar.clear()
+    # self.column_panel_table.clear()
+    
+    # if self.Select_DisplayType.selected_value == 'Pie':
+    #   for i in range(1, 25):
+    #       self.flow_panel_pie.add_component(singlepie(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level, in_pie=i))
+    # elif self.Select_DisplayType.selected_value == 'Bar':
+    #   self.column_panel_bar.add_component(barplots(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
+    # elif self.Select_DisplayType.selected_value == 'Table':
+    #   self.column_panel_table.add_component(VarTable(in_jobid=jobid, in_aggscheme=aggscheme, in_drill=drill_level))
     pass
     
-    
+  def VaRDetailButton_click(self, **event_args):
+    """This method is called when the link is clicked"""
+    #pass in an empty dictionary to VarDetail
+    jobid =  self.Select_JobID.selected_value
+    aggscheme = self.Select_AggScheme.selected_value
+    drill_level = self.Slider_AggLevel.value
+    detailtype=self.Select_DisplayType.selected_value
+
+    alert(
+      content=VarDetail(jobid, aggscheme, drill_level, detailtype),
+      title="VaR Results Detail",
+      large=True,
+    )

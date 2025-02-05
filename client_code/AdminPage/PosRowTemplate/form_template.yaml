@@ -1,0 +1,18 @@
+components:
+- components:
+  - event_bindings: {click: edit_rowposgrp_click}
+    layout_properties: {}
+    name: posgrp_edit
+    properties: {icon: 'mi:edit'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  - event_bindings: {click: delete_rowposgrp_click}
+    layout_properties: {}
+    name: posgrp_delete
+    properties: {icon: 'mi:delete'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  layout_properties: {column: IXZMZW}
+  name: flow_panel_1
+  properties: {align: center}
+  type: FlowPanel
+container: {type: DataRowPanel}
+is_package: true

@@ -16,59 +16,172 @@ class RiskDemo_Layout(RiskDemo_LayoutTemplate):
     self.init_components(**properties)
     self.layout.show_sidesheet = False
     self.layout.navigation_rail_vertical_align = "top"
-    self.HomeButton.selected = False
-    self.AboutButton.selected = False
-    self.PositionButton.selected = False
-    self.AdminButton.selected = False
-    self.OnDemandButton.selected = False
-    self.VaRResultsButton.selected = False
-    self.StressResultsButton.selected = False
-    self.DataloadButton.selected = False
-    self.AboutButton.selected = False
 
     # Any code you write here will run before the form opens.
   def HomeButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = "theme:Primary"
+    self.HomeButton.leading_icon_color =  "theme:On Primary"
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""
     open_form('RiskDemo')
   
   def AboutButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = "theme:Primary"
+    self.AboutButton.leading_icon_color =  "theme:On Primary"
     open_form('AboutPage')    
     
   def PositionButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = "theme:Primary"
+    self.PositionButton.leading_icon_color =  "theme:On Primary"
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""    
     open_form('PositionPage')
 
   def AdminButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = "theme:Primary"
+    self.AdminButton.leading_icon_color =  "theme:On Primary"
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""   
     open_form('AdminPage')
 
   def OnDemandButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = "theme:Primary"
+    self.OnDemandButton.leading_icon_color =  "theme:On Primary"
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""   
     open_form('OnDemandPage')
     
   def DataloadButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    self.layout.show_sidesheet = False
+    self.layout.show_sidesheet = False    
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = "theme:Primary"
+    self.DataloadButton.leading_icon_color =  "theme:On Primary"
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""
     open_form('UploadPage')
-
-  def ScheduleButton_click(self, **event_args):
-    """This method is called when the link is clicked"""
-    self.layout.show_sidesheet = False
-    open_form('SchedulePage')
 
   def VaRResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
-    self.VaRResultsButton.selected = True
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = "theme:Primary"
+    self.VaRResultsButton.leading_icon_color =  "theme:On Primary"
+    self.StressResultsButton.background_color = ""
+    self.StressResultsButton.leading_icon_color =  ""
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""
     open_form('VaRResultsPage')
 
   def StressResultsButton_click(self, **event_args):
     """This method is called when the link is clicked"""
     self.layout.show_sidesheet = False
+    self.HomeButton.background_color = ""
+    self.HomeButton.leading_icon_color =  ""
+    self.AdminButton.background_color = ""
+    self.AdminButton.leading_icon_color =  ""
+    self.OnDemandButton.background_color = ""
+    self.OnDemandButton.leading_icon_color =  ""
+    self.PositionButton.background_color = ""
+    self.PositionButton.leading_icon_color =  ""
+    self.VaRResultsButton.background_color = ""
+    self.VaRResultsButton.leading_icon_color =  ""
+    self.StressResultsButton.background_color = "theme:Primary"
+    self.StressResultsButton.leading_icon_color =  "theme:On Primary"
+    self.DataloadButton.background_color = ""
+    self.DataloadButton.leading_icon_color =  ""
+    self.AboutButton.background_color = ""
+    self.AboutButton.leading_icon_color =  ""
     open_form('StressResultsPage')

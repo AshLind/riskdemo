@@ -1,0 +1,23 @@
+components:
+- components:
+  - event_bindings: {click: edit_aggrow_click}
+    layout_properties: {width: 40}
+    name: agg_edit
+    properties: {align: center, icon: 'mi:edit'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  - event_bindings: {click: delete_aggrow_click}
+    layout_properties: {width: 38}
+    name: agg_delete
+    properties: {align: center, icon: 'mi:delete'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  layout_properties: {column: RBTFJJ}
+  name: flow_panel_1
+  properties:
+    align: center
+    spacing:
+      margin: ['0', null, null, null]
+  type: FlowPanel
+container:
+  properties: {align: center, auto_display_data: true}
+  type: DataRowPanel
+is_package: true

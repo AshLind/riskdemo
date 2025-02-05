@@ -1,0 +1,103 @@
+components:
+- layout_properties: {grid_position: 'FJLDDD,XKQQFL'}
+  name: heading_1
+  properties: {text: Aggregation Group}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''AggregationGroup'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'FJLDDD,HGPHUG'}
+  name: AggGrp_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'NPYLRX,OSWHUI'}
+  name: heading_2
+  properties: {text: Aggregation Scheme}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''AggregationScheme'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'NPYLRX,CYVGCG'}
+  name: AggScheme_input
+  properties: {text: 'self.item[''AggregationScheme'']'}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'GIHSXY,JXYDHJ'}
+  name: heading_3
+  properties: {text: Level 1}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level1'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'GIHSXY,FNZLGL'}
+  name: level1_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'CQFTUP,OVCGKU'}
+  name: heading_4
+  properties: {text: Level 2}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level2'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'CQFTUP,XCVQYR'}
+  name: level2_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'PBKFJU,FJPGWL'}
+  name: heading_5
+  properties: {text: Level 3}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level3'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'PBKFJU,ZAYYSJ'}
+  name: level3_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'WBXYME,ELKWIW'}
+  name: heading_6
+  properties: {text: Level 4}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level4'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'WBXYME,AAUGPX'}
+  name: level4_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'CKMLPF,CRDZFB'}
+  name: heading_7
+  properties: {text: Level 5}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level5'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'CKMLPF,WBYRWT'}
+  name: level5_input
+  properties: {display_bold: true}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'QJLXUM,JIDPXK'}
+  name: heading_8
+  properties: {text: Level 6}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level6'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'QJLXUM,MKSEZR'}
+  name: level6_input
+  properties: {label: level6_input}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'GAHLJK,VDENUS'}
+  name: heading_9
+  properties: {text: Level 7}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level7'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'GAHLJK,TUZVQV'}
+  name: level7_input
+  properties: {label: level7_input}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'NIYXIS,EDJYRJ'}
+  name: heading_10
+  properties: {text: Level 8}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Level8'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'NIYXIS,SVZOPV'}
+  name: level8_input
+  properties: {label: level8_input}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+container: {type: ColumnPanel}
+is_package: true
