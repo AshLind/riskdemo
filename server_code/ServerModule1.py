@@ -27,39 +27,98 @@ import numpy as np
 #   print("Hello, " + name + "!")
 #   return 42
 #
+@anvil.server.callable
+def add_jobdef(jddata):
+  print(jddata)
+  if jddata.get('JobDef') and jddata.get('AggScheme') and jddata.get('PositionGroup') and jddata.get('Price_Group') and jddata.get('Analysis_Type') and jddata.get('Alpha') and jddata.get('Lambda'):
+      app_tables.job_definition.add_row(**jddata)
 
 @anvil.server.callable
-def create_fig(year):
-  df = px.data.gapminder().query("year == year")
+def update_jobdef(jdef, jddata):
+  if jddata['JobDef'] and jddata['AggScheme'] and jddata['PositionGroup'] and jddata['Price_Group'] and jddata['Analysis_Type'] and jddata['Alpha'] and jddata['Lambda']:
+    jdef.update(**jddata)
 
-  fig = px.treemap(df, path=[px.Constant("world"), 'continent', 'country'], values='pop',
-                  color='lifeExp', hover_data=['iso_alpha'],
-                  color_continuous_scale='RdBu',
-                  color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
-  fig.update_layout(margin = dict(t=25, l=25, r=25, b=25))
+@anvil.server.callable
+def delete_jobdef(jdef):
+    jdef.delete()
+  
+@anvil.server.callable
+def add_agg(adata):
+  if adata.get('AggregationGroup') and adata.get('AggregationScheme') and adata.get('Level1'):
+      app_tables.aggregation_group.add_row(**adata)
+
+@anvil.server.callable
+def update_agg(agg, adata):
+  if adata['AggregationGroup'] and adata['AggregationScheme'] and adata['Level1']:
+    agg.update(**adata)
+    
+@anvil.server.callable
+def delete_agg(aggrow):
+    aggrow.delete()
+
+@anvil.server.callable
+def add_posgrp(pdata):
+  print(pdata)
+  if pdata.get('PositionGroup') and pdata.get('PosBaseDate'):
+      app_tables.position_group.add_row(**pdata)
+
+@anvil.server.callable
+def update_posgrp(pos, pdata):
+  print(pdata)
+  if pdata['PositionGroup'] and pdata['PosBaseDate']:
+    pos.update(**pdata)
+    
+@anvil.server.callable
+def delete_posgrp(posrow):
+    posrow.delete()
 
 
-  sunfig =go.Figure(go.Sunburst( ids=[
-    "North America", "Europe", "Australia", "North America - Football", "Soccer",
-    "North America - Rugby", "Europe - Football", "Rugby",
-    "Europe - American Football","Australia - Football", "Association",
-    "Australian Rules", "Autstralia - American Football", "Australia - Rugby",
-    "Rugby League", "Rugby Union"
-  ],
-  labels= [
-    "North<br>America", "Europe", "Australia", "Football", "Soccer", "Rugby",
-    "Football", "Rugby", "American<br>Football", "Football", "Association",
-    "Australian<br>Rules", "American<br>Football", "Rugby", "Rugby<br>League",
-    "Rugby<br>Union"
-  ],
-  parents=[
-    "", "", "", "North America", "North America", "North America", "Europe",
-    "Europe", "Europe","Australia", "Australia - Football", "Australia - Football",
-    "Australia - Football", "Australia - Football", "Australia - Rugby",
-    "Australia - Rugby"
-  ], ))
-  sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
-  return fig, sunfig
+@anvil.server.callable
+def add_prcgrp(pdata):
+  if pdata.get('PriceGroup') and pdata.get('PriceBaseDate'):
+      app_tables.price_group.add_row(**pdata)
+
+@anvil.server.callable
+def update_prcgrp(prc, pdata):
+  if pdata['PriceGroup'] and pdata['PriceBaseDate']:
+    prc.update(**pdata)
+    
+@anvil.server.callable
+def delete_prcgrp(prcrow):
+    prcrow.delete()
+  
+# @anvil.server.callable
+# def create_fig(year):
+#   df = px.data.gapminder().query("year == year")
+
+#   fig = px.treemap(df, path=[px.Constant("world"), 'continent', 'country'], values='pop',
+#                   color='lifeExp', hover_data=['iso_alpha'],
+#                   color_continuous_scale='RdBu',
+#                   color_continuous_midpoint=np.average(df['lifeExp'], weights=df['pop']))
+#   fig.update_layout(margin = dict(t=25, l=25, r=25, b=25))
+
+
+#   sunfig =go.Figure(go.Sunburst( ids=[
+#     "North America", "Europe", "Australia", "North America - Football", "Soccer",
+#     "North America - Rugby", "Europe - Football", "Rugby",
+#     "Europe - American Football","Australia - Football", "Association",
+#     "Australian Rules", "Autstralia - American Football", "Australia - Rugby",
+#     "Rugby League", "Rugby Union"
+#   ],
+#   labels= [
+#     "North<br>America", "Europe", "Australia", "Football", "Soccer", "Rugby",
+#     "Football", "Rugby", "American<br>Football", "Football", "Association",
+#     "Australian<br>Rules", "American<br>Football", "Rugby", "Rugby<br>League",
+#     "Rugby<br>Union"
+#   ],
+#   parents=[
+#     "", "", "", "North America", "North America", "North America", "Europe",
+#     "Europe", "Europe","Australia", "Australia - Football", "Australia - Football",
+#     "Australia - Football", "Australia - Football", "Australia - Rugby",
+#     "Australia - Rugby"
+#   ], ))
+#   sunfig.update_layout(margin = dict(t=0, l=0, r=0, b=0))
+#   return fig, sunfig
 
 
 @anvil.server.callable

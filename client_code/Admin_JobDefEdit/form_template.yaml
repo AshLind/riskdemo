@@ -1,0 +1,74 @@
+components:
+- layout_properties: {grid_position: 'FJLDDD,XKQQFL'}
+  name: heading_1
+  properties: {text: Job Name}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''JobDef'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'FJLDDD,HGPHUG'}
+  name: JobName_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'NPYLRX,OSWHUI'}
+  name: heading_2
+  properties: {text: Aggregation Scheme}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''AggScheme'']', property: selected_value, writeback: true}
+  layout_properties: {grid_position: 'NPYLRX,VBMXHC'}
+  name: AggScheme_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+- layout_properties: {grid_position: 'GIHSXY,JXYDHJ'}
+  name: heading_3
+  properties: {text: Position Group}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''PositionGroup'']', property: selected_value, writeback: true}
+  layout_properties: {grid_position: 'GIHSXY,YJBGWF'}
+  name: posgrp_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+- layout_properties: {grid_position: 'CQFTUP,OVCGKU'}
+  name: heading_4
+  properties: {text: Price Group}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Price_Group'']', property: selected_value, writeback: true}
+  layout_properties: {grid_position: 'CQFTUP,TDIPVU'}
+  name: pricegrp_input
+  properties: {}
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+- layout_properties: {grid_position: 'PBKFJU,FJPGWL'}
+  name: heading_5
+  properties: {text: Analysis Type}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Analysis_Type'']', property: selected_value, writeback: true}
+  layout_properties: {grid_position: 'PBKFJU,BWZNTM'}
+  name: analysis_input
+  properties:
+    items: [Parametric, Historical, MonteCarlo]
+  type: form:dep_odynrg9h8i44r:_Components.DropdownMenu
+- layout_properties: {grid_position: 'WBXYME,ELKWIW'}
+  name: heading_6
+  properties: {text: Alpha}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Alpha'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'WBXYME,GTNGBD'}
+  name: alpha_input
+  properties: {type: number}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+- layout_properties: {grid_position: 'ETOJVX,QBGLIF'}
+  name: heading_7
+  properties: {text: Lambda}
+  type: form:dep_odynrg9h8i44r:_Components.Heading
+- data_bindings:
+  - {code: 'self.item[''Lambda'']', property: text, writeback: true}
+  layout_properties: {grid_position: 'ETOJVX,GJHFBB'}
+  name: lambda_input
+  properties: {label: '', type: number}
+  type: form:dep_odynrg9h8i44r:_Components.TextInput.TextBox
+container: {type: ColumnPanel}
+is_package: true

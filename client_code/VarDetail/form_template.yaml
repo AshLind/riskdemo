@@ -1,0 +1,21 @@
+components:
+- layout_properties: {full_width_row: true, grid_position: 'DHWYLZ,YTOBXY'}
+  name: flow_panel_pie_det
+  properties: {gap: tiny}
+  type: FlowPanel
+- components: []
+  layout_properties: {full_width_row: true, grid_position: 'ABXBPJ,TWVQJH'}
+  name: column_panel_bar_det
+  properties: {col_spacing: tiny}
+  type: ColumnPanel
+- components:
+  - layout_properties: {full_width_row: true, grid_position: 'TSMZLK,MRLVHD'}
+    name: tabulator_table_det
+    properties: {}
+    type: form:dep_v04xihjnchnsrr:Tabulator
+  layout_properties: {full_width_row: true, grid_position: 'AVZFID,JGYOHN'}
+  name: column_panel_table_det
+  properties: {}
+  type: ColumnPanel
+container: {type: ColumnPanel}
+is_package: true

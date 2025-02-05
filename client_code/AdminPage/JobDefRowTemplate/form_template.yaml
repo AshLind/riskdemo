@@ -1,0 +1,21 @@
+components:
+- components:
+  - event_bindings: {click: edit_rowjdef_click}
+    layout_properties: {width: 31}
+    name: jobdef_edit
+    properties: {align: center, icon: 'mi:edit'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  - event_bindings: {click: delete_rowjdef_click}
+    layout_properties: {width: 38}
+    name: jobdef_delete
+    properties: {icon: 'mi:delete'}
+    type: form:dep_odynrg9h8i44r:_Components.IconButton
+  layout_properties: {column: UKLQDX}
+  name: flow_panel_1
+  properties: {align: center}
+  type: FlowPanel
+container:
+  data_bindings: []
+  properties: {align: center}
+  type: DataRowPanel
+is_package: true
