@@ -1,5 +1,40 @@
 allow_embedding: false
 db_schema:
+  aggregation_group:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: AggregationGroup
+      type: string
+    - admin_ui: {width: 200}
+      name: AggregationScheme
+      type: string
+    - admin_ui: {width: 200}
+      name: Level1
+      type: string
+    - admin_ui: {width: 200}
+      name: Level2
+      type: string
+    - admin_ui: {width: 200}
+      name: Level3
+      type: string
+    - admin_ui: {width: 200}
+      name: Level4
+      type: string
+    - admin_ui: {width: 200}
+      name: Level5
+      type: string
+    - admin_ui: {width: 200}
+      name: Level6
+      type: string
+    - admin_ui: {width: 200}
+      name: Level7
+      type: string
+    - admin_ui: {width: 200}
+      name: Level8
+      type: string
+    server: full
+    title: aggregation_group
   files:
     client: none
     columns:
@@ -14,6 +49,65 @@ db_schema:
       type: string
     server: full
     title: Files
+  job_definition:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: JobDef
+      type: string
+    - admin_ui: {width: 200}
+      name: AggScheme
+      type: string
+    - admin_ui: {width: 200}
+      name: PositionGroup
+      type: string
+    - admin_ui: {width: 200}
+      name: Price_Group
+      type: string
+    - admin_ui: {width: 200}
+      name: Analysis_Type
+      type: string
+    - admin_ui: {width: 200}
+      name: Alpha
+      type: number
+    - admin_ui: {width: 200}
+      name: Lambda
+      type: number
+    server: full
+    title: job_definition
+  job_schedule:
+    client: search
+    columns: []
+    server: full
+    title: job_schedule
+  position_group:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: PositionGroup
+      type: string
+    - admin_ui: {width: 200}
+      name: PosBaseDate
+      type: string
+    - admin_ui: {width: 200}
+      name: PositionFilter
+      type: string
+    server: full
+    title: position_group
+  price_group:
+    client: search
+    columns:
+    - admin_ui: {width: 200}
+      name: PriceGroup
+      type: string
+    - admin_ui: {width: 200}
+      name: PriceBaseDate
+      type: string
+    - admin_ui: {width: 200}
+      name: PriceRule
+      type: string
+    server: full
+    title: price_group
   users:
     client: none
     columns:
