@@ -15,7 +15,7 @@ class PosRowTemplate(PosRowTemplateTemplate):
 
     # Any code you write here will run before the form opens.
   def edit_rowposgrp_click(self, **event_args):
-    self.parent.raise_event('x-edit-posgrp', agg=self.item)
+    self.parent.raise_event('x-edit-posgrp', pos=self.item)
 
   def delete_rowposgrp_click(self, **event_args):
-    self.parent.raise_event('x-delete-posgrp', agg=self.item)
+    self.parent.raise_event('x-delete-posgrp', pos=self.item)

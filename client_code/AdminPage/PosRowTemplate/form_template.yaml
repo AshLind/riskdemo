@@ -5,7 +5,7 @@ components:
     name: posgrp_edit
     properties: {icon: 'mi:edit'}
     type: form:dep_odynrg9h8i44r:_Components.IconButton
-  - event_bindings: {click: edit_rowposgrp_click}
+  - event_bindings: {click: delete_rowposgrp_click}
     layout_properties: {}
     name: posgrp_delete
     properties: {icon: 'mi:delete'}

@@ -15,9 +15,9 @@ class PriceRowTemplate(PriceRowTemplateTemplate):
 
     # Any code you write here will run before the form opens.
   def edit_rowprcgrp_click(self, **event_args):
-    self.parent.raise_event('x-edit-prcgrp', agg=self.item)
+    self.parent.raise_event('x-edit-prcgrp', prc=self.item)
 
   def delete_rowprcgrp_click(self, **event_args):
-    self.parent.raise_event('x-delete-prcgrp', agg=self.item)
+    self.parent.raise_event('x-delete-prcgrp', prc=self.item)
 
 
