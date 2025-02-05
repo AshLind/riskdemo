@@ -159,7 +159,7 @@ class AdminPage(AdminPageTemplate):
 
   def delete_posgrp_click(self, pos, **event_args):
     if confirm(f"Do you really want to delete the Position Group {pos['PositionGroup']}?"):
-      anvil.server.call('delete_agg', pos)
+      anvil.server.call('delete_posgrp', pos)
       #refresh the Data Grid
       self.Pos_Repeating.items = app_tables.position_group.search()
 
@@ -182,12 +182,12 @@ class AdminPage(AdminPageTemplate):
     self.Price_Panel.add_component(self.Button_Add_Price)
     self.Price_Repeating.items = app_tables.price_group.search()
     self.Agg_Repeating.add_event_handler('x-edit-prcgrp', self.edit_prcgrp_click)
-    self.Agg_Repeating.add_event_handler('x-delete-prcgrp', self.delete_posgrp_click)
+    self.Agg_Repeating.add_event_handler('x-delete-prcgrp', self.delete_prcgrp_click)
     pass
     
   def add_prcgrp_click(self, **event_args):
     item = {}
-    editing_form = Admin_PrcGrpEditGrpEdit(item=item)
+    editing_form = Admin_PrcGrpEdit(item=item)
       #if the user clicks OK on the alert
     if alert(content=editing_form, large=True):
       #add the movie to the Data Table with the filled in information
@@ -207,7 +207,7 @@ class AdminPage(AdminPageTemplate):
       self.Price_Repeating.items = app_tables.price_group.search()
 
   def delete_prcgrp_click(self, prc, **event_args):
-    if confirm(f"Do you really want to delete the Price Group {pos['PriceGroup']}?"):
+    if confirm(f"Do you really want to delete the Price Group {prc['PriceGroup']}?"):
       anvil.server.call('delete_prcgrp', prc)
       #refresh the Data Grid
       self.Price_Repeating.items = app_tables.price_group.search()

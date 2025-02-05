@@ -58,27 +58,27 @@ def delete_agg(aggrow):
 
 @anvil.server.callable
 def add_posgrp(pdata):
-  if pdata.get('PositionGroup') and pdata.get('PositionDate'):
+  if pdata.get('PositionGroup') and pdata.get('PosBaseDate'):
       app_tables.position_group.add_row(**pdata)
 
 @anvil.server.callable
 def update_posgrp(pos, pdata):
-  if adata['PositionGroup'] and adata['PositionDate']:
+  if pdata['PositionGroup'] and pdata['PosBaseDate']:
     pos.update(**pdata)
     
 @anvil.server.callable
-def delete_posgrp(aggrow):
-    aggrow.delete()
+def delete_posgrp(posrow):
+    posrow.delete()
 
 
 @anvil.server.callable
 def add_prcgrp(pdata):
-  if pdata.get('PositionGroup') and pdata.get('PriceBaseDate'):
+  if pdata.get('PriceGroup') and pdata.get('PriceBaseDate'):
       app_tables.price_group.add_row(**pdata)
 
 @anvil.server.callable
 def update_prcgrp(prc, pdata):
-  if adata['PriceGroup'] and adata['PriceBaseDate']:
+  if pdata['PriceGroup'] and pdata['PriceBaseDate']:
     prc.update(**pdata)
     
 @anvil.server.callable

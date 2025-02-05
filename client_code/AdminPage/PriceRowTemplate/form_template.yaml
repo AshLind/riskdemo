@@ -1,14 +1,16 @@
 components:
 - components:
-  - layout_properties: {}
-    name: icon_button_1
-    properties: {align: center, icon: 'mi:edit'}
+  - event_bindings: {click: edit_rowprcgrp_click}
+    layout_properties: {}
+    name: prcgrp_edit
+    properties: {icon: 'mi:edit'}
     type: form:dep_odynrg9h8i44r:_Components.IconButton
-  - layout_properties: {}
-    name: icon_button_2
-    properties: {align: center, icon: 'mi:delete'}
+  - event_bindings: {click: edit_rowprcgrp_click}
+    layout_properties: {}
+    name: prcgrp_delete
+    properties: {icon: 'mi:delete'}
     type: form:dep_odynrg9h8i44r:_Components.IconButton
-  layout_properties: {column: IXZMZW}
+  layout_properties: {column: URJBXJ}
   name: flow_panel_1
   properties: {}
   type: FlowPanel
