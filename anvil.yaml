@@ -483,7 +483,7 @@ db_schema:
 dependencies:
 - dep_id: dep_odynrg9h8i44r
   resolution_hints: {app_id: 4UK6WHQ6UX7AKELK, name: Material 3 Theme, package_name: m3}
-  version: {version_tag: v1.2.1}
+  version: {version_tag: v1.2.2}
 - dep_id: dep_v04xihjnchnsrr
   resolution_hints: {app_id: TGQCF3WT6FVL2EM2, name: Tabulator, package_name: tabulator}
   version: {branch: master}
